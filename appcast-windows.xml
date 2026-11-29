@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.4</title>
+      <pubDate>Sun, 29 Nov 2026 14:25:15 GMT</pubDate>
+      <sparkle:version>15</sparkle:version>
+      <sparkle:shortVersionString>0.9.4</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Search the catalogue.</b> A search field above the song list finds songs by title, artist and album as you type. ⌘F (Windows: Ctrl+F) jumps to it, Esc clears it.</li><li><b>Export the catalogue as CSV.</b> Export as CSV… saves every song, or the selected ones, as a spreadsheet file with the table's columns.</li><li><b>Settings belong to each catalogue.</b> A rating, tag or marker you change in one catalogue no longer changes the same song in your other catalogues. A song new in a catalogue starts with its settings from elsewhere.</li><li><b>Look for New Songs asks first.</b> It says how many new songs it found, and adds them only if you say so.</li><li><b>Sets have no longest length.</b> A set could be at most 300 minutes long; now there's no limit.</li><li><b>An overview when zoomed in.</b> Zoomed in on a set, a bar under the timeline shows the whole set and where you are. Drag it or click it to move.</li><li><b>Mac:</b> WAV files are songs too, as on Windows. A dragged start of a song that skips its intro stays where you put it.</li><li><b>Windows:</b> Pointing at the time axis shows where a click plays from. Saving shows that it works and when it's done. The song playing is shown at the bottom of the catalogue window.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.4/TrackCatalogue-Setup-0.9.4.exe" length="45486028" type="application/octet-stream" sparkle:edSignature="LUEsXIGuIPy6WIJsdU/ytdfzT2HBwZWsYeQDG+b2MB9SyAOd1LpOI8SXoPdLpEpvJHKVzEetH+tvEdhKPViCDA==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.3</title>
       <pubDate>Thu, 26 Nov 2026 13:18:23 GMT</pubDate>
       <sparkle:version>14</sparkle:version>

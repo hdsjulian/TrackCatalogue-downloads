@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.4</title>
+      <pubDate>Sun, 29 Nov 2026 14:25:15 GMT</pubDate>
+      <sparkle:version>15</sparkle:version>
+      <sparkle:shortVersionString>0.9.4</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Den Katalog durchsuchen.</b> Ein Suchfeld über der Songliste findet Songs nach Titel, Künstler und Album, während du tippst. Strg+F springt hinein, Esc leert es.</li><li><b>Den Katalog als CSV exportieren.</b> „Als CSV exportieren…“ speichert alle Songs oder die ausgewählten als Tabellendatei mit den Spalten der Liste.</li><li><b>Einstellungen gehören zu jedem Katalog.</b> Eine Bewertung, ein Tag oder eine Markierung, die du in einem Katalog änderst, ändert denselben Song in deinen anderen Katalogen nicht mehr. Ein Song, der neu in einen Katalog kommt, bringt seine Einstellungen von anderswo mit.</li><li><b>„Nach neuen Songs suchen“ fragt erst.</b> Es sagt, wie viele neue Songs es gefunden hat, und fügt sie nur hinzu, wenn du willst.</li><li><b>Sets haben keine Höchstlänge.</b> Ein Set konnte höchstens 300 Minuten lang sein; jetzt gibt es keine Grenze.</li><li><b>Ein Überblick beim Zoomen.</b> Wenn du in ein Set hineinzoomst, zeigt ein Balken unter der Zeitleiste das ganze Set und wo du bist. Zieh ihn oder klick darauf, um dorthin zu gehen.</li><li><b>Windows:</b> Zeigst du auf die Zeitachse, siehst du, ab wo ein Klick abspielt. Beim Speichern siehst du, dass es arbeitet und wann es fertig ist. Der Song, der gerade spielt, steht jetzt unten im Katalogfenster.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.4/TrackCatalogue-Setup-0.9.4.exe" length="45486028" type="application/octet-stream" sparkle:edSignature="LUEsXIGuIPy6WIJsdU/ytdfzT2HBwZWsYeQDG+b2MB9SyAOd1LpOI8SXoPdLpEpvJHKVzEetH+tvEdhKPViCDA==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.3</title>
       <pubDate>Thu, 26 Nov 2026 13:18:23 GMT</pubDate>
       <sparkle:version>14</sparkle:version>
