@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.5</title>
+      <pubDate>Mon, 30 Nov 2026 01:03:32 GMT</pubDate>
+      <sparkle:version>16</sparkle:version>
+      <sparkle:shortVersionString>0.9.5</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Einen Teil eines Songs in einem Set weglassen.</b> Zieh in den Songdetails eines Sets über das Diagramm des Songs, um einen Abschnitt zu markieren, etwa einen ruhigen Mittelteil, und drück „Weglassen“. Nur dieses Set ändert sich. Die App fügt die beiden Seiten auf die natürlichste Art zusammen, an den Abschnitten, in ganzen Phrasen oder in ganzen Takten, und bietet die anderen Arten an, mit „Übergang anhören“ und „Wieder einfügen“. Den ganzen Teil verschiebst du jetzt am Griff an seiner Oberkante.</li><li><b>Eine Abspiellinie.</b> Die Abspiellinie ist immer da und verhält sich überall gleich: Ein Klick setzt sie, Ziehen spult, ein Doppelklick spielt ab dort. Gezoomt folgt ihr die Zeitleiste, bis du selbst scrollst. Es spielt immer nur eines: Ein Song im Katalog pausiert ein Set und umgekehrt, aber nie ein Live-Set. Auch das Songdiagramm im Set zeigt die Linie.</li><li><b>Songs in einen anderen Katalog verschieben.</b> Rechtsklick auf Songs: „In Katalog verschieben“ steht unter „In Katalog kopieren“. Wenn Sets hier einige davon nutzen, fragt die App erst.</li><li><b>Hinzufügen ohne die Songs eines anderen Katalogs.</b> Ein neuer Menüpunkt fügt einen Ordner hinzu, lässt aber die Songs weg, die ein anderer Katalog schon hat, und merkt sie sich, damit „Nach neuen Songs suchen“ sie später nicht hinzufügt.</li><li><b>Windows:</b> „Sitzung beenden“ stoppt die Musik, und die Live-Sperre gilt auch für Klicks.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.5/TrackCatalogue-Setup-0.9.5.exe" length="45677685" type="application/octet-stream" sparkle:edSignature="pS5Er903dLZ0xctsixNKTeWezqc8OP074WImahVk9hcqQSfydBE44o1G7i6ktP6h/0YC151LN5icnjPMWE94Bw==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.4</title>
       <pubDate>Sun, 29 Nov 2026 14:25:15 GMT</pubDate>
       <sparkle:version>15</sparkle:version>

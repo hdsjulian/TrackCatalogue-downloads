@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.5</title>
+      <pubDate>Mon, 30 Nov 2026 01:03:32 GMT</pubDate>
+      <sparkle:version>16</sparkle:version>
+      <sparkle:shortVersionString>0.9.5</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Leave out part of a song in one set.</b> In a set's song details, drag across the song's chart to mark a stretch, such as a quiet middle part, and press Leave Out (on the Mac also Delete). Only this set changes. The app joins the two sides the most natural way, at the sections, in whole phrases or in whole bars, and offers the others, with Hear the Join and Put Back. Moving the whole part now takes the grip on its top edge.</li><li><b>One play line.</b> The play line is always there and behaves the same everywhere: a click moves it, dragging it scrubs, a double-click plays from there. Zoomed in, the timeline follows it until you scroll. One thing plays at a time: playing a song in the catalogue pauses a set, and the other way round, but never a live set. The set's song chart shows the line too.</li><li><b>Move songs to another catalogue.</b> Right-click songs: Move to Catalogue sits under Copy to Catalogue. If sets here use some of them, it asks first.</li><li><b>Add without another catalogue's songs.</b> A new item adds files or a folder but leaves out the songs another catalogue already has, and remembers them, so Look for New Songs doesn't add them later.</li><li><b>Windows:</b> End Session stops the music, and the live lock covers clicks too.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.5/TrackCatalogue-Setup-0.9.5.exe" length="45677685" type="application/octet-stream" sparkle:edSignature="pS5Er903dLZ0xctsixNKTeWezqc8OP074WImahVk9hcqQSfydBE44o1G7i6ktP6h/0YC151LN5icnjPMWE94Bw==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.4</title>
       <pubDate>Sun, 29 Nov 2026 14:25:15 GMT</pubDate>
       <sparkle:version>15</sparkle:version>
