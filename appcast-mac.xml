@@ -3,6 +3,16 @@
   <channel>
     <title>Track Catalogue for Mac</title>
     <item>
+      <title>Track Catalogue 0.9.6</title>
+      <pubDate>Tue, 01 Dec 2026 02:18:13 GMT</pubDate>
+      <sparkle:version>17</sparkle:version>
+      <sparkle:shortVersionString>0.9.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>M4A files.</b> The catalogue adds M4A files, AAC or Apple Lossless, as bought or ripped in iTunes or Apple Music. The format column says which, such as "AAC · 256 kbps" or "ALAC · 16/44.1". New tags or a new cover in an M4A don't make it another song.</li><li><b>Move to Catalogue without the message every time.</b> The message after moving songs has "Do not show this message again" (on Windows "Don't ask me again"). Settings turns it on again. If sets use the songs, it still asks first.</li><li><b>Windows:</b> an M4A named ".mp3" is read as what it is. It analysed as a flat line before.</li></ul>]]></description>
+      <description xml:lang="de"><![CDATA[<ul><li><b>M4A-Dateien.</b> Der Katalog nimmt M4A-Dateien auf, AAC oder Apple Lossless, wie sie in iTunes oder Apple Music gekauft oder gerippt werden. Die Formatspalte zeigt, was es ist, etwa „AAC · 256 kbps“ oder „ALAC · 16/44.1“. Neue Tags oder ein neues Cover in einer M4A machen keinen anderen Song daraus.</li><li><b>In Katalog verschieben ohne jedes Mal eine Meldung.</b> Die Meldung nach dem Verschieben hat „Diese Meldung nicht mehr anzeigen“ (unter Windows „Nicht mehr fragen“). In den Einstellungen schaltest du sie wieder ein. Wenn Sets die Songs nutzen, fragt die App weiterhin erst.</li><li><b>Windows:</b> Eine M4A mit der Endung „.mp3“ wird als das gelesen, was sie ist. Vorher ergab ihre Analyse eine flache Linie.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.6/TrackCatalogue-0.9.6.dmg" length="28570944" type="application/octet-stream" sparkle:edSignature="fVhmYedcWjMn3v5yNIycl79/sT6l9U19o9wyahnl6Xk7uqhDTNvq/Fjg3umQfZ4n8F5CnyKJDrVJdB92GRbaCQ=="/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.5</title>
       <pubDate>Mon, 30 Nov 2026 01:03:32 GMT</pubDate>
       <sparkle:version>16</sparkle:version>
