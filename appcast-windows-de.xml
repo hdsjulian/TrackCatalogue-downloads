@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.7</title>
+      <pubDate>Fri, 04 Dec 2026 01:27:14 GMT</pubDate>
+      <sparkle:version>18</sparkle:version>
+      <sparkle:shortVersionString>0.9.7</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Export als MP3.</b> Der Export bietet „MP3, 320 kbps“ neben FLAC und WAV, für Player und Websites, die nur MP3 nehmen. Auf dem Mac schreibt sie LAME, eine eigene Bibliothek in der App; mehr dazu unter „Über“.</li><li><b>Die Kurve eines Songs nach der Analyse.</b> Sie zeigt die Intensitätskurve, sobald die Analyse oder „Neu analysieren“ fertig ist. Vorher stand dort „Noch keine Intensitätskurve“, bis du einen anderen Song gewählt hast.</li><li><b>Windows:</b> „Ordner hinzufügen“ öffnet die übliche Ordnerauswahl von Windows, in dem Ordner, aus dem du zuletzt hinzugefügt hast.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.7/TrackCatalogue-Setup-0.9.7.exe" length="45702872" type="application/octet-stream" sparkle:edSignature="hfEVvKtgtCn3eYMKIwEfm5ipwlaMzkP7ngdo8Fh/tMto1eZlndnKUKGx2IscePWZcI+LCwYStolXsOL4diUwDg==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.6</title>
       <pubDate>Tue, 01 Dec 2026 02:18:13 GMT</pubDate>
       <sparkle:version>17</sparkle:version>

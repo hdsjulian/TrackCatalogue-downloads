@@ -3,6 +3,16 @@
   <channel>
     <title>Track Catalogue for Mac</title>
     <item>
+      <title>Track Catalogue 0.9.7</title>
+      <pubDate>Fri, 04 Dec 2026 01:27:14 GMT</pubDate>
+      <sparkle:version>18</sparkle:version>
+      <sparkle:shortVersionString>0.9.7</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Export as MP3.</b> Export offers "MP3, 320 kbps" next to FLAC and WAV, for players and websites that take only MP3. On the Mac it's written by LAME, a separate library in the app; About says more.</li><li><b>The song's chart after an analysis.</b> It shows the intensity curve as soon as a song's analysis or Re-analyse is done. Before, it said "No intensity curve yet" until you chose another song.</li><li><b>Windows:</b> Add Folder opens Windows' usual folder picker, in the folder you last added from.</li></ul>]]></description>
+      <description xml:lang="de"><![CDATA[<ul><li><b>Export als MP3.</b> Der Export bietet „MP3, 320 kbps“ neben FLAC und WAV, für Player und Websites, die nur MP3 nehmen. Auf dem Mac schreibt sie LAME, eine eigene Bibliothek in der App; mehr dazu unter „Über“.</li><li><b>Die Kurve eines Songs nach der Analyse.</b> Sie zeigt die Intensitätskurve, sobald die Analyse oder „Neu analysieren“ fertig ist. Vorher stand dort „Noch keine Intensitätskurve“, bis du einen anderen Song gewählt hast.</li><li><b>Windows:</b> „Ordner hinzufügen“ öffnet die übliche Ordnerauswahl von Windows, in dem Ordner, aus dem du zuletzt hinzugefügt hast.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.7/TrackCatalogue-0.9.7.dmg" length="28755949" type="application/octet-stream" sparkle:edSignature="OdvB1hPZeeXJWV0kfS0LBKEB3UIiSPslv2qop8DeW/KxYUgIunOICI3TDH85JbtE2qU7kuWmOkNiQsv2CLBwAA=="/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.6</title>
       <pubDate>Tue, 01 Dec 2026 02:18:13 GMT</pubDate>
       <sparkle:version>17</sparkle:version>
