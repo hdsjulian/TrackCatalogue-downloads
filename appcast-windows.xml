@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.8</title>
+      <pubDate>Tue, 08 Dec 2026 22:49:45 GMT</pubDate>
+      <sparkle:version>19</sparkle:version>
+      <sparkle:shortVersionString>0.9.8</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Rules per phase.</b> Double-click a phase, or right-click it, for its Phase Rules: no vocals or no understood words, room to talk at its start, beat, a tempo range, tags to have or avoid, fresh or familiar songs, one song per artist, whole songs, loops, and its own transitions, crossfades, fade shape and keys. Generate keeps them; a song you place against them stays, marked.</li><li><b>Regenerate part of a set.</b> Click a song and Shift-click another to select the songs between them, then Regenerate These Songs. Only those are chosen again, and the part keeps its length within 30 seconds. Regenerate This Song and Regenerate This Phase work the same way.</li><li><b>A dragged part stays.</b> A part you drag in a set's song details plays at once, also the last song of a set dragged to its end, and stays after the set reads its songs again.</li><li><b>How long a cut song plays alone.</b> A new set setting next to Cut songs to follow the curve: 30 s to 3 min, 90 s by default. Generate cuts a song only where it can be heard on its own that long, and shortens the crossfades into and out of it where needed.</li><li><b>AIFF files</b> can be added, like MP3, FLAC, WAV and M4A.</li><li><b>Mac: Review.</b> Review in the set window's toolbar plays every transition, every join inside a song and every phase start, 5 seconds either side, and lets you keep each, replay it or adjust it.</li><li><b>Mac: playlists.</b> New Set from Playlist… makes a set from an M3U or M3U8 playlist, its songs in order; Add Playlist to End of Set… adds one to the open set.</li><li><b>Mac: a later phase.</b> Change in the live view can make a phase that hasn't started longer or shorter.</li><li><b>Windows:</b> the catalogue's song chart works as the Mac's: drag across it to mark the part sets use, and drag its edges or middle to change it.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.8/TrackCatalogue-Setup-0.9.8.exe" length="46138923" type="application/octet-stream" sparkle:edSignature="JFLzKkG3wLcDcMau66D+E1jxhZtOkYCch2l/NKXJe0jpVaROBXsmHApae8HavhC8R2Y7PILvtyhseytWT9ZaAg==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.7</title>
       <pubDate>Fri, 04 Dec 2026 01:27:14 GMT</pubDate>
       <sparkle:version>18</sparkle:version>
