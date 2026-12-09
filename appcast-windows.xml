@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.9</title>
+      <pubDate>Wed, 09 Dec 2026 22:17:35 GMT</pubDate>
+      <sparkle:version>20</sparkle:version>
+      <sparkle:shortVersionString>0.9.9</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>A live set stays as it is.</b> Go Live waits until Generate or Regenerate is done, and songs chosen after a set went live never replace it.</li><li><b>Catalogue changes aren't lost</b> when saving fails, as on a full disk: they're written again a little later, and when the catalogue closes.</li><li><b>Regenerate These Songs</b> no longer crashes on a very short part, never drops a pinned song, and keeps a phase's key rule from the song before the part.</li><li><b>Mac: what a session played is kept safely.</b> If it can't be saved when the session ends, the app offers to keep it at its next start, and the session's backup audio stays in Downloads.</li><li><b>Mac:</b> exporting a set again in another format no longer writes over the first export's tracklist, and a playlist tells apart files whose names differ only in capitals.</li><li><b>Windows:</b> closing a live set's window asks first, as End Session does; a set without songs but with other changes asks to be saved; stopping an export that replaces a file keeps the old file; and a session that ended doesn't come back as one to continue.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.9/TrackCatalogue-Setup-0.9.9.exe" length="46159038" type="application/octet-stream" sparkle:edSignature="Oay2iQ6UZGOZz/4QcCcLhMSQfKRdZ/77wy1hvbAaw2nzlCwjyI8qgnugMfkB2rZJSUkx/xQ6aEGdjCTW/9RSDw==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.8</title>
       <pubDate>Tue, 08 Dec 2026 22:49:45 GMT</pubDate>
       <sparkle:version>19</sparkle:version>

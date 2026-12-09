@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.9</title>
+      <pubDate>Wed, 09 Dec 2026 22:17:35 GMT</pubDate>
+      <sparkle:version>20</sparkle:version>
+      <sparkle:shortVersionString>0.9.9</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Ein Live-Set bleibt, wie es ist.</b> „Live gehen“ wartet, bis Generieren oder Neu-Erzeugen fertig ist, und Songs, die erst gewählt werden, nachdem ein Set live gegangen ist, ersetzen es nie.</li><li><b>Änderungen im Katalog gehen nicht verloren,</b> wenn das Sichern scheitert, etwa auf einer vollen Festplatte: Sie werden kurz darauf noch einmal geschrieben, und wenn der Katalog schließt.</li><li><b>„Diese Songs neu erzeugen“</b> stürzt bei einem sehr kurzen Teil nicht mehr ab, lässt nie einen fixierten Song weg und hält sich vom Song davor an an die Tonart-Regel der Phase.</li><li><b>Mac: Was eine Sitzung gespielt hat, bleibt sicher.</b> Lässt es sich am Ende der Sitzung nicht sichern, bietet die App beim nächsten Start an, es zu behalten, und die Sicherungsaufnahme der Sitzung bleibt in „Downloads“.</li><li><b>Mac:</b> Ein Set noch einmal in einem anderen Format zu exportieren, überschreibt nicht mehr die Titelliste des ersten Exports, und eine Playlist unterscheidet Dateien, deren Namen sich nur in Groß- und Kleinschreibung unterscheiden.</li><li><b>Windows:</b> Das Fenster eines Live-Sets zu schließen, fragt erst, wie „Sitzung beenden“; ein Set ohne Songs, aber mit anderen Änderungen, fragt, ob es gesichert werden soll; einen Export abzubrechen, der eine Datei ersetzt, lässt die alte Datei stehen; und eine beendete Sitzung kommt nicht als fortzusetzende zurück.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.9/TrackCatalogue-Setup-0.9.9.exe" length="46159038" type="application/octet-stream" sparkle:edSignature="Oay2iQ6UZGOZz/4QcCcLhMSQfKRdZ/77wy1hvbAaw2nzlCwjyI8qgnugMfkB2rZJSUkx/xQ6aEGdjCTW/9RSDw==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.8</title>
       <pubDate>Tue, 08 Dec 2026 22:49:45 GMT</pubDate>
       <sparkle:version>19</sparkle:version>
