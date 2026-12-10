@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.10</title>
+      <pubDate>Thu, 10 Dec 2026 00:05:36 GMT</pubDate>
+      <sparkle:version>21</sparkle:version>
+      <sparkle:shortVersionString>0.9.10</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Windows: what a session played is kept safely.</b> If it can't be saved when the session ends, the app asks at its next start whether to keep it, and Yes saves it, with its FLAC, without playing.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.10/TrackCatalogue-Setup-0.9.10.exe" length="46162952" type="application/octet-stream" sparkle:edSignature="gCAXuoFfKl+mbIdqmxCgAUcTCuDVl0apcr6wyy3N3pRtJpOs+6gBWRG0XRQMpmIuZI/tUZGZ3uyp+9HL/ak8Ag==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.9</title>
       <pubDate>Wed, 09 Dec 2026 22:17:35 GMT</pubDate>
       <sparkle:version>20</sparkle:version>
