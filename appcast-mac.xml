@@ -3,6 +3,16 @@
   <channel>
     <title>Track Catalogue for Mac</title>
     <item>
+      <title>Track Catalogue 0.9.11</title>
+      <pubDate>Thu, 10 Dec 2026 21:28:19 GMT</pubDate>
+      <sparkle:version>22</sparkle:version>
+      <sparkle:shortVersionString>0.9.11</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Albums.</b> The list has an Album column. A song without an album tag shows its folder's name there, in grey: a folder "Band - Album" gives "Album".</li><li><b>A whole folder at once.</b> Change a song's artist or album, and the app offers to change the other songs from its folder that had the same one too, as one step to undo.</li><li><b>Several songs at once:</b> select them, and their details have Artist and Album fields for all of them.</li><li><b>Mac:</b> Send to Box works with a box on the network: it no longer stops with "NSURLErrorDomain error -1003".</li></ul>]]></description>
+      <description xml:lang="de"><![CDATA[<ul><li><b>Alben.</b> Die Liste hat eine Spalte Album. Ein Song ohne Album-Tag zeigt dort den Namen seines Ordners, in Grau: Ein Ordner „Band - Album“ ergibt „Album“.</li><li><b>Ein ganzer Ordner auf einmal.</b> Änderst du Künstler oder Album eines Songs, bietet die App an, die anderen Songs aus seinem Ordner mit demselben Wert mitzuändern, als ein Schritt zum Rückgängigmachen.</li><li><b>Mehrere Songs auf einmal:</b> Wähl sie aus, und ihre Details haben Felder für Künstler und Album, die für alle gelten.</li><li><b>Mac:</b> „Send to Box“ klappt mit einer Box im Netzwerk: Es bricht nicht mehr mit „NSURLErrorDomain error -1003“ ab.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.11/TrackCatalogue-0.9.11.dmg" length="31291618" type="application/octet-stream" sparkle:edSignature="jvbCrf5h08WGyU23jvm4ZimryxHYXfA2ntF04KtYDKNySf9ljMr0DKUTZ4Wa0gwn+2p7cMa40x+Oqa5OHkpSDg=="/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.9</title>
       <pubDate>Wed, 09 Dec 2026 22:17:35 GMT</pubDate>
       <sparkle:version>20</sparkle:version>

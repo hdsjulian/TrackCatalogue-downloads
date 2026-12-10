@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Track Catalogue 0.9.11</title>
+      <pubDate>Thu, 10 Dec 2026 21:28:19 GMT</pubDate>
+      <sparkle:version>22</sparkle:version>
+      <sparkle:shortVersionString>0.9.11</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Alben.</b> Die Liste hat eine Spalte Album. Ein Song ohne Album-Tag zeigt dort den Namen seines Ordners, in Grau: Ein Ordner „Band - Album“ ergibt „Album“.</li><li><b>Ein ganzer Ordner auf einmal.</b> Änderst du Künstler oder Album eines Songs, bietet die App an, die anderen Songs aus seinem Ordner mit demselben Wert mitzuändern, als ein Schritt zum Rückgängigmachen.</li><li><b>Mehrere Songs auf einmal:</b> Wähl sie aus, und ihre Details haben Felder für Künstler und Album, die für alle gelten.</li><li><b>Mac:</b> „Send to Box“ klappt mit einer Box im Netzwerk: Es bricht nicht mehr mit „NSURLErrorDomain error -1003“ ab.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.11/TrackCatalogue-Setup-0.9.11.exe" length="46191570" type="application/octet-stream" sparkle:edSignature="2VkpFdoNQvP3TTCBQQWF76lACGWvsxMpuLBWiDFrlwOJwXfTYbKrvCi22Cvi1B11bj654aC5G0WPgQuZRWXsDQ==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.10</title>
       <pubDate>Thu, 10 Dec 2026 00:05:36 GMT</pubDate>
       <sparkle:version>21</sparkle:version>
