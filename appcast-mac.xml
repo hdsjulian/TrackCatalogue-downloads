@@ -3,6 +3,16 @@
   <channel>
     <title>Track Catalogue for Mac</title>
     <item>
+      <title>Faden 0.9.12</title>
+      <pubDate>Fri, 11 Dec 2026 09:17:44 GMT</pubDate>
+      <sparkle:version>24</sparkle:version>
+      <sparkle:shortVersionString>0.9.12</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Track Catalogue is now called Faden.</b> Only the name changed: your catalogues, sets and settings stay where they are, and updates keep coming. The box is the Faden Box now, and the phone app Faden Remote.</li><li><b>Recommended transitions.</b> Each transition gets the kind that suits its two songs where they meet, from their beats, tempos, keys, bass, vocals and intensity, with the reasons numbered: "Filter Sweep In, because of 4 (a beat starts) and 8 (intensity rises a lot)". New sets start with Recommended as their standard; a set's options, its phases and the settings offer it too. A transition's details show what's recommended, with Use, and a list shows every transition with its reasons: Review › Transitions… on the Mac, Options ▾ › Transitions… on Windows.</li></ul>]]></description>
+      <description xml:lang="de"><![CDATA[<ul><li><b>Track Catalogue heißt jetzt Faden.</b> Nur der Name ist neu: Deine Kataloge, Sets und Einstellungen bleiben, wo sie sind, und Updates kommen weiter. Die Box heißt jetzt Faden Box und die Handy-App Faden Remote.</li><li><b>Empfohlene Übergänge.</b> Jeder Übergang bekommt die Art, die zu seinen beiden Songs passt, dort, wo sie sich treffen: nach Beats, Tempo, Tonart, Bass, Gesang und Intensität, mit nummerierten Gründen: „Filter-Sweep Eingehend, wegen 4 (ein Beat beginnt) und 8 (Intensität steigt stark)“. Neue Sets nehmen „Empfohlen“ als Standard; die Optionen eines Sets, seine Phasen und die Einstellungen bieten es ebenfalls an. Die Details eines Übergangs zeigen die Empfehlung zum Übernehmen, und eine Liste zeigt alle Übergänge mit ihren Gründen: auf dem Mac Review › Transitions…, unter Windows Optionen ▾ › Übergänge….</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.12/Faden-0.9.12.dmg" length="31476335" type="application/octet-stream" sparkle:edSignature="hMfruc8oZFGNAwy8IQsEuzUiyf0Ab/AkEOnANosB+ef+Z+UD9Y6cqihS5vZHwlMGCqPoyNaU+mbC+VaRVE2DCg=="/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.11</title>
       <pubDate>Thu, 10 Dec 2026 22:54:40 GMT</pubDate>
       <sparkle:version>23</sparkle:version>

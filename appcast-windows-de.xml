@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Faden 0.9.12</title>
+      <pubDate>Fri, 11 Dec 2026 09:17:44 GMT</pubDate>
+      <sparkle:version>24</sparkle:version>
+      <sparkle:shortVersionString>0.9.12</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Track Catalogue heißt jetzt Faden.</b> Nur der Name ist neu: Deine Kataloge, Sets und Einstellungen bleiben, wo sie sind, und Updates kommen weiter. Die Box heißt jetzt Faden Box und die Handy-App Faden Remote.</li><li><b>Empfohlene Übergänge.</b> Jeder Übergang bekommt die Art, die zu seinen beiden Songs passt, dort, wo sie sich treffen: nach Beats, Tempo, Tonart, Bass, Gesang und Intensität, mit nummerierten Gründen: „Filter-Sweep Eingehend, wegen 4 (ein Beat beginnt) und 8 (Intensität steigt stark)“. Neue Sets nehmen „Empfohlen“ als Standard; die Optionen eines Sets, seine Phasen und die Einstellungen bieten es ebenfalls an. Die Details eines Übergangs zeigen die Empfehlung zum Übernehmen, und eine Liste zeigt alle Übergänge mit ihren Gründen: auf dem Mac Review › Transitions…, unter Windows Optionen ▾ › Übergänge….</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.12/Faden-Setup-0.9.12.exe" length="46302288" type="application/octet-stream" sparkle:edSignature="XafJ3wj9OO5mGt/QK6hpjLNWgYe8sQ6ke9zggZ67tWXectmsUh1AF0JQJ2kktJy7UU19RlI+7x6kjclsHMiCAg==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Track Catalogue 0.9.11</title>
       <pubDate>Thu, 10 Dec 2026 21:28:19 GMT</pubDate>
       <sparkle:version>22</sparkle:version>
