@@ -3,6 +3,16 @@
   <channel>
     <title>Track Catalogue for Mac</title>
     <item>
+      <title>Faden 0.9.13</title>
+      <pubDate>Fri, 11 Dec 2026 18:18:19 GMT</pubDate>
+      <sparkle:version>25</sparkle:version>
+      <sparkle:shortVersionString>0.9.13</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>From this version on, Faden is signed and checked by Apple. If the update from 0.9.12 doesn't install, download Faden 0.9.13 from the downloads page and drag it into Applications.</p><ul><li><b>Faden opens like any other Mac app.</b> A downloaded copy opens after macOS asks once whether to open it: no more Privacy &amp; Security and Open Anyway.</li><li><b>Set Up a Box…</b> in the File menu gets a Faden Box ready in one go. Put a microSD card into the Mac, give the box a name and your home Wi-Fi, and Faden writes the box's system onto the card (downloaded once, about 570 MB). Put the card into the box and switch it on: Faden tells you when the box is ready.</li></ul>]]></description>
+      <description xml:lang="de"><![CDATA[<p>Ab dieser Version ist Faden signiert und von Apple geprüft. Falls das Update von 0.9.12 nicht klappt, lade Faden 0.9.13 von der Download-Seite und zieh es in „Programme“.</p><ul><li><b>Faden öffnet sich wie jede andere Mac-App.</b> Ein heruntergeladenes Faden öffnet sich, nachdem macOS einmal nachgefragt hat: kein Umweg mehr über „Datenschutz &amp; Sicherheit“ und „Trotzdem öffnen“.</li><li><b>Set Up a Box…</b> im Menü File richtet eine Faden Box in einem Rutsch ein. Steck eine microSD-Karte in den Mac, gib der Box einen Namen und dein WLAN zu Hause an, und Faden schreibt das System der Box auf die Karte (einmal heruntergeladen, etwa 570 MB). Steck die Karte in die Box und schalte sie ein: Faden sagt dir, wenn die Box bereit ist.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.13/Faden-0.9.13.dmg" length="24569429" type="application/octet-stream" sparkle:edSignature="5dVm72levbEBgmLlpRv0ivk7PrM+7DoNVzi23yq6rOmWtLV7s6JD3ytgh+gV+kBbO9DgPx1alNu0aryPtMnwBw=="/>
+    </item>
+    <item>
       <title>Faden 0.9.12</title>
       <pubDate>Fri, 11 Dec 2026 09:17:44 GMT</pubDate>
       <sparkle:version>24</sparkle:version>
