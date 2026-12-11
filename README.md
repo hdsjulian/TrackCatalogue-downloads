@@ -24,9 +24,9 @@ asks before it installs one. If you have 0.5 or older, download and install the 
 
 1. Download `Faden-<version>.dmg`, open it, and drag Faden onto Applications.
    Start it from Applications, not from the DMG: only there can it update itself.
-2. The first time, macOS says it couldn't check the app, because it doesn't come from the App Store.
-   Click "Done". Then open System Settings › Privacy & Security, scroll down to "Faden was
-   blocked…", click "Open Anyway", and once more "Open Anyway". You do this once per version.
+2. The first time, macOS asks whether you want to open an app downloaded from the internet. Click
+   "Open". Faden is signed and checked by Apple from version 0.9.13 on; older versions needed
+   "Open Anyway" in System Settings › Privacy & Security.
 
 Needs macOS 15 (Sequoia) or later. Runs on Apple Silicon and Intel Macs.
 
@@ -68,10 +68,9 @@ selbst herunter und installier sie.
 
 1. Lade `Faden-<Version>.dmg` herunter, öffne es und zieh Faden auf „Programme“.
    Starte es aus „Programme“, nicht aus dem DMG: Nur dort kann es sich selbst aktualisieren.
-2. Beim ersten Mal sagt macOS, es konnte die App nicht prüfen, weil sie nicht aus dem App Store
-   kommt. Klick auf „Fertig“. Öffne dann Systemeinstellungen › Datenschutz & Sicherheit, scroll nach
-   unten zu „Faden wurde blockiert …“ und klick auf „Trotzdem öffnen“, dann noch einmal auf
-   „Trotzdem öffnen“. Das musst du einmal pro Version machen.
+2. Beim ersten Mal fragt macOS, ob du eine App aus dem Internet öffnen willst. Klick auf „Öffnen“.
+   Ab Version 0.9.13 ist Faden signiert und von Apple geprüft; ältere Versionen brauchten „Trotzdem
+   öffnen“ unter Systemeinstellungen › Datenschutz & Sicherheit.
 
 Braucht macOS 15 (Sequoia) oder neuer. Läuft auf Macs mit Apple Silicon und Intel. Die Mac-App ist
 auf Englisch.
