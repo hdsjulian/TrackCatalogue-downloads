@@ -38,13 +38,13 @@
     <div lang="en">
       <p class="eyebrow">Tutorial</p>
       <h1>Every part of Faden, step by step</h1>
-      <p class="lede">Faden builds pre-recorded music sets: one continuous piece of music for a session, such as breathwork or yoga, that rises and falls the way you plan it. This tutorial goes through all of it, in eight chapters. The app beside the lessons follows along as you read, and you can try things in it.</p>
+      <p class="lede">Faden builds pre-recorded music sets: one continuous piece of music for a session, such as breathwork or yoga, that rises and falls the way you plan it. This tutorial goes through all of it, in nine chapters. The app beside the lessons follows along as you read, and you can try things in it.</p>
       <p class="lede-note">This is the tutorial for the Mac. The Windows app is laid out differently and speaks German when Windows does; it has <a href="tutorial-windows.html">its own tutorial</a>.</p>
     </div>
     <div lang="de">
       <p class="eyebrow">Anleitung</p>
       <h1>Faden, Schritt für Schritt</h1>
-      <p class="lede">Faden baut vorbereitete Musik-Sets: ein durchgehendes Stück Musik für eine Session, etwa Breathwork oder Yoga, das so steigt und fällt, wie du es planst. Diese Anleitung geht alles durch, in acht Kapiteln. Die App neben den Lektionen geht beim Lesen mit, und du kannst darin ausprobieren.</p>
+      <p class="lede">Faden baut vorbereitete Musik-Sets: ein durchgehendes Stück Musik für eine Session, etwa Breathwork oder Yoga, das so steigt und fällt, wie du es planst. Diese Anleitung geht alles durch, in neun Kapiteln. Die App neben den Lektionen geht beim Lesen mit, und du kannst darin ausprobieren.</p>
       <p class="lede-note">Das ist die Anleitung für den Mac. Die ist auf Englisch: Knöpfe und Menüs stehen hier so, wie du sie auf dem Bildschirm siehst, <b>fett</b> und auf Englisch. Die Windows-App ist anders aufgebaut und spricht Deutsch, wenn Windows es tut; für sie gibt es <a href="tutorial-windows.html">eine eigene Anleitung</a>.</p>
     </div>
     <ol class="chapters" id="chapterGrid"></ol>
@@ -161,6 +161,33 @@
             <button class="lb lv-need" id="lvChange" type="button" data-f="change"><span data-ic="sliders"></span><span>Change…</span></button>
           </div>
           <div class="lsheet-back" id="lvSheet" hidden></div>
+        </div>
+
+        <!-- The Faden Box: what goes where. A drawing, not a window, so it has its own English and German -->
+        <div class="scene scene-box" aria-label="The Faden Box and what goes with it" translate="no">
+          <div class="hw-head"><b>Faden Box</b><span lang="en">What goes where</span><span lang="de">Was wohin gehört</span></div>
+          <div class="hw">
+            <svg class="hw-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="wifi" d="M24 24 L33 31"/>
+              <path class="wifi" d="M22 70 L33 60"/>
+              <path d="M64 51.5 L70 51.5"/>
+              <path d="M84.5 42 L84.5 33"/>
+              <path d="M39.5 73 L39.5 80"/>
+              <path class="opt" d="M59 73 L59 80"/>
+            </svg>
+            <div class="hw-p hw-comp" data-f="hw-computer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></svg><span lang="en">Faden on your computer</span><span lang="de">Faden auf deinem Computer</span><small lang="en">sends sets: Wi-Fi or USB stick</small><small lang="de">schickt Sets: WLAN oder USB-Stick</small></div>
+            <div class="hw-p hw-phone" data-f="hw-phone"><svg class="ph" viewBox="0 0 24 40" aria-hidden="true"><rect x="2" y="1.5" width="20" height="37" rx="4"/><rect x="4.5" y="5" width="15" height="27" rx="1.5" style="fill:#0C0C0F;stroke:none"/><circle cx="8" cy="9" r="1.4" style="fill:#EB4F43;stroke:none"/><path d="M7 17h10M7 21h7" style="stroke:#F2F2F4;stroke-width:1.2"/><rect x="6.5" y="25" width="11" height="4" rx="2" style="fill:#EB4F43;stroke:none"/><path d="M10 35.5h4"/></svg><span>Faden Remote</span><small lang="en">on your phone, over Wi-Fi</small><small lang="de">auf dem Handy, per WLAN</small></div>
+            <div class="hw-case" data-f="hw-case">
+              <span class="hw-cap" lang="en">Case with a small heatsink</span><span class="hw-cap" lang="de">Gehäuse mit kleinem Kühlkörper</span>
+              <div class="hw-board pi" data-f="hw-pi"><span>Raspberry Pi Zero 2 W</span></div>
+              <div class="hw-board hub" data-f="hw-hub"><span lang="en">USB hub board</span><span lang="de">USB-Hub-Platine</span></div>
+              <div class="hw-sd" data-f="hw-card"><i></i><span lang="en">microSD card</span><span lang="de">microSD-Karte</span></div>
+            </div>
+            <div class="hw-p hw-power" data-f="hw-power"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5v5M15 2.5v5M6.5 7.5h11v4a5.5 5.5 0 0 1-11 0z M12 17v4.5"/></svg><span lang="en">Power supply</span><span lang="de">Netzteil</span><small lang="en">5 V, 2.5 A</small><small lang="de">5 V, 2,5 A</small></div>
+            <div class="hw-p hw-stick opt" data-f="hw-stick"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="9" width="9" height="12.5" rx="1.5"/><path d="M9.5 9V3.5h5V9M11 5.5v1.5M13 5.5v1.5"/></svg><span lang="en">USB stick</span><span lang="de">USB-Stick</span><small>optional</small></div>
+            <div class="hw-p hw-dac" data-f="hw-dac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="16.5" cy="12" r="2"/><path d="M6 12h5M2.5 12H0.5"/></svg><span lang="en">USB sound card</span><span lang="de">USB-Soundkarte</span></div>
+            <div class="hw-p hw-spk" data-f="hw-speakers"><span class="two"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14.5" r="4.2"/><circle cx="12" cy="6.6" r="1.7"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14.5" r="4.2"/><circle cx="12" cy="6.6" r="1.7"/></svg></span><span lang="en">Speakers or mixer</span><span lang="de">Lautsprecher oder Mischpult</span></div>
+          </div>
         </div>
 
         <div class="ring" id="ring" aria-hidden="true"></div>
@@ -1487,9 +1514,197 @@
 </article>
 
 <!-- ============ Chapter 8 ============ -->
+<header class="chapter" id="faden-box" data-s="scene=box">
+  <div lang="en"><p class="eyebrow">Chapter 8</p><h2>The Faden Box</h2><p>A small Raspberry Pi by the speakers plays the set, and your phone controls it. No computer in the room.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 8</p><h2>Die Faden Box</h2><p>Ein kleiner Raspberry Pi bei den Lautsprechern spielt das Set, und dein Handy steuert ihn. Kein Computer im Raum.</p></div>
+</header>
+
+<article class="lesson" id="box" data-s="scene=box">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>What the box is</h3>
+    <p>The Faden Box is a Raspberry Pi: a computer about the size of a pack of chewing gum, with no screen and no keys. It sits by the speakers. You prepare a set at home as usual and send it to the box. In the room, the box plays it, and you control it from your phone.</p>
+    <ul class="beats">
+      <li data-s="focus=hw-computer">At home, <b>Send to Box…</b> copies a set and its songs to the box, over Wi-Fi or on a USB stick.</li>
+      <li data-s="focus=hw-case">The box plays the set exactly as the app does. It runs Faden’s own engine, with every transition and the same loudness.</li>
+      <li data-s="focus=hw-phone">Your phone has the live view’s buttons, in the app <b>Faden Remote</b>: Start, Talk, Fade Out, More Time, Next Song, Prolong, Shorten and Wrap Up Phase.</li>
+      <li data-s="focus=hw-speakers">The box goes into the room’s speakers or mixer, like any music player.</li>
+    </ul>
+    <p class="small">On the box you can’t change songs or the curve during a session, and there’s no Listen before the room hears a change. For those, play the set from the app’s live view.</p>
+    <p class="soon-note"><span class="soon">Coming soon</span>The box plays sets today. Still to come: <b>Set Up a Box…</b>, which sets a box up in one click, the phone app Faden Remote. This chapter shows how it will work, and each lesson says what’s still coming.</p>
+  </div>
+  <div lang="de">
+    <h3>Was die Box ist</h3>
+    <p>Die Faden Box ist ein Raspberry Pi: ein Computer etwa so groß wie eine Packung Kaugummi, ohne Bildschirm und ohne Tasten. Sie steht bei den Lautsprechern. Du bereitest ein Set wie immer zu Hause vor und schickst es an die Box. Im Raum spielt die Box es, und du steuerst sie vom Handy aus.</p>
+    <ul class="beats">
+      <li data-s="focus=hw-computer">Zu Hause kopiert <b>Send to Box…</b> ein Set und seine Songs auf die Box, per WLAN oder auf einem USB-Stick.</li>
+      <li data-s="focus=hw-case">Die Box spielt das Set genau so wie die App. Auf ihr läuft dieselbe Technik wie in Faden, mit jedem Übergang und derselben Lautheit.</li>
+      <li data-s="focus=hw-phone">Dein Handy hat die Knöpfe der Live-Ansicht, in der App <b>Faden Remote</b>: Start, Talk, Fade Out, More Time, Next Song, Prolong, Shorten und Wrap Up Phase. Die App ist auf Englisch.</li>
+      <li data-s="focus=hw-speakers">Die Box kommt an die Lautsprecher oder das Mischpult im Raum, wie jeder Musikplayer.</li>
+    </ul>
+    <p class="small">Auf der Box kannst du während einer Session keine Songs und nicht die Kurve ändern, und es gibt kein Vorhören, bevor der Raum eine Änderung hört. Dafür spielst du das Set aus der Live-Ansicht der App.</p>
+    <p class="soon-note"><span class="soon">Kommt bald</span>Die Box spielt schon heute Sets. Noch kommen: <b>Set Up a Box…</b>, das eine Box mit einem Klick einrichtet, die Handy-App Faden Remote. Dieses Kapitel zeigt, wie es funktionieren wird, und jede Lektion sagt, was noch kommt.</p>
+  </div>
+</article>
+
+<article class="lesson" id="box-buy" data-s="scene=box">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>What to buy</h3>
+    <p>All of it is standard hardware from any shop that sells Raspberry Pis. Tested together: a Zero 2 W with a USB hub board and a USB sound card plays a set with every kind of transition in real time.</p>
+    <ul class="beats">
+      <li data-s="focus=hw-pi"><b>A Raspberry Pi Zero 2 W.</b> This is the box. A Raspberry Pi 3, 4 or 5 works too, but it’s bigger and needs more power.</li>
+      <li data-s="focus=hw-dac"><b>A USB sound card</b> with a line or headphone output. The Zero has no socket for sound, so the sound card makes it.</li>
+      <li data-s="focus=hw-hub"><b>A USB hub board for the Zero,</b> which fits underneath it. The Zero has only one USB port; with the hub, the sound card and a USB stick fit in at the same time. It needs no setting up.</li>
+      <li data-s="focus=hw-card"><b>A microSD card</b> of 32 GB or more, marked A1 or A2, of a “high endurance” kind. A set with its extra music takes about 1 to 1.5 GB.</li>
+      <li data-s="focus=hw-power"><b>A power supply</b> with 5 V, at least 2.5 A and a micro USB plug, such as Raspberry Pi’s own. A power bank works too.</li>
+      <li data-s="focus=hw-case"><b>A case with a small heatsink,</b> with room for the hub board underneath.</li>
+      <li data-s="focus=hw-speakers"><b>A cable</b> from the sound card to the speakers or mixer, usually a 3.5 mm jack to two RCA plugs. Check your sound card’s output and your speakers’ input first.</li>
+      <li data-s="focus=hw-stick"><b>A USB stick,</b> if you’d like to send sets without a network. Optional.</li>
+      <li data-s="focus=hw-phone"><b>A phone</b> for Faden Remote: an iPhone, or an Android phone with Android 11 or newer.</li>
+      <li data-s="focus=hw-computer"><b>A card reader,</b> if your Mac has no slot for SD cards, to set the box up. Most microSD cards come with an adapter for a full-size slot.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Was du kaufen musst</h3>
+    <p>Alles ist normale Hardware aus jedem Laden, der Raspberry Pis verkauft. Zusammen getestet: Ein Zero 2 W mit USB-Hub-Platine und USB-Soundkarte spielt ein Set mit jeder Art von Übergang in Echtzeit.</p>
+    <ul class="beats">
+      <li data-s="focus=hw-pi"><b>Ein Raspberry Pi Zero 2 W.</b> Das ist die Box. Ein Raspberry Pi 3, 4 oder 5 geht auch, ist aber größer und braucht mehr Strom.</li>
+      <li data-s="focus=hw-dac"><b>Eine USB-Soundkarte</b> mit Line- oder Kopfhörerausgang. Der Zero hat keine Buchse für Ton, darum macht ihn die Soundkarte.</li>
+      <li data-s="focus=hw-hub"><b>Eine USB-Hub-Platine für den Zero,</b> die unter ihn passt. Der Zero hat nur einen USB-Anschluss; mit dem Hub passen die Soundkarte und ein USB-Stick gleichzeitig hinein. Einrichten musst du ihn nicht.</li>
+      <li data-s="focus=hw-card"><b>Eine microSD-Karte</b> mit 32 GB oder mehr, mit A1 oder A2 gekennzeichnet, in einer „High Endurance“-Ausführung. Ein Set mit seiner zusätzlichen Musik braucht etwa 1 bis 1,5 GB.</li>
+      <li data-s="focus=hw-power"><b>Ein Netzteil</b> mit 5 V, mindestens 2,5 A und Micro-USB-Stecker, etwa das von Raspberry Pi selbst. Eine Powerbank geht auch.</li>
+      <li data-s="focus=hw-case"><b>Ein Gehäuse mit kleinem Kühlkörper,</b> mit Platz für die Hub-Platine darunter.</li>
+      <li data-s="focus=hw-speakers"><b>Ein Kabel</b> von der Soundkarte zu den Lautsprechern oder zum Mischpult, meist 3,5-mm-Klinke auf zwei Cinch-Stecker. Schau vorher, welchen Ausgang deine Soundkarte und welchen Eingang deine Lautsprecher haben.</li>
+      <li data-s="focus=hw-stick"><b>Ein USB-Stick,</b> wenn du Sets ohne Netzwerk schicken willst. Nicht nötig.</li>
+      <li data-s="focus=hw-phone"><b>Ein Handy</b> für Faden Remote: ein iPhone, oder ein Android-Handy ab Android 11.</li>
+      <li data-s="focus=hw-computer"><b>Ein Kartenleser,</b> wenn dein Mac keinen Schlitz für SD-Karten hat, um die Box einzurichten. Den meisten microSD-Karten liegt ein Adapter für einen großen Schlitz bei.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="box-setup" data-s="scene=cat;sheet=setupbox;focus=sb-name">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Setting up a box</h3>
+    <p class="soon-note"><span class="soon">Coming soon</span>Set Up a Box… isn’t in the app yet. This is how it will work.</p>
+    <p>You set a box up once, at home. <b>Set Up a Box…</b> writes everything the box needs onto its microSD card, with your Wi-Fi. Put the card into your Mac first.</p>
+    <ul class="beats">
+      <li data-s="focus=sb-name"><b>The box:</b> its name, such as “Anna’s Faden Box”. <b>Send to Box</b> and the phone show the box by this name, and its own Wi-Fi has it too.</li>
+      <li data-s="focus=sb-wifi"><b>Your Wi-Fi:</b> The network your Mac is on is filled in. If you agree, the app fills in its password too; the Mac asks for your password for that. The box needs a 2.4 GHz network.</li>
+      <li data-s="focus=sb-card"><b>The card:</b> choose the microSD card. Only removable cards from 8 to 512 GB are offered, never the Mac’s own disk.</li>
+      <li data-s="focus=sb-go"><b>Set Up Box</b> erases the card and writes the box onto it. The Mac asks for your password, as for any program that writes a whole card. The first time, the app downloads the box’s system first, about half a gigabyte. Writing takes a few minutes.</li>
+      <li data-s="scene=box;sheet=;focus=hw-case">Put the card into the box. Connect the sound card and the speakers, then the power.</li>
+      <li data-s="scene=box;sheet=;focus=hw-speakers">After a minute or two, the box chimes through the speakers: it’s on your Wi-Fi and ready, and the app says “Your box is ready”. A different sound means it couldn’t join your Wi-Fi and made its own instead. Then check that your network is 2.4 GHz and the password is right.</li>
+    </ul>
+    <p class="small">Setting up a card that already held a box erases its sets; the app sends them again. When a newer Faden comes with a newer box, the app offers <b>Update Box…</b> while the box is on your home Wi-Fi. Keep it plugged in: it takes 10 to 30 minutes.</p>
+  </div>
+  <div lang="de">
+    <h3>Eine Box einrichten</h3>
+    <p class="soon-note"><span class="soon">Kommt bald</span>Set Up a Box… ist noch nicht in der App. So wird es funktionieren.</p>
+    <p>Du richtest eine Box einmal ein, zu Hause. <b>Set Up a Box…</b> schreibt alles, was die Box braucht, auf ihre microSD-Karte, mit deinem WLAN. Steck die Karte zuerst in deinen Mac.</p>
+    <ul class="beats">
+      <li data-s="focus=sb-name"><b>The box:</b> ihr Name, etwa „Anna’s Faden Box“. <b>Send to Box</b> und das Handy zeigen die Box unter diesem Namen, und ihr eigenes WLAN heißt auch so.</li>
+      <li data-s="focus=sb-wifi"><b>Your Wi-Fi:</b> Das Netzwerk, in dem dein Mac ist, steht schon da. Wenn du zustimmst, trägt die App auch sein Passwort ein; dafür fragt der Mac nach deinem Passwort. Die Box braucht ein 2,4-GHz-Netz.</li>
+      <li data-s="focus=sb-card"><b>The card:</b> Wähl die microSD-Karte. Angeboten werden nur Wechselkarten von 8 bis 512 GB, nie die eigene Festplatte des Macs.</li>
+      <li data-s="focus=sb-go"><b>Set Up Box</b> löscht die Karte und schreibt die Box darauf. Der Mac fragt nach deinem Passwort, wie bei jedem Programm, das eine ganze Karte beschreibt. Beim ersten Mal lädt die App vorher das System der Box herunter, etwa ein halbes Gigabyte. Das Schreiben dauert ein paar Minuten.</li>
+      <li data-s="scene=box;sheet=;focus=hw-case">Steck die Karte in die Box. Schließ die Soundkarte und die Lautsprecher an, dann den Strom.</li>
+      <li data-s="scene=box;sheet=;focus=hw-speakers">Nach ein, zwei Minuten klingt ein Ton aus den Lautsprechern: Die Box ist in deinem WLAN und bereit, und die App sagt „Your box is ready“. Ein anderer Ton heißt, sie kam nicht in dein WLAN und hat stattdessen ihr eigenes aufgemacht. Dann prüf, ob dein Netz 2,4 GHz hat und das Passwort stimmt.</li>
+    </ul>
+    <p class="small">Richtest du eine Karte ein, auf der schon eine Box war, sind ihre Sets weg; die App schickt sie wieder. Kommt ein neueres Faden mit einer neueren Box, bietet die App <b>Update Box…</b> an, solange die Box in deinem WLAN zu Hause ist. Lass sie eingesteckt: Es dauert 10 bis 30 Minuten.</p>
+  </div>
+</article>
+
+<article class="lesson" id="box-send" data-s="scene=set;gen=1;sheet=box;focus=bx-extra">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Sending a set</h3>
+    <p><b>Send to Box…</b> in the set window’s <b>Export</b> menu copies the set to the box: its songs, transitions, curve, phases and loops, and everything you set.</p>
+    <ul class="beats">
+      <li data-s="focus=bx-extra"><b>Extra music per phase:</b> None, 20, 30, 40 or 60 minutes; 30 to start with. These are songs from the pool that fit each phase. The box has no catalogue, so More Time, Prolong and a longer phase choose from them.</li>
+      <li data-s="focus=bx-phases">How much extra music each phase gets. Orange means fewer songs fit than you asked for.</li>
+      <li data-s="focus=bx-size">How many songs, and about how much space. The box gets every song as FLAC, so it plays exactly what you hear. Songs already on the box aren’t sent again.</li>
+      <li data-s="focus=bx-boxes"><b>Boxes on this network</b> lists the boxes your Mac can reach. Both have to be on the same Wi-Fi: your home one, or the box’s own. Choose one and click <b>Send</b>. The first set takes a few minutes. If sending is interrupted, it carries on where it stopped.</li>
+      <li data-s="focus=bx-stick"><b>USB Stick…</b> writes the set to a stick instead, into a folder named “Track Catalogue Box”. Plug the stick into the box: it copies what’s new and writes a short report back onto the stick.</li>
+      <li data-s="focus=bx-wifi"><b>The box’s Wi-Fi</b> goes with the set: a Wi-Fi the box should join when it’s in reach, such as your studio’s, and a new password for the box’s own Wi-Fi.</li>
+      <li data-s="focus=bx-reset"><b>Make Reset Stick…</b> makes a stick that makes the box forget every phone: for a lost phone, or a box you lend to someone.</li>
+    </ul>
+    <p class="small">Never during a session: a box that’s playing live refuses a set, and a stick waits until the session ends. The box keeps every set until you remove it.</p>
+  </div>
+  <div lang="de">
+    <h3>Ein Set schicken</h3>
+    <p><b>Send to Box…</b> im Menü <b>Export</b> des Set-Fensters kopiert das Set auf die Box: seine Songs, Übergänge, Kurve, Phasen und Loops, und alles, was du eingestellt hast.</p>
+    <ul class="beats">
+      <li data-s="focus=bx-extra"><b>Extra music per phase:</b> None, 20, 30, 40 oder 60 Minuten; anfangs 30. Das sind Songs aus dem Pool, die zu jeder Phase passen. Die Box hat keinen Katalog: Gibst du dort Zeit dazu oder machst eine Phase länger, wählt sie aus diesen Songs.</li>
+      <li data-s="focus=bx-phases">Wie viel zusätzliche Musik jede Phase bekommt. Orange heißt: Es passen weniger Songs als gewünscht.</li>
+      <li data-s="focus=bx-size">Wie viele Songs, und etwa wie viel Platz. Die Box bekommt jeden Song als FLAC, damit sie genau das spielt, was du hörst. Songs, die schon auf der Box sind, werden nicht noch einmal geschickt.</li>
+      <li data-s="focus=bx-boxes"><b>Boxes on this network</b> zeigt die Boxen, die dein Mac erreicht. Beide müssen im selben WLAN sein: in deinem zu Hause oder im eigenen der Box. Wähl eine und klick <b>Send</b>. Das erste Set dauert ein paar Minuten. Wird das Senden unterbrochen, geht es dort weiter, wo es aufgehört hat.</li>
+      <li data-s="focus=bx-stick"><b>USB Stick…</b> schreibt das Set stattdessen auf einen Stick, in einen Ordner namens „Track Catalogue Box“. Steck den Stick in die Box: Sie kopiert, was neu ist, und schreibt einen kurzen Bericht zurück auf den Stick.</li>
+      <li data-s="focus=bx-wifi"><b>The box’s Wi-Fi</b> geht mit dem Set mit: ein WLAN, in das die Box gehen soll, wenn es in Reichweite ist, etwa das deines Studios, und ein neues Passwort für das eigene WLAN der Box.</li>
+      <li data-s="focus=bx-reset"><b>Make Reset Stick…</b> macht einen Stick, mit dem die Box alle Handys vergisst: für ein verlorenes Handy, oder eine Box, die du verleihst.</li>
+    </ul>
+    <p class="small">Nie während einer Session: Eine Box, die live spielt, nimmt kein Set an, und ein Stick wartet, bis die Session vorbei ist. Die Box behält jedes Set, bis du es entfernst.</p>
+  </div>
+</article>
+
+<article class="lesson" id="box-play" data-s="scene=box;focus=hw-phone">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>A session from the phone</h3>
+    <p class="soon-note"><span class="soon">Coming soon</span>Faden Remote isn’t out yet. Its live buttons are ready; choosing a set on the box, the sound check, the volume and changing phases ahead are still to come.</p>
+    <p>In the room, the box needs only power and the speakers. Your phone does the rest.</p>
+    <ul class="beats">
+      <li data-s="focus=hw-phone"><b>Connecting:</b> the phone joins the box’s Wi-Fi. At home, both are on yours. Where the box knows no Wi-Fi, such as at a venue, it makes its own, with the box’s name. Its password is <code>trackcatalogue</code> until you change it.</li>
+      <li data-s="focus=hw-phone">The first phone that connects owns the box. Another phone waits until the owner allows it. One phone controls at a time.</li>
+      <li data-s="focus=hw-speakers">Choose a set and <b>Go Live</b>: the box is ready but silent. A sound check plays 30 seconds of the set’s loudest part, at the level it will have, so you can set the speakers. The phone also sets the room’s volume. Then <b>Start</b>.</li>
+      <li data-s="focus=hw-phone">During the session the phone has the live view’s buttons: Talk, Fade Out, More Time, Next Song, Undo and End Session, and Prolong, Shorten and Wrap Up Phase under <b>Change…</b>.</li>
+      <li data-s="focus=hw-case">Any phase still to come can be made longer or shorter. Longer in one of three ways: stay at its main level, stay at its starting level, or stretch its curve. Later phases move, and the end moves with them.</li>
+    </ul>
+    <p class="small">Each change shows what it will do first, and can be undone until it’s heard.</p>
+  </div>
+  <div lang="de">
+    <h3>Eine Session vom Handy aus</h3>
+    <p class="soon-note"><span class="soon">Kommt bald</span>Faden Remote ist noch nicht erschienen. Die Live-Knöpfe sind fertig; ein Set auf der Box wählen, der Soundcheck, die Lautstärke und spätere Phasen ändern kommen noch.</p>
+    <p>Im Raum braucht die Box nur Strom und die Lautsprecher. Den Rest macht dein Handy.</p>
+    <ul class="beats">
+      <li data-s="focus=hw-phone"><b>Verbinden:</b> Das Handy geht ins WLAN der Box. Zu Hause sind beide in deinem. Kennt die Box kein WLAN, etwa an einem fremden Ort, macht sie ihr eigenes auf, mit dem Namen der Box. Sein Passwort ist <code>trackcatalogue</code>, bis du es änderst.</li>
+      <li data-s="focus=hw-phone">Das erste Handy, das sich verbindet, gehört zur Box. Ein anderes Handy wartet, bis das erste es erlaubt. Es steuert immer nur ein Handy.</li>
+      <li data-s="focus=hw-speakers">Wähl ein Set und <b>Go Live</b>: Die Box ist bereit, aber still. Ein Soundcheck spielt 30 Sekunden aus dem lautesten Teil des Sets, so laut, wie es sein wird, damit du die Lautsprecher einstellen kannst. Das Handy stellt auch die Lautstärke im Raum ein. Dann <b>Start</b>.</li>
+      <li data-s="focus=hw-phone">Während der Session hat das Handy die Knöpfe der Live-Ansicht: Talk, Fade Out, More Time, Next Song, Undo und End Session, und Prolong, Shorten und Wrap Up Phase unter <b>Change…</b>.</li>
+      <li data-s="focus=hw-case">Jede Phase, die noch kommt, kann länger oder kürzer werden. Länger auf eine von drei Arten: auf ihrer Hauptstufe bleiben, auf ihrer Anfangsstufe bleiben oder ihre Kurve strecken. Spätere Phasen verschieben sich, und das Ende mit ihnen.</li>
+    </ul>
+    <p class="small">Jede Änderung zeigt zuerst, was sie tut, und lässt sich rückgängig machen, bis sie zu hören ist.</p>
+  </div>
+</article>
+
+<article class="lesson" id="box-care" data-s="scene=box;focus=hw-power">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Power, Wi-Fi and after the session</h3>
+    <ul class="beats">
+      <li data-s="focus=hw-power"><b>If the power goes,</b> the box carries on by itself about 30 to 40 seconds later, from where the music stopped, with a short fade-in. The phone says “Continued after a restart”. Pulling the plug doesn’t damage the box.</li>
+      <li data-s="focus=hw-phone"><b>Wi-Fi:</b> when it starts, the box joins a Wi-Fi it knows, if one is in reach. Otherwise it makes its own. It can’t do both at once.</li>
+      <li data-s="focus=hw-computer"><b>After a session with live changes,</b> the box keeps the set as it was played. The next time you send to the box, or plug in its stick, the app takes it back and keeps it next to your set, with its audio file.</li>
+      <li data-s="focus=hw-case"><b>No internet needed</b> to play. The box only uses it for updates, at home.</li>
+    </ul>
+    <p class="small">The box’s own Wi-Fi starts with the same password on every box, <code>trackcatalogue</code>. Change it under <b>The box’s Wi-Fi</b> when you send a set, so strangers stay off its network.</p>
+  </div>
+  <div lang="de">
+    <h3>Strom, WLAN und nach der Session</h3>
+    <ul class="beats">
+      <li data-s="focus=hw-power"><b>Fällt der Strom aus,</b> macht die Box nach etwa 30 bis 40 Sekunden von selbst weiter, dort, wo die Musik aufgehört hat, mit einem kurzen Einblenden. Das Handy zeigt „Continued after a restart“. Den Stecker zu ziehen schadet der Box nicht.</li>
+      <li data-s="focus=hw-phone"><b>WLAN:</b> Beim Start geht die Box in ein WLAN, das sie kennt, wenn eins in Reichweite ist. Sonst macht sie ihr eigenes auf. Beides gleichzeitig geht nicht.</li>
+      <li data-s="focus=hw-computer"><b>Nach einer Session mit Live-Änderungen</b> behält die Box das Set so, wie es gespielt wurde. Wenn du das nächste Mal an die Box schickst oder ihren Stick einsteckst, holt die App es zurück und legt es neben dein Set, mit seiner Audiodatei.</li>
+      <li data-s="focus=hw-case"><b>Kein Internet nötig</b> zum Spielen. Die Box braucht es nur für Updates, zu Hause.</li>
+    </ul>
+    <p class="small">Das eigene WLAN der Box hat anfangs auf jeder Box dasselbe Passwort, <code>trackcatalogue</code>. Ändere es unter <b>The box’s Wi-Fi</b>, wenn du ein Set schickst, damit Fremde draußen bleiben.</p>
+  </div>
+</article>
+
+<!-- ============ Chapter 9 ============ -->
 <header class="chapter" id="more" data-s="scene=set;gen=1">
-  <div lang="en"><p class="eyebrow">Chapter 8</p><h2>Saving, exporting and the rest</h2><p>Files, the box, the keys, and what to do when something isn't right.</p></div>
-  <div lang="de"><p class="eyebrow">Kapitel 8</p><h2>Speichern, exportieren und der Rest</h2><p>Dateien, die Box, die Tasten, und was zu tun ist, wenn etwas nicht stimmt.</p></div>
+  <div lang="en"><p class="eyebrow">Chapter 9</p><h2>Saving, exporting and the rest</h2><p>Files, the keys, and what to do when something isn't right.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 9</p><h2>Speichern, exportieren und der Rest</h2><p>Dateien, die Tasten, und was zu tun ist, wenn etwas nicht stimmt.</p></div>
 </header>
 
 <article class="lesson" id="saving" data-s="scene=set;gen=1;focus=setname">
@@ -1521,20 +1736,6 @@
       <li data-s="sheet=;focus=exportbtn"><b>Export › Quick Export for Sending</b> (<kbd>⇧⌘E</kbd>) überspringt alle Fragen: AAC mit 192 kbps, mit der Trackliste als Text, direkt in deinen Downloads-Ordner. Ein früherer wird nie überschrieben; der nächste bekommt eine Nummer.</li>
       <li data-s="sheet=;focus=">Jeder Song wird auf dieselbe Lautheit gebracht, −16 LUFS, um höchstens 12 dB lauter oder leiser, und ein Limiter verhindert, dass die lautesten Stellen verzerren.</li>
     </ul>
-  </div>
-</article>
-
-<article class="lesson" id="box" data-s="scene=set;gen=1;sheet=box" data-mac>
-  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
-  <div lang="en">
-    <h3>Send to Box</h3>
-    <p>A box is a small Raspberry Pi that plays a set by the speakers, controlled from a phone, with no computer in the room. <b>Send to Box…</b> copies a set and its songs to a box on your network, or to a USB stick for it.</p>
-    <p class="small">A box is set up once, with its own instructions. Sending from Windows comes later.</p>
-  </div>
-  <div lang="de">
-    <h3>Send to Box</h3>
-    <p>Eine Box ist ein kleiner Raspberry Pi, der ein Set über die Lautsprecher spielt, gesteuert vom Handy, ohne Computer im Raum. <b>Send to Box…</b> kopiert ein Set und seine Songs auf eine Box im Netzwerk, oder auf einen USB-Stick für sie.</p>
-    <p class="small">Eine Box wird einmal eingerichtet, mit eigener Anleitung. Das Senden von Windows aus kommt später.</p>
   </div>
 </article>
 

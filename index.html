@@ -400,6 +400,19 @@ h1,h2,h3,h4,h5{text-wrap:balance}
 .room-grid h3{font:600 20px/1.2 var(--serif);margin:0 0 9px}
 .room-grid p{color:var(--fg2);margin:0;font-size:15px}
 @media (max-width:760px){.room-grid{grid-template-columns:minmax(0,1fr)}}
+.box-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(40px,6vw,64px);padding:clamp(20px,3vw,32px);border-radius:16px;background:var(--night-2,#1D1D21);box-shadow:0 0 0 1px var(--sep)}
+.box-band .eyebrow{margin-bottom:10px}
+.box-band h3{font:600 clamp(22px,2.6vw,28px)/1.15 var(--serif);margin:0 0 10px}
+.box-band p{color:var(--fg2);margin:0 0 12px;font-size:15px;max-width:62ch}
+.box-band p:last-child{margin-bottom:0}
+.box-more{font-size:14px!important}
+.soon{display:inline-block;font:600 10px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;padding:3px 6px;border-radius:5px;background:rgba(240,144,30,.18);color:#F5A54A;vertical-align:2px;margin-right:8px;white-space:nowrap}
+.box-pic{width:100%;height:auto;display:block}
+.box-pic path,.box-pic rect,.box-pic circle{fill:none;stroke:var(--fg2);stroke-width:1.6}
+.box-pic .wl{stroke:var(--accent);stroke-dasharray:4 5}
+.box-pic .scr{fill:#0C0C0F;stroke:none}.box-pic .red{fill:var(--live);stroke:none}.box-pic .txt{stroke:#F2F2F4;stroke-width:1.3}
+.box-pic .pi{fill:#2E8B57;stroke:none}.box-pic .hub{fill:#4A4A52;stroke:none}.box-pic .cs{stroke-dasharray:3 3}
+@media (max-width:760px){.box-band{grid-template-columns:minmax(0,1fr)}.box-pic{max-width:260px}}
 
 /* ---------- Download ---------- */
 .get{padding-block:clamp(64px,9vw,120px)}
@@ -775,6 +788,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div><h3>Ready but silent</h3><p>Go Live checks that the drives are connected and the backup has started. The room hears nothing until you press Start.</p></div>
       <div><h3>Every change checked first</h3><p>Prolong, Shorten and Wrap Up Phase show when a change will be heard and which songs come and go. Only Confirm makes it, and Undo works until it plays. With headphones on a second output, you hear it before the room does.</p></div>
       <div><h3>A backup while it plays</h3><p>The app keeps a copy of the set as it plays in your Downloads folder. If the app or the computer stops, Continue Session plays on from where the music stopped.</p></div>
+    </div>
+    <div class="box-band">
+      <div>
+        <p class="eyebrow">Faden Box</p>
+        <h3>Or leave the computer at home</h3>
+        <p>A Raspberry Pi the size of a pack of chewing gum plays the set by the speakers, and your phone controls it: Start, Talk, Fade Out, More Time, and longer or shorter phases. You send it sets from the app, over Wi-Fi or on a USB stick. If the power goes, it carries on by itself from where the music stopped.</p>
+        <p class="box-more"><span class="soon">Coming soon</span>Setting up a box in one click from the app, and Faden Remote, the phone app. What to buy and how it all works is in the tutorial: <a href="tutorial.html#faden-box">for the Mac</a> and <a href="tutorial-windows.html#faden-box">for Windows</a>.</p>
+      </div>
+      <svg class="box-pic" viewBox="0 0 240 120" role="img" aria-label="A phone controls the box over Wi-Fi; the box plays to the speakers">
+        <path class="wl" d="M62 66 L96 66"/><path class="ln" d="M164 66 L186 66"/>
+        <rect class="ph" x="22" y="30" width="38" height="70" rx="7"/><rect class="scr" x="27" y="38" width="28" height="50" rx="2"/><circle cx="33" cy="45" r="2.4" class="red"/><rect x="31" y="74" width="20" height="7" rx="3.5" class="red"/><path class="txt" d="M31 55h20M31 62h13"/>
+        <rect class="cs" x="98" y="44" width="66" height="44" rx="8"/><rect class="pi" x="106" y="52" width="50" height="16" rx="3"/><rect class="hub" x="106" y="71" width="50" height="10" rx="2"/>
+        <rect class="sp" x="188" y="26" width="34" height="74" rx="5"/><circle class="cone" cx="205" cy="74" r="11"/><circle class="cone" cx="205" cy="44" r="5"/>
+      </svg>
     </div>
   </div>
 </section>

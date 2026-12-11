@@ -639,6 +639,47 @@ kbd{font:600 12px/1 var(--ui);padding:2px 5px;border-radius:5px;background:var(-
 
 footer{border-top:1px solid var(--sep);padding-block:24px;color:var(--fg2);font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+/* ---------- The Faden Box: a drawing of what goes where (not a window) ---------- */
+.win[data-scene="box"] .scene-box{opacity:1;visibility:visible;transition:opacity .4s ease}
+.scene-box{padding:14px 16px 12px;background:var(--window)}
+.hw-head{display:flex;align-items:baseline;gap:10px;flex:none;font-size:clamp(11px,2cqw,13px);color:var(--fg2)}
+.hw-head b{font:600 clamp(14px,2.8cqw,19px)/1.2 var(--serif);color:var(--fg)}
+.hw{position:relative;flex:1;min-height:0;margin-top:6px}
+.hw-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hw-lines path{fill:none;stroke:var(--fg3);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.hw-lines .wifi{stroke:var(--accent);stroke-dasharray:3 4}
+.hw-lines .opt{stroke-dasharray:2 3}
+.hw-p{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;border-radius:10px;background:var(--sidebar);box-shadow:0 0 0 1px var(--sep);padding:4px;font-size:clamp(9px,1.9cqw,12.5px);line-height:1.2;color:var(--fg)}
+.hw-p small{font-size:clamp(8px,1.55cqw,11px);color:var(--fg2)}
+.hw-p svg{width:clamp(18px,5.2cqw,38px);height:auto;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hw-p.opt{background:none;box-shadow:none;outline:1.5px dashed var(--fg3);outline-offset:-1px}
+.hw-comp{left:1%;top:3%;width:23%;height:36%}
+.hw-phone{left:3%;top:49%;width:19%;height:48%}
+.hw-phone svg.ph{width:clamp(20px,5.6cqw,40px)}
+.hw-power{left:30%;top:79%;width:19%;height:20%}
+.hw-stick{left:51%;top:79%;width:16%;height:20%}
+.hw-dac{left:70%;top:42%;width:29%;height:19%}
+.hw-spk{left:70%;top:3%;width:29%;height:30%}
+.hw-spk .two{display:flex;gap:4px}
+.hw-case{position:absolute;left:33%;top:12%;width:31%;height:61%;border-radius:12px;border:1.5px dashed var(--fg3);padding:5px 7px 7px;display:flex;flex-direction:column;gap:5px;font-size:clamp(9px,1.9cqw,12.5px);line-height:1.2}
+.hw-cap{font-size:clamp(8px,1.55cqw,11px);color:var(--fg2);text-align:center}
+.hw-board{flex:1;min-height:0;border-radius:6px;display:grid;place-items:center;text-align:center;padding:3px;color:#fff;font-weight:600;position:relative}
+.hw-board.pi{background:#2E8B57;flex:1.3}
+.hw-board.pi::before{content:"";position:absolute;left:6%;right:6%;top:5px;height:3px;background:repeating-linear-gradient(90deg,#E3C36A 0 3px,transparent 3px 6px);opacity:.9}
+.hw-board.hub{background:#4A4A52}
+.hw-sd{flex:.8;min-height:0;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:6px;background:var(--sidebar);box-shadow:0 0 0 1px var(--sep)}
+.hw-sd i{width:clamp(9px,1.8cqw,14px);aspect-ratio:11/15;background:#2D5FB0;clip-path:polygon(0 0,70% 0,100% 18%,100% 100%,0 100%);flex:none}
+@container win (max-width:520px){.scene-box{padding:10px 10px 8px}.hw-p small{display:none}.hw-cap{display:none}}
+.soon{display:inline-block;font:600 9.5px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;padding:3px 6px 3px;border-radius:5px;background:var(--orange-soft);color:var(--orange);vertical-align:3px;margin:0 6px 0 2px;white-space:nowrap}
+.lesson .soon{font-size:10.5px;vertical-align:4px}
+.soon-note{font-size:14px;color:var(--fg2)}
+.sheet-l .sub.orange{color:var(--orange)}
+.sheet-l .sub.red{color:var(--live)}
+.bx-lines{margin:6px 0 6px}.bx-lines .sub{margin:0 0 2px}
+.bx-disc{display:flex;align-items:center;gap:4px;font-size:11.5px;margin:8px 0 0}
+.bx-disc .ico{transform:rotate(-90deg);width:10px;height:10px}
+.sheet-l .sbtns{flex-wrap:wrap}
+
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .trow.new,.chip.pop{animation:none}

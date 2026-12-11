@@ -841,7 +841,25 @@ function sheetHTML(name) {
     case 'review': { const m = S.model, i = Math.min(3, m.clips.length - 1); return S1('Review', `Transition ${i} of ${m.clips.length - 1} · ${esc(m.clips[i - 1]?.song.title || '')} → ${esc(m.clips[i]?.song.title || '')}`, '<p class="sub">Every transition, every join inside a song and every phase start, 5 seconds either side.</p>', btns(sbtn('Replay'), sbtn('Adjust'), sbtn('Next'), sbtn('Keep', 1))); }
     case 'exportsheet': return S1('Export “Tuesday Group”', 'One audio file of the whole set.', og('', 'Format', ['FLAC (lossless, 24-bit)', 'WAV, 24-bit', 'WAV, 16-bit (CD quality)', 'MP3, 320 kbps'].map((t, i) => row('', `<span class="cb${i ? '' : ' on'}"><i style="border-radius:50%"></i>${t}</span>`)).join('')) + row('', cbx('Also save the tracklist, as text and CSV', true)), btns(sbtn('Cancel'), sbtn('Choose Folder and Export…', 1)));
     case 'transitions': return transitionsSheet();
-    case 'box': return S1('Send to Box', 'Copies “Tuesday Group” and its songs.', og('', 'Send to', row('', '<span class="cb on"><i style="border-radius:50%"></i>Box 2D70 · on this network</span>') + row('', '<span class="cb"><i style="border-radius:50%"></i>A USB stick for a box</span>')), btns(sbtn('Cancel'), sbtn('Send', 1)));
+    case 'box': {   // Send to Box… (ADR-0074), as the Mac's window has it
+      const radio = (t, on) => `<span class="cb${on ? ' on' : ''}"><i style="border-radius:50%"></i>${t}</span>`;
+      const ph = [['Evocative: 30 min of extra music'], ['Breakthrough: 30 min of extra music'], ['Heart: only 18 min of extra music fit', 1], ['Meditative: 30 min of extra music']];
+      return S1('Send “Tuesday Group” to a Box', '',
+        row('Extra music per phase', popb('30 min'), 'bx-extra')
+        + `<div class="bx-lines" data-f="bx-phases">${ph.map(([t, short]) => `<p class="sub${short ? ' orange' : ''}">${t}</p>`).join('')}</div>`
+        + `<p class="sub" data-f="bx-size">41 songs, about 1.2 GB as FLAC. Songs already on the box aren’t sent again.</p>`
+        + og('bx-boxes', 'Boxes on this network', row('', radio('Anna’s Faden Box', true)))
+        + `<p class="bx-disc" data-f="bx-wifi">${ic('chev')}<span>The box’s Wi-Fi</span></p>`,
+        `<div class="sbtns"><button class="mini" type="button" data-act="close" data-f="bx-reset" style="margin-right:auto">Make Reset Stick…</button>${sbtn('Cancel')}<button class="mini" type="button" data-act="close" data-f="bx-stick">USB Stick…</button><button class="mini go" type="button" data-act="close" data-f="bx-send">Send</button></div>`);
+    }
+    case 'setupbox': {   // Set Up a Box… (ADR-0084): not built yet, so the sketch says it's coming
+      const radio = (t, on) => `<span class="cb${on ? ' on' : ''}"><i style="border-radius:50%"></i>${t}</span>`;
+      return S1('Set Up a Box <span class="soon">Coming soon</span>', 'Writes the Faden Box onto a microSD card, with your Wi-Fi.',
+        og('sb-name', '1 · The box', row('Name', fld('Anna’s Faden Box')))
+        + og('sb-wifi', '2 · Your Wi-Fi', row('Network', fld('Anna’s Wi-Fi')) + row('Password', fld('••••••••••')) + '<p class="sub">The box needs a 2.4 GHz network.</p>')
+        + og('sb-card', '3 · The card', row('', radio('SD Card · 32 GB', true)) + '<p class="sub red">Everything on this card will be erased.</p>'),
+        btns(sbtn('Cancel'), '<button class="mini go" type="button" data-act="close" data-f="sb-go">Set Up Box</button>'));
+    }
   }
   return '';
 }
