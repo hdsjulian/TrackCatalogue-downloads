@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Track Catalogue</title>
-<meta name="description" content="Track Catalogue builds music sets for holotropic breathwork: you shape the session's intensity, the app picks songs from your music, orders them and blends each into the next.">
+<title>Faden</title>
+<meta name="description" content="Faden builds pre-recorded music sets for sessions such as breathwork or yoga: you shape the session's intensity, the app picks songs from your music, orders them and blends each into the next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
-/* Track Catalogue website.
+/* The Faden website.
    Layout: a sticky app window beside six steps. Scrolling through a step changes what the window shows.
    Colours and type follow the app (TrackCatalogue/Design/Design.swift, ADR-0023): the intensity scale
    "night to fire" is the only expressive colour. Everything else is system greys, the accent blue for
@@ -409,11 +409,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <body>
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="app-icon.png" alt="">Track Catalogue</a>
+    <a class="brand" href="#top"><img src="app-icon.png" alt="">Faden</a>
     <nav class="nav" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#songs">Each song</a>
       <a href="#room">In the room</a>
+      <a href="tutorial.html">Tutorial</a>
     </nav>
     <a class="cap primary" href="#get">Download</a>
   </div>
@@ -423,9 +424,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="wrap">
     <div class="hero-head">
       <div>
-        <p class="eyebrow">For holotropic breathwork</p>
+        <p class="eyebrow">For breathwork, yoga and every session with a shape</p>
         <h1>Draw the session. The music follows.</h1>
-        <p class="lede">Track Catalogue builds music sets for breathwork sessions. You shape how intensity rises and falls. The app picks songs from your own music, puts them in order and blends each one into the next. Then you play the set in the room, and change it there if the room needs something else.</p>
+        <p class="lede">Faden builds pre-recorded music sets: one continuous piece of music for a session, such as breathwork, yoga or a dance journey. You shape how intensity rises and falls. The app picks songs from your own music, puts them in order and blends each one into the next. Then you play the set in the room, and change it there if the room needs something else.</p>
         <div class="cta">
           <a class="cap primary big" href="#get">Download for Mac and Windows</a>
           <a class="cap big" href="#how">See how it works</a>
@@ -453,7 +454,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <div class="sec-head">
       <p class="eyebrow">How it works</p>
       <h2>A set in six steps</h2>
-      <p>Scroll through the steps. The window beside them is a working sketch of the app with example songs: drag the curve, rate songs, swap them, and go live.</p>
+      <p>Scroll through the steps. The window beside them is a working sketch of the app with example songs: drag the curve, rate songs, swap them, and go live. Every feature, step by step and in German too, is in the tutorial: <a href="tutorial.html">for the Mac</a> and <a href="tutorial-windows.html">for Windows</a>.</p>
     </div>
     <div class="how-grid">
       <div class="stage-col" id="stageCol">
@@ -580,7 +581,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
         <article class="step" data-title="Shape the set">
           <p class="step-eb"><span>Step 3 of 6</span><span class="prog"><i></i></span></p>
           <h3>Shape the set</h3>
-          <p>Choose how long the set is and how intense it should be from start to end. New sets start with the Breathwork Arc and its four phases: Evocative, Breakthrough, Heart and Meditative.</p>
+          <p>Choose how long the set is and how intense it should be from start to end. New sets start with the Breathwork Arc and its four phases, Evocative, Breakthrough, Heart and Meditative; rename them for yoga or any other kind of session.</p>
           <div class="seg presets" id="presetSeg" role="group" aria-label="Curve presets"></div>
           <p class="small">Drag a point to move it. Click the line to add one. Double-click a point to remove it. The curve is relative to the set's length, so the same shape fits one hour or three.</p>
         </article>
@@ -669,10 +670,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 <section class="get" id="get">
   <div class="wrap get-grid">
-    <img class="get-icon" src="app-icon.png" alt="The Track Catalogue icon: a curve rising from night blue to fire under a star">
+    <img class="get-icon" src="app-icon.png" alt="The Faden icon: a curve rising from night blue to fire under a star">
     <div>
-      <h2>Get Track Catalogue</h2>
-      <p class="lede">For Mac and Windows. It updates itself from inside the app.</p>
+      <h2>Get Faden</h2>
+      <p class="lede">For Mac and Windows. It updates itself from inside the app. Until version 0.9.11 it was called Track Catalogue.</p>
       <div class="dl">
         <a href="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/latest" target="_blank" rel="noopener"><b>Download for Mac</b><span>macOS 15 Sequoia or later. Apple Silicon and Intel.</span></a>
         <a href="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/latest" target="_blank" rel="noopener"><b>Download for Windows</b><span>An installer, or a zip to run without installing.</span></a>
@@ -684,7 +685,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 
 <footer>
   <div class="wrap">
-    <span>Track Catalogue</span>
+    <span>Faden</span>
     <span>Your music is never changed, moved or deleted. The app only reads it.</span>
   </div>
 </footer>
@@ -1692,6 +1693,9 @@ onScroll();
 flush();   // the first frame is complete without waiting
 kick();
 })();
+</script>
+<script>/* On Windows, the tutorial link goes to the Windows tutorial. */
+if (/Windows/.test(navigator.userAgent)) document.querySelectorAll('.nav a[href="tutorial.html"]').forEach(a => { a.href = 'tutorial-windows.html'; });
 </script>
 </body>
 </html>

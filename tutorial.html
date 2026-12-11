@@ -1,0 +1,1677 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-os="mac" data-title-en="Faden Tutorial for the Mac" data-title-de="Faden-Anleitung für den Mac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faden Tutorial for the Mac</title>
+<meta name="description" content="Every part of Faden on the Mac, step by step, beside a working sketch of the app. In English and German.">
+<link rel="icon" href="app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<link rel="stylesheet" href="tutorial.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="https://hdsjulian.github.io/TrackCatalogue-downloads/"><img src="app-icon.png" alt="">Faden</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="https://hdsjulian.github.io/TrackCatalogue-downloads/"><span lang="en">Overview</span><span lang="de">Überblick</span></a>
+      <a href="#top" aria-current="page"><span lang="en">Tutorial</span><span lang="de">Anleitung</span></a>
+      <button type="button" id="tocBtn" aria-expanded="false" aria-controls="tocPop"><span lang="en">Contents</span><span lang="de">Inhalt</span></button>
+    </nav>
+    <div class="lang os" role="group" aria-label="App">
+      <a href="tutorial.html" aria-current="page">Mac</a>
+      <a href="tutorial-windows.html">Windows</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language · Sprache">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="de" aria-pressed="false">DE</button>
+    </div>
+    <a class="cap primary" href="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/latest" target="_blank" rel="noopener">Download</a>
+  </div>
+</header>
+<nav class="toc-pop" id="tocPop" hidden aria-label="Contents"></nav>
+
+<section class="hero night" id="top">
+  <div class="wrap">
+    <div lang="en">
+      <p class="eyebrow">Tutorial</p>
+      <h1>Every part of Faden, step by step</h1>
+      <p class="lede">Faden builds pre-recorded music sets: one continuous piece of music for a session, such as breathwork or yoga, that rises and falls the way you plan it. This tutorial goes through all of it, in eight chapters. The app beside the lessons follows along as you read, and you can try things in it.</p>
+      <p class="lede-note">This is the tutorial for the Mac. The Windows app is laid out differently and speaks German when Windows does; it has <a href="tutorial-windows.html">its own tutorial</a>.</p>
+    </div>
+    <div lang="de">
+      <p class="eyebrow">Anleitung</p>
+      <h1>Faden, Schritt für Schritt</h1>
+      <p class="lede">Faden baut vorbereitete Musik-Sets: ein durchgehendes Stück Musik für eine Session, etwa Breathwork oder Yoga, das so steigt und fällt, wie du es planst. Diese Anleitung geht alles durch, in acht Kapiteln. Die App neben den Lektionen geht beim Lesen mit, und du kannst darin ausprobieren.</p>
+      <p class="lede-note">Das ist die Anleitung für den Mac. Die ist auf Englisch: Knöpfe und Menüs stehen hier so, wie du sie auf dem Bildschirm siehst, <b>fett</b> und auf Englisch. Die Windows-App ist anders aufgebaut und spricht Deutsch, wenn Windows es tut; für sie gibt es <a href="tutorial-windows.html">eine eigene Anleitung</a>.</p>
+    </div>
+    <ol class="chapters" id="chapterGrid"></ol>
+  </div>
+</section>
+
+<main class="wrap tut" id="tut">
+  <nav class="toc" id="toc" aria-label="Contents"></nav>
+
+  <div class="stage-col" id="stageCol">
+    <div class="stage">
+      <div class="win" id="win" data-scene="cat">
+
+        <!-- The catalogue window -->
+        <div class="scene scene-cat" aria-label="The catalogue window">
+          <div class="tb">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tcap static hide-xs" data-f="catmenu" data-ic="library">This Mac <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3"/></svg></span>
+            <span class="tb-title" data-f="cattitle"><b id="catName">This Mac</b><span id="catSub">No songs</span></span>
+            <label class="search hide-s" data-f="search"><span data-ic="search"></span><input id="searchIn" type="search" placeholder="Search" aria-label="Search title, artist or album" autocomplete="off"></label>
+            <span class="sp"></span>
+            <span class="tgroup hide-m" data-f="addremove" aria-hidden="true"><span data-ic="plus"></span><span data-ic="minus"></span><span data-ic="refresh"></span></span>
+            <button class="tcap hide-xs" id="btnRetrain" type="button" data-f="retrain">Re-train</button>
+            <button class="tcap hide-s" id="btnNewSet" type="button" data-f="newset" data-ic="newset">New Set</button>
+            <button class="tcap" id="btnInsp" type="button" data-f="inspbtn" data-ic="sidebar" aria-label="Inspector"></button>
+          </div>
+          <div class="cat-body">
+            <div class="cat" data-f="table">
+              <div class="trow thead" id="catHead" aria-hidden="true"></div>
+              <div class="tbody" id="catBody"></div>
+              <div class="drop" id="catDrop"><div><span data-ic="note"></span><b>Drop Music Here</b><span>MP3, FLAC, WAV, M4A or AIFF, or whole folders</span></div></div>
+            </div>
+            <aside class="insp" id="insp" hidden data-f="insp"><div class="insp-in" id="inspIn"></div></aside>
+            <div class="ov" id="catOv" hidden></div>
+          </div>
+        </div>
+
+        <!-- The set window -->
+        <div class="scene scene-set" aria-label="The set window">
+          <div class="tb">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="tb-name" data-f="setname">Tuesday Group.tcset</span>
+            <span class="sp"></span>
+            <button class="tcap" id="btnCurve" type="button" data-f="curvebtn" data-ic="curve" aria-label="Curve"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 6.5l3 3 3-3"/></svg></button>
+            <button class="tcap hide-s" id="btnOpts" type="button" data-f="optsbtn" data-ic="clock"><span id="optsLbl">58–62 min</span></button>
+            <button class="tcap hide-m" id="btnAgain" type="button" data-f="againbtn" data-ic="refresh" aria-label="Generate Again"></button>
+            <button class="tcap" id="btnGen" type="button" data-f="genbtn" data-ic="sparkle"><span class="hide-xs">Generate</span></button>
+            <button class="tcap hide-m" id="btnReview" type="button" data-f="reviewbtn">Review</button>
+            <button class="tcap hide-m" id="btnExport" type="button" data-f="exportbtn" data-ic="share" aria-label="Export"></button>
+            <button class="tcap" id="btnLive" type="button" data-f="livebtn" data-ic="live"><span class="hide-xs">Go Live</span></button>
+          </div>
+          <div class="set-body">
+            <aside class="pool" data-f="pool" aria-label="The pool">
+              <div class="pool-list" id="poolList"></div>
+              <div class="pool-foot" data-f="poolfoot"><span id="poolCount"></span><span aria-hidden="true">⋯ ⌄</span></div>
+            </aside>
+            <div class="set-main">
+              <div class="adjust" id="adjBar" hidden data-f="adjust"><span>Adjusting the running set</span><span class="sp"></span><button class="mini" type="button" tabindex="-1">−</button><button class="mini" type="button" tabindex="-1">+</button><button class="mini hide-s" type="button" tabindex="-1">Preset for the Rest</button><button class="mini hide-xs" type="button" tabindex="-1">Cancel</button><button class="mini go" type="button" tabindex="-1">Adjust Running Set</button></div>
+              <div class="tl" id="tlWrap" data-f="timeline">
+                <div class="lyr" id="lyr" data-f="layers" role="group" aria-label="Chart layers"><button type="button" data-l="i">Intensity</button><button type="button" data-l="w">Waveform</button><button type="button" data-l="v">Vocals</button><button type="button" data-l="vol">Volume</button></div>
+                <svg id="tlSvg" class="tl-svg" role="img" aria-label="The set's timeline: its phases, the intensity curve and the songs"></svg>
+              </div>
+              <div class="transport" data-f="transport">
+                <button class="tp-btn play" id="tpPlay" type="button" aria-label="Play"></button>
+                <span class="tp-lbl">Preview</span>
+                <button class="tp-btn skip" id="tpBack" type="button" aria-label="Back 15 seconds" data-ic="back"></button>
+                <button class="tp-btn skip" id="tpFwd" type="button" aria-label="Forward 15 seconds" data-ic="fwd"></button>
+                <b class="tp-time" id="tpTime">0:00</b><span class="tp-of" id="tpOf"></span>
+                <span class="tp-ph" id="tpPh"></span>
+                <span class="tp-now" id="tpNow"></span>
+                <span class="sp"></span>
+                <span class="tp-left" id="tpLeft"></span>
+              </div>
+              <div class="details" id="details" data-f="details"><div class="det" id="det"></div></div>
+            </div>
+            <div class="ov" id="setOv" hidden></div>
+          </div>
+        </div>
+
+        <!-- The live view: always dark -->
+        <div class="scene scene-live night" aria-label="The live view">
+          <div class="lv-top">
+            <div class="lv-id"><span class="live-badge" data-f="badge"><i></i>LIVE</span><span class="lv-name">Tuesday Group</span></div>
+            <div class="lv-meta" data-f="lvmeta"><span id="lvClock" data-f="clock">10:15</span><button type="button" class="hide-s" tabindex="-1">Full Screen</button><button type="button" class="hide-s" id="lvShow" tabindex="-1">Show Set</button><button type="button" id="lvEnd">End Session</button></div>
+          </div>
+          <p class="lv-sub" id="lvSub"></p>
+          <div class="lv-mid">
+            <div data-f="lvtime">
+              <p class="eb" id="lvPhase" data-f="lvphase"></p>
+              <p class="lv-big" id="lvBig">0:00</p>
+              <p class="lv-left" id="lvLeft"></p>
+            </div>
+            <div class="lv-now" data-f="lvnow">
+              <p class="eb">Now</p>
+              <p class="t" id="lvNow"></p>
+              <p class="a" id="lvNowA"></p>
+              <p class="eb" id="lvNextEb">Next</p>
+              <p class="t2" id="lvNext"></p>
+            </div>
+          </div>
+          <div class="lv-chart" id="lvChart" data-f="lvchart"><svg id="lvSvg" class="tl-svg live" role="img" aria-label="The set's shape with the playhead"></svg></div>
+          <div class="lv-msg" role="status" data-f="lvmsg"><span id="lvMsgT"></span><button class="link" id="lvUndo" type="button" hidden>Undo</button></div>
+          <div class="lv-ctl" data-f="lvctl">
+            <button class="lv-pre" id="lvPre" type="button" hidden>Pre Loop</button>
+            <button class="lv-skip lv-need" id="lvBack" type="button" aria-label="Back 15 seconds" data-ic="back"></button>
+            <button class="lv-play start" id="lvPlay" type="button">Start</button>
+            <button class="lv-skip lv-need" id="lvFwd" type="button" aria-label="Forward 15 seconds" data-ic="fwd"></button>
+          </div>
+          <div class="lv-btns" data-f="lvbtns">
+            <button class="lb lv-need" id="lvTalk" type="button" data-f="talk"><span data-ic="mic"></span><span>Talk</span><span class="k">T</span></button>
+            <button class="lb lv-need" id="lvFade" type="button" data-f="fade"><span data-ic="fade"></span><span>Fade Out</span><span class="k">F</span></button>
+            <div class="lb lb-more" data-f="more"><span data-ic="plusc">More Time</span><span class="row"><button class="lv-need" type="button" data-more="5">+5</button><button class="lv-need" type="button" data-more="10">+10</button><button class="lv-need" type="button" data-more="20">+20</button></span></div>
+            <button class="lb lv-need" id="lvNextBtn" type="button" data-f="nextsong"><span data-ic="next"></span><span>Next Song</span></button>
+            <button class="lb lv-need" id="lvChange" type="button" data-f="change"><span data-ic="sliders"></span><span>Change…</span></button>
+          </div>
+          <div class="lsheet-back" id="lvSheet" hidden></div>
+        </div>
+
+        <div class="ring" id="ring" aria-hidden="true"></div>
+      </div>
+      <div class="stage-foot">
+        <span class="where" id="where"></span>
+        <span><span lang="en">Example songs. Nothing plays.</span><span lang="de">Beispielsongs. Nichts ist zu hören.</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lessons" id="lessons">
+
+<!-- ============ Chapter 1 ============ -->
+<header class="chapter" id="start" data-s="scene=set;gen=1">
+  <div lang="en"><p class="eyebrow">Chapter 1</p><h2>Getting started</h2><p>What the app is for, how to install it, and where it keeps your work.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 1</p><h2>Erste Schritte</h2><p>Wofür die App da ist, wie du sie installierst und wo sie deine Arbeit ablegt.</p></div>
+</header>
+
+<article class="lesson" id="what-it-does" data-s="scene=set;gen=1">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>What the app does</h3>
+    <p>Faden builds pre-recorded music sets: one continuous piece of music for a session, from half an hour to several hours. It's made for sessions with a shape, such as breathwork, yoga, a dance journey or a meditation, which you prepare at home and play in the room. It isn't for mixing live with decks.</p>
+    <p>You describe the set you want: how long it is, how its intensity rises and falls, and which songs it may use. The app picks songs from your own music, puts them in order and blends each one into the next. A set comes together in six steps:</p>
+    <ol class="beats">
+      <li data-s="scene=cat;focus=table"><b>Add your music</b> to the catalogue. The app listens to every song.</li>
+      <li data-s="scene=cat;focus=col:int"><b>Correct</b> what it got wrong, and rate how intense songs are.</li>
+      <li data-s="gen=0;focus=timeline"><b>Shape the set</b>: its length and its intensity curve.</li>
+      <li data-s="focus=timeline"><b>Generate.</b> The app chooses and orders songs to follow the curve.</li>
+      <li data-s="det=song;focus=details"><b>Adjust and listen</b> as often as you like.</li>
+      <li data-s="scene=live;live=live;focus=lvchart"><b>Play it in the session</b>, and change it there if the room needs something else, or export one audio file.</li>
+    </ol>
+    <p class="small">It works with music files on your computer and your drives: MP3, FLAC, WAV, M4A and AIFF. Music from streaming services can't be used, because it's copy-protected. Your files are never changed, moved or deleted; the app only reads them.</p>
+    <p class="small">Faden was called Track Catalogue until version 0.9.11; only the name changed.</p>
+  </div>
+  <div lang="de">
+    <h3>Was die App macht</h3>
+    <p>Faden baut vorbereitete Musik-Sets: ein durchgehendes Stück Musik für eine Session, von einer halben Stunde bis zu mehreren Stunden. Die App ist für Sessions mit einem Verlauf gedacht, etwa Breathwork, Yoga, eine Tanzreise oder eine Meditation, die du zu Hause vorbereitest und im Raum abspielst. Zum Live-Mischen mit Decks ist sie nicht da.</p>
+    <p>Du beschreibst das Set, das du willst: wie lang es ist, wie seine Intensität steigt und fällt und welche Songs es verwenden darf. Die App wählt Songs aus deiner eigenen Musik, bringt sie in eine Reihenfolge und blendet jeden in den nächsten über. Ein Set entsteht in sechs Schritten:</p>
+    <ol class="beats">
+      <li data-s="scene=cat;focus=table"><b>Füg deine Musik</b> dem Katalog hinzu. Die App hört sich jeden Song an.</li>
+      <li data-s="scene=cat;focus=col:int"><b>Korrigiere</b>, was sie falsch erkannt hat, und bewerte, wie intensiv Songs sind.</li>
+      <li data-s="gen=0;focus=timeline"><b>Form das Set</b>: seine Länge und seine Intensitätskurve.</li>
+      <li data-s="focus=timeline"><b>Generiere.</b> Die App wählt Songs, die der Kurve folgen, und ordnet sie.</li>
+      <li data-s="det=song;focus=details"><b>Pass an und hör hin</b>, so oft du willst.</li>
+      <li data-s="scene=live;live=live;focus=lvchart"><b>Spiel es in der Session</b> und ändere es dort, wenn der Raum etwas anderes braucht, oder exportiere eine Audiodatei.</li>
+    </ol>
+    <p class="small">Sie arbeitet mit Musikdateien auf deinem Computer und deinen Laufwerken: MP3, FLAC, WAV, M4A und AIFF. Musik von Streamingdiensten geht nicht, weil sie kopiergeschützt ist. Deine Dateien werden nie verändert, verschoben oder gelöscht; die App liest sie nur.</p>
+    <p class="small">Faden hieß bis Version 0.9.11 Track Catalogue; nur der Name ist neu.</p>
+  </div>
+</article>
+
+<article class="lesson" id="install" data-s="scene=cat;rows=empty">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Installing and opening it</h3>
+    <p>Download the newest version from the downloads page. On a Mac, open the <code>.dmg</code>, such as <code>Faden-0.9.12.dmg</code>, and drag <b>Faden</b> onto <b>Applications</b>. It needs macOS 15 (Sequoia) or later, on Apple Silicon or Intel.</p>
+    <p>The first time, macOS doesn't know the app, because it doesn't come from the App Store. Once per version:</p>
+    <ol>
+      <li>Double-click Faden in Applications. macOS says it couldn't check the app. Click <b>Done</b>.</li>
+      <li>Open <b>System Settings › Privacy &amp; Security</b>, scroll down to “Faden was blocked…” and click <b>Open Anyway</b>.</li>
+      <li>Click <b>Open Anyway</b> once more and enter your Mac's password.</li>
+    </ol>
+    <p>The catalogue window opens, empty, and says <b>Drop Music Here</b>. That's where the next chapter starts.</p>
+  </div>
+  <div lang="de">
+    <h3>Installieren und öffnen</h3>
+    <p>Lade die neueste Version von der Download-Seite. Auf dem Mac öffnest du die <code>.dmg</code>, etwa <code>Faden-0.9.12.dmg</code>, und ziehst <b>Faden</b> auf <b>Applications</b> (Programme). Die App braucht macOS 15 (Sequoia) oder neuer, auf Apple Silicon oder Intel.</p>
+    <p>Beim ersten Mal kennt macOS die App nicht, weil sie nicht aus dem App Store kommt. Einmal pro Version:</p>
+    <ol>
+      <li>Doppelklick auf Faden in den Programmen. macOS sagt, es konnte die App nicht überprüfen. Klick auf <b>Done</b> (Fertig).</li>
+      <li>Öffne <b>Systemeinstellungen › Datenschutz &amp; Sicherheit</b>, scroll zu „Faden wurde blockiert…“ und klick auf <b>Trotzdem öffnen</b>.</li>
+      <li>Klick noch einmal auf <b>Trotzdem öffnen</b> und gib das Passwort deines Macs ein.</li>
+    </ol>
+    <p>Das Katalogfenster öffnet sich, leer, mit <b>Drop Music Here</b>. Dort beginnt das nächste Kapitel.</p>
+  </div>
+</article>
+
+<article class="lesson" id="updates" data-s="scene=cat;sheet=update">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Updates</h3>
+    <p>The app checks for new versions by itself and asks before it installs one: <b>Install</b>, <b>Later</b> or <b>Skip This Version</b>. It never asks while a set plays. After an update, <b>What's New</b> shows what changed.</p>
+    <p><b>Check for Updates…</b> in About looks right away. Settings can switch the automatic check off.</p>
+  </div>
+  <div lang="de">
+    <h3>Updates</h3>
+    <p>Die App sucht selbst nach neuen Versionen und fragt, bevor sie eine installiert: <b>Install</b>, <b>Later</b> oder <b>Skip This Version</b>. Während ein Set spielt, fragt sie nie. Nach einem Update zeigt <b>What's New</b>, was sich geändert hat.</p>
+    <p><b>Check for Updates…</b> im Fenster About sucht sofort. In den Settings lässt sich die automatische Suche ausschalten.</p>
+  </div>
+</article>
+
+<article class="lesson" id="settings" data-s="scene=cat;sheet=settings;focus=set-appearance">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Light, dark, and where your work is kept</h3>
+    <p>The app follows your Mac's appearance. To choose for the app alone, use <b>View › Appearance</b> or <b>Faden › Settings…</b> (<kbd>⌘,</kbd>): <b>Same as System</b>, <b>Light</b> or <b>Dark</b>. The live view is always dark.</p>
+    <ul class="beats">
+      <li data-s="focus="><b>Your catalogues</b> and everything the app knows about your songs (the analysis, your ratings, corrections and tags) are kept in the app's own folder in your Library. Time Machine backs them up with everything else.</li>
+      <li data-s="focus="><b>Sets</b> are documents (<code>.tcset</code>) that you save wherever you like. Double-click one in the Finder to open it.</li>
+      <li data-s="focus="><b>Your music</b> stays where it is, unchanged.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Hell, dunkel, und wo deine Arbeit liegt</h3>
+    <p>Die App folgt der Darstellung deines Macs. Für die App allein wählst du unter <b>View › Appearance</b> oder <b>Faden › Settings…</b> (<kbd>⌘,</kbd>): <b>Same as System</b>, <b>Light</b> oder <b>Dark</b>. Die Live-Ansicht ist immer dunkel.</p>
+    <ul class="beats">
+      <li data-s="focus="><b>Deine Kataloge</b> und alles, was die App über deine Songs weiß (die Analyse, deine Bewertungen, Korrekturen und Tags), liegen im eigenen Ordner der App in deiner Library. Time Machine sichert sie mit allem anderen.</li>
+      <li data-s="focus="><b>Sets</b> sind Dokumente (<code>.tcset</code>), die du speicherst, wo du willst. Ein Doppelklick im Finder öffnet eins.</li>
+      <li data-s="focus="><b>Deine Musik</b> bleibt, wo sie ist, unverändert.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ============ Chapter 2 ============ -->
+<header class="chapter" id="catalogue" data-s="scene=cat">
+  <div lang="en"><p class="eyebrow">Chapter 2</p><h2>The catalogue</h2><p>Your songs, what the analysis found in them, and how to find, hear and sort them.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 2</p><h2>Der Katalog</h2><p>Deine Songs, was die Analyse in ihnen gefunden hat, und wie du sie findest, anhörst und ordnest.</p></div>
+</header>
+
+<article class="lesson" id="adding" data-s="scene=cat;rows=add">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Adding music</h3>
+    <p>Drag MP3, FLAC, WAV, M4A or AIFF files, or whole folders, into the window, or click <b>Add Files…</b> (+). Folders are searched with all their subfolders. Folders dropped on the app's icon are added too.</p>
+    <p>The app analyses each new song in the background, and the subtitle counts how many are left. You can carry on working meanwhile. Songs already in the catalogue aren't added twice.</p>
+    <ul class="beats">
+      <li data-s="rows=all;focus=addremove"><b>Look for New Songs</b> (⟳) checks the folders you added for new files, says how many it found, and adds them if you say so. If songs have disappeared, it asks before it removes them.</li>
+      <li data-s="rows=all;focus=addremove"><b>Remove</b> (−, or <kbd>Delete</kbd>) takes songs out of the catalogue. The files stay where they are.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Musik hinzufügen</h3>
+    <p>Zieh MP3-, FLAC-, WAV-, M4A- oder AIFF-Dateien oder ganze Ordner ins Fenster, oder klick auf <b>Add Files…</b> (+). Ordner werden mit allen Unterordnern durchsucht. Ordner, die du aufs Symbol der App ziehst, kommen auch dazu.</p>
+    <p>Die App analysiert jeden neuen Song im Hintergrund, und die Unterzeile zählt, wie viele noch fehlen. Du kannst währenddessen weiterarbeiten. Songs, die schon im Katalog sind, kommen nicht doppelt hinein.</p>
+    <ul class="beats">
+      <li data-s="rows=all;focus=addremove"><b>Look for New Songs</b> (⟳) sieht in deinen Ordnern nach neuen Dateien, sagt, wie viele es gefunden hat, und fügt sie hinzu, wenn du willst. Sind Songs verschwunden, fragt es, bevor es sie entfernt.</li>
+      <li data-s="rows=all;focus=addremove"><b>Remove</b> (−, oder <kbd>Delete</kbd>) nimmt Songs aus dem Katalog. Die Dateien bleiben, wo sie sind.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="no-tags" data-s="scene=cat;sheet=tags">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Songs without tags</h3>
+    <p>Some files have no tags: no artist, title or album inside them. The app then reads the names from the file and its folders: “Artist - Album/03 Title.flac”, “Artist/Album/03 Title.mp3” and Bandcamp's “Artist - Album - 03 Title.mp3” all give artist, album and title.</p>
+    <p>For each folder of such songs, <b>Songs Without Tags</b> shows what it read. Correct anything that's wrong, then click <b>Confirm</b>; the files themselves aren't changed. <b>Skip</b> leaves the songs as they were read, and <b>Skip All</b> does that for every folder still waiting. <kbd>⌘Z</kbd> undoes a confirmation.</p>
+    <p>A song without an album tag shows its folder's name as its album, in grey. Confirming, or changing the album, makes it yours, in normal text.</p>
+  </div>
+  <div lang="de">
+    <h3>Songs ohne Tags</h3>
+    <p>Manche Dateien haben keine Tags: keinen Interpreten, Titel oder kein Album in sich. Dann liest die App die Namen aus der Datei und ihren Ordnern: „Interpret - Album/03 Titel.flac“, „Interpret/Album/03 Titel.mp3“ und Bandcamps „Interpret - Album - 03 Titel.mp3“ ergeben Interpret, Album und Titel.</p>
+    <p>Für jeden Ordner solcher Songs zeigt <b>Songs Without Tags</b>, was gelesen wurde. Korrigiere, was nicht stimmt, und klick auf <b>Confirm</b>; die Dateien selbst bleiben unverändert. <b>Skip</b> lässt die Songs, wie sie gelesen wurden, <b>Skip All</b> tut das für jeden Ordner, der noch wartet. <kbd>⌘Z</kbd> nimmt eine Bestätigung zurück.</p>
+    <p>Ein Song ohne Album-Tag zeigt den Namen seines Ordners als Album, in Grau. Bestätigst oder änderst du das Album, wird es deins, in normaler Schrift.</p>
+  </div>
+</article>
+
+<article class="lesson" id="columns" data-s="scene=cat">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The columns</h3>
+    <p>The list shows each song with what the analysis found. Values the app worked out are grey; yours are in normal text, and <b>yours always win</b>.</p>
+    <ul class="beats">
+      <li data-s="cols=t,ar,al,tm;focus=col:al"><b>Title, Artist, Album</b>: from the file's tags, unless you've edited them. Without an album tag, the folder's name, in grey.</li>
+      <li data-s="cols=t,tm,bpm,rhy,int;focus=col:bpm"><b>Time</b> and <b>BPM</b>: the length and the tempo. “–” means there's no steady beat.</li>
+      <li data-s="cols=t,tm,bpm,rhy,int;focus=col:rhy"><b>Rhythm</b>: <b>Regular</b> (the tempo holds steady), <b>Variable</b> (there's a pulse, but it drifts) or <b>Free</b> (no reliable pulse, such as drones or chant).</li>
+      <li data-s="cols=t,bpm,rhy,int,dir;focus=col:int"><b>Intensity</b>: from 1, the calmest, to 10, as a coloured chip: filled for your rating, outlined for the automatic value.</li>
+      <li data-s="cols=t,bpm,rhy,int,dir;focus=col:dir"><b>Direction</b>: where the song belongs on a set's curve: <b>Up</b>, <b>Steady</b>, <b>Down</b> or <b>Either</b>.</li>
+      <li data-s="cols=t,int,dir,key;focus=col:key"><b>Key</b>: such as “A minor”, or “–” without a clear key.</li>
+      <li data-s="cols=t,ar,voc,wor;focus=col:wor"><b>Vocals</b> and <b>Words</b>: whether it has singing or speech, and whether people understand the words. Words names the language.</li>
+      <li data-s="cols=t,chr,tag;focus=col:chr"><b>Character</b>: a few words about how it sounds. <b>Tags</b>: your own words, such as “drumming, chant, heart”.</li>
+      <li data-s="cols=t,sets,lufs,fmt;focus=col:fmt"><b>Sets</b>: how many saved sets use the song. <b>Loudness</b> in LUFS. <b>Format</b>, with its quality.</li>
+    </ul>
+    <p>Click a column's header to sort by it; the order you see is the order that's saved. Right-click the header to show or hide columns. Drag rows into an order of your own.</p>
+  </div>
+  <div lang="de">
+    <h3>Die Spalten</h3>
+    <p>Die Liste zeigt jeden Song mit dem, was die Analyse gefunden hat. Werte, die die App ermittelt hat, sind grau; deine stehen in normaler Schrift, und <b>deine gelten immer</b>.</p>
+    <ul class="beats">
+      <li data-s="cols=t,ar,al,tm;focus=col:al"><b>Title, Artist, Album</b>: aus den Tags der Datei, sofern du sie nicht geändert hast. Ohne Album-Tag der Name des Ordners, in Grau.</li>
+      <li data-s="cols=t,tm,bpm,rhy,int;focus=col:bpm"><b>Time</b> und <b>BPM</b>: die Länge und das Tempo. „–“ heißt: kein gleichmäßiger Beat.</li>
+      <li data-s="cols=t,tm,bpm,rhy,int;focus=col:rhy"><b>Rhythm</b>: <b>Regular</b> (das Tempo bleibt stabil), <b>Variable</b> (es gibt einen Puls, aber er schwankt) oder <b>Free</b> (kein verlässlicher Puls, etwa bei Drones oder Gesängen).</li>
+      <li data-s="cols=t,bpm,rhy,int,dir;focus=col:int"><b>Intensity</b>: von 1, am ruhigsten, bis 10, als farbiges Kästchen: gefüllt für deine Bewertung, umrandet für den automatischen Wert.</li>
+      <li data-s="cols=t,bpm,rhy,int,dir;focus=col:dir"><b>Direction</b>: wohin der Song auf der Kurve eines Sets gehört: <b>Up</b>, <b>Steady</b>, <b>Down</b> oder <b>Either</b>.</li>
+      <li data-s="cols=t,int,dir,key;focus=col:key"><b>Key</b>: die Tonart, etwa „A minor“, oder „–“ ohne klare Tonart.</li>
+      <li data-s="cols=t,ar,voc,wor;focus=col:wor"><b>Vocals</b> und <b>Words</b>: ob der Song Gesang oder Sprache hat und ob man die Worte versteht. Words nennt die Sprache.</li>
+      <li data-s="cols=t,chr,tag;focus=col:chr"><b>Character</b>: ein paar Worte dazu, wie er klingt. <b>Tags</b>: deine eigenen Worte, etwa „Trommeln, Gesang, Herz“.</li>
+      <li data-s="cols=t,sets,lufs,fmt;focus=col:fmt"><b>Sets</b>: wie viele gespeicherte Sets den Song verwenden. <b>Loudness</b> (Lautheit) in LUFS. <b>Format</b>, mit seiner Qualität.</li>
+    </ul>
+    <p>Ein Klick auf den Kopf einer Spalte sortiert danach; die Reihenfolge, die du siehst, wird gespeichert. Ein Rechtsklick auf den Kopf blendet Spalten ein und aus. Zieh Zeilen in eine eigene Reihenfolge.</p>
+  </div>
+</article>
+
+<article class="lesson" id="search-listen" data-s="scene=cat;focus=search;search=dead">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Searching and listening</h3>
+    <p>The <b>Search</b> field above the list finds songs by title, artist and album as you type. <kbd>⌘F</kbd> jumps to it, <kbd>Esc</kbd> clears it. Try it in the window.</p>
+    <ul class="beats">
+      <li data-s="search=;insp=1;focus=i-player"><b>Double-click</b> a song to play it, and again to pause. The Inspector has a player too, with 15 seconds back and forward. One thing plays at a time: playing a set pauses a song in the catalogue, and the other way round.</li>
+      <li data-s="search=;insp=1;imode=sep;focus=i-sep">Under the player: <b>Both · Vocals · Music</b>. <b>Vocals</b> plays only the singing and speech, <b>Music</b> everything else. Use it to check whether a song has vocals, or whether its words can be understood.</li>
+      <li data-s="search=;insp=1;imode=sep;focus=i-sep">The first time, the app asks to download a model (80 MB); everything happens on your Mac and nothing is sent. Switching takes a few seconds per song the first time, then the song plays on from the same place. It's only for listening: sets and exports stay as they are. Not on Intel Macs.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Suchen und anhören</h3>
+    <p>Das Feld <b>Search</b> über der Liste findet Songs nach Titel, Interpret und Album, während du tippst. <kbd>⌘F</kbd> springt hinein, <kbd>Esc</kbd> leert es. Probier es im Fenster aus.</p>
+    <ul class="beats">
+      <li data-s="search=;insp=1;focus=i-player">Ein <b>Doppelklick</b> auf einen Song spielt ihn ab, noch einer pausiert. Der Inspector hat auch einen Player, mit 15 Sekunden zurück und vor. Es spielt immer nur eins: Spielst du ein Set, pausiert ein Song im Katalog, und umgekehrt.</li>
+      <li data-s="search=;insp=1;imode=sep;focus=i-sep">Unter dem Player: <b>Both · Vocals · Music</b>. <b>Vocals</b> spielt nur Gesang und Sprache, <b>Music</b> alles andere. So prüfst du, ob ein Song Gesang hat und ob man die Worte versteht.</li>
+      <li data-s="search=;insp=1;imode=sep;focus=i-sep">Beim ersten Mal fragt die App, ob sie ein Modell laden darf (80 MB); alles geschieht auf deinem Mac, nichts wird gesendet. Das erste Umschalten dauert pro Song ein paar Sekunden, dann spielt er an derselben Stelle weiter. Es ist nur zum Anhören: Sets und Exporte bleiben, wie sie sind. Nicht auf Intel-Macs.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="catalogues" data-s="scene=cat;menu=cat;focus=catmenu">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Several catalogues</h3>
+    <p>Keep a catalogue per purpose: all the music on this Mac, one drive, or a selection for a new set. One is open at a time. The menu at the left of the toolbar switches between them, and has <b>New Catalogue…</b>, <b>Rename…</b> and <b>Delete…</b>.</p>
+    <p>What the analysis found belongs to the song, so it's the same everywhere. Your settings for a song (ratings, tags, markers) belong to each catalogue; a song new in a catalogue starts with its settings from elsewhere. Deleting a catalogue deletes only its list of songs, never the music.</p>
+    <ul class="beats">
+      <li data-s="menu=ctx;song=multi;focus=menu"><b>Copy to Catalogue</b> and <b>Move to Catalogue</b> (right-click selected songs) take them to another catalogue, or a new one, with everything you've set. Move asks first if sets here use them; Undo moves them back.</li>
+      <li data-s="menu=;focus=addremove"><b>Add Files Not in Another Catalogue</b> adds a folder but leaves out the songs another catalogue already has, and remembers them.</li>
+      <li data-s="menu=cat;focus=menu"><b>Export “This Mac” as CSV…</b>, or <b>Export 3 Songs as CSV…</b> for a selection, saves a spreadsheet with the table's columns.</li>
+      <li data-s="menu=;focus=">A set belongs to the catalogue it was made in. Open one from another catalogue, and the set window offers to switch.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Mehrere Kataloge</h3>
+    <p>Führ einen Katalog pro Zweck: alle Musik auf diesem Mac, ein Laufwerk oder eine Auswahl für ein neues Set. Es ist immer einer offen. Das Menü links in der Symbolleiste wechselt zwischen ihnen und hat <b>New Catalogue…</b>, <b>Rename…</b> und <b>Delete…</b>.</p>
+    <p>Was die Analyse gefunden hat, gehört zum Song und ist darum überall gleich. Deine Einstellungen für einen Song (Bewertungen, Tags, Marken) gehören zu jedem Katalog; ein Song, der neu in einen Katalog kommt, beginnt mit seinen Einstellungen von anderswo. Löschst du einen Katalog, wird nur seine Liste gelöscht, nie die Musik.</p>
+    <ul class="beats">
+      <li data-s="menu=ctx;song=multi;focus=menu"><b>Copy to Catalogue</b> und <b>Move to Catalogue</b> (Rechtsklick auf ausgewählte Songs) bringen sie in einen anderen Katalog oder einen neuen, mit allem, was du eingestellt hast. Move fragt erst, wenn Sets hier sie verwenden; Undo verschiebt sie zurück.</li>
+      <li data-s="menu=;focus=addremove"><b>Add Files Not in Another Catalogue</b> fügt einen Ordner ohne die Songs hinzu, die ein anderer Katalog schon hat, und merkt sie sich.</li>
+      <li data-s="menu=cat;focus=menu"><b>Export “This Mac” as CSV…</b>, oder <b>Export 3 Songs as CSV…</b> für eine Auswahl, speichert eine Tabelle mit den Spalten der Liste.</li>
+      <li data-s="menu=;focus=">Ein Set gehört zu dem Katalog, in dem es entstanden ist. Öffnest du es aus einem anderen, bietet das Set-Fenster an, zu wechseln.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="drives" data-s="scene=cat;drive=1;focus=cattitle">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Drives</h3>
+    <p>Songs can live on external drives. When a drive isn't connected, its songs are greyed out with a drive symbol, and the window's subtitle names the drive. They play again once you connect it; the app notices by itself.</p>
+    <p>A set that needs songs on a drive that isn't connected says “Connect “Music Drive” to play this set”.</p>
+  </div>
+  <div lang="de">
+    <h3>Laufwerke</h3>
+    <p>Songs können auf externen Laufwerken liegen. Ist ein Laufwerk nicht angeschlossen, sind seine Songs grau, mit einem Laufwerk-Symbol, und die Unterzeile des Fensters nennt das Laufwerk. Sie spielen wieder, sobald du es anschließt; das merkt die App von selbst.</p>
+    <p>Ein Set, das Songs auf einem fehlenden Laufwerk braucht, sagt „Connect “Music Drive” to play this set“.</p>
+  </div>
+</article>
+
+<!-- ============ Chapter 3 ============ -->
+<header class="chapter" id="songs" data-s="scene=cat;insp=1;song=10">
+  <div lang="en"><p class="eyebrow">Chapter 3</p><h2>Getting the songs right</h2><p>The analysis is a good start, but it can't know what you know. Sets are only as good as what the app knows about their songs.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 3</p><h2>Die Songs richtig erfassen</h2><p>Die Analyse ist ein guter Anfang, aber sie kann nicht wissen, was du weißt. Ein Set ist nur so gut wie das, was die App über seine Songs weiß.</p></div>
+</header>
+
+<article class="lesson" id="yours-win" data-s="scene=cat;song=2;focus=col:int">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Automatic values and your own</h3>
+    <p>Every value has an automatic value from the analysis and, if you set one, your own: rhythm, BPM, intensity, direction and the markers. Automatic values are grey. Yours are in normal text, always win, and survive a new analysis.</p>
+    <p><b>Reset to Automatic</b> (right-click a song, or at the bottom of the Inspector) takes your values back. Correcting is worth the time: the better the app knows your songs, the better your sets.</p>
+  </div>
+  <div lang="de">
+    <h3>Automatische Werte und deine eigenen</h3>
+    <p>Jeder Wert hat einen automatischen Wert aus der Analyse und, wenn du einen festlegst, deinen eigenen: Rhythmus, BPM, Intensität, Richtung und die Marken. Automatische Werte sind grau. Deine stehen in normaler Schrift, gelten immer und überstehen eine neue Analyse.</p>
+    <p><b>Reset to Automatic</b> (Rechtsklick auf einen Song, oder unten im Inspector) nimmt deine Werte zurück. Korrigieren lohnt sich: Je besser die App deine Songs kennt, desto besser deine Sets.</p>
+  </div>
+</article>
+
+<article class="lesson" id="inspector" data-s="scene=cat;insp=1;song=10;focus=insp">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The Inspector</h3>
+    <p>Select a song to see it in the Inspector. <b>Inspector</b> in the toolbar (<kbd>⌥⌘I</kbd>) shows or hides it.</p>
+    <ul class="beats">
+      <li data-s="focus=i-chart">At the top: the title, the artist, a player, and the song's intensity over time, from night blue to fire. Click it to move the play line, double-click to play from there, drag across it to set the part that sets use.</li>
+      <li data-s="focus=i-class"><b>Classification</b>: rhythm, BPM, intensity, direction, key, vocals and words. The next lessons go through them.</li>
+      <li data-s="focus=i-markers">The markers: where the intro ends and the outro starts, and the part of the song that sets use.</li>
+      <li data-s="focus=i-info"><b>Info</b>: title, artist and album. Edit them to correct the file's tags, in the app only; the file isn't changed. <b>Revert to File Info</b> goes back.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Der Inspector</h3>
+    <p>Wähl einen Song aus, um ihn im Inspector zu sehen. <b>Inspector</b> in der Symbolleiste (<kbd>⌥⌘I</kbd>) blendet ihn ein und aus.</p>
+    <ul class="beats">
+      <li data-s="focus=i-chart">Oben: Titel, Interpret, ein Player und die Intensität des Songs im Verlauf, von Nachtblau bis Feuer. Ein Klick setzt die Abspiellinie, ein Doppelklick spielt von dort, darüber ziehen legt den Teil fest, den Sets verwenden.</li>
+      <li data-s="focus=i-class"><b>Classification</b> (Einordnung): Rhythmus, BPM, Intensität, Richtung, Tonart, Gesang und Worte. Die nächsten Lektionen gehen sie durch.</li>
+      <li data-s="focus=i-markers">Die Marken: wo das Intro endet und das Outro beginnt, und der Teil des Songs, den Sets verwenden.</li>
+      <li data-s="focus=i-info"><b>Info</b>: Titel, Interpret und Album. Ändere sie, um die Tags der Datei zu korrigieren, nur in der App; die Datei bleibt, wie sie ist. <b>Revert to File Info</b> geht zurück.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="tempo" data-s="scene=cat;insp=1;song=10;focus=i-bpm">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Tempo and beats</h3>
+    <ul>
+      <li><b>BPM</b>: type a tempo, or press <b>Tap</b> several times in time with the music. <b>½</b> and <b>×2</b> fix a tempo the analysis heard at half or double speed; <b>Detected</b> goes back to what it found. Right-click songs for <b>Double BPM</b>, <b>Halve BPM</b> and <b>Use Detected BPM</b>.</li>
+      <li><b>Moved by half a beat</b>: tick this when the app's beats fall between the real ones, for example on off-beat hi-hats.</li>
+      <li><b>Fine in a set with a lower maximum</b>: see Maximum BPM in chapter 4.</li>
+      <li><b>Rhythm</b>: <b>Automatic</b>, or <b>Regular</b>, <b>Variable</b> or <b>Free</b>.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Tempo und Beats</h3>
+    <ul>
+      <li><b>BPM</b>: Tipp ein Tempo ein, oder drück mehrmals im Takt der Musik auf <b>Tap</b>. <b>½</b> und <b>×2</b> korrigieren ein Tempo, das die Analyse halb oder doppelt so schnell gehört hat; <b>Detected</b> geht zum erkannten Tempo zurück. Per Rechtsklick gibt es <b>Double BPM</b>, <b>Halve BPM</b> und <b>Use Detected BPM</b>.</li>
+      <li><b>Moved by half a beat</b> (um einen halben Schlag verschoben): ankreuzen, wenn die Schläge der App zwischen den echten liegen, etwa bei Hi-Hats auf dem Offbeat.</li>
+      <li><b>Fine in a set with a lower maximum</b>: siehe Höchste BPM in Kapitel 4.</li>
+      <li><b>Rhythm</b>: <b>Automatic</b>, oder <b>Regular</b>, <b>Variable</b> oder <b>Free</b>.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="rating" data-s="scene=cat;song=10;focus=col:int">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Rating intensity</h3>
+    <p>Intensity runs from 1, the calmest, to 10. A filled chip is your rating; an outlined chip is the automatic value. In the Inspector, type a number, or a range such as <code>2-4</code> when a song fits anywhere in it. <b>Confirm</b> keeps the automatic value as your own: “this one is right”.</p>
+    <div class="try"><span class="lbl">Try it</span><p>Select a song in the window, then press a number: <kbd>1</kbd> to <kbd>9</kbd>, <kbd>0</kbd> for 10, or <kbd>C</kbd> to confirm. Several selected songs all get the rating.</p><div class="keys" data-keys></div></div>
+  </div>
+  <div lang="de">
+    <h3>Intensität bewerten</h3>
+    <p>Die Intensität reicht von 1, am ruhigsten, bis 10. Ein gefülltes Kästchen ist deine Bewertung, ein umrandetes der automatische Wert. Im Inspector tippst du eine Zahl ein, oder einen Bereich wie <code>2-4</code>, wenn ein Song irgendwo darin passt. <b>Confirm</b> übernimmt den automatischen Wert als deinen: „der stimmt“.</p>
+    <div class="try"><span class="lbl">Probier es</span><p>Wähl im Fenster einen Song aus und drück eine Zahl: <kbd>1</kbd> bis <kbd>9</kbd>, <kbd>0</kbd> für 10, oder <kbd>C</kbd> zum Bestätigen. Mehrere ausgewählte Songs bekommen alle die Bewertung.</p><div class="keys" data-keys></div></div>
+  </div>
+</article>
+
+<article class="lesson" id="retrain" data-s="scene=cat;song=10;focus=retrain">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Teaching the app your sense of intensity</h3>
+    <p>The automatic intensity starts from general rules. The more songs you rate or confirm, the better it learns how <i>you</i> hear intensity.</p>
+    <ol class="beats">
+      <li data-s="focus=col:int">Rate at least 10 songs, especially ones it gets wrong, and confirm ones it gets right.</li>
+      <li data-s="focus=retrain">Click <b>Re-train</b> in the toolbar. It shows how many ratings are new, such as “Re-train (12 new)”.</li>
+      <li data-s="sheet=retrain;focus=">It takes about a second. It keeps the new way of judging only if it matches your ratings better than the old one, and tells you either way, with the songs that changed most.</li>
+    </ol>
+    <p class="small">Songs you rated keep your rating. <b>Edit › Undo</b> puts the previous way back. Each catalogue learns separately.</p>
+  </div>
+  <div lang="de">
+    <h3>Der App dein Gespür für Intensität beibringen</h3>
+    <p>Die automatische Intensität beginnt mit allgemeinen Regeln. Je mehr Songs du bewertest oder bestätigst, desto besser lernt sie, wie <i>du</i> Intensität hörst.</p>
+    <ol class="beats">
+      <li data-s="focus=col:int">Bewerte mindestens 10 Songs, vor allem solche, die sie falsch einschätzt, und bestätige die, die stimmen.</li>
+      <li data-s="focus=retrain">Klick in der Symbolleiste auf <b>Re-train</b> (neu lernen). Der Knopf zeigt, wie viele Bewertungen neu sind, etwa „Re-train (12 new)“.</li>
+      <li data-s="sheet=retrain;focus=">Das dauert etwa eine Sekunde. Die neue Einschätzung bleibt nur, wenn sie besser zu deinen Bewertungen passt als die alte, und die App sagt es dir so oder so, mit den Songs, die sich am meisten geändert haben.</li>
+    </ol>
+    <p class="small">Songs, die du bewertet hast, behalten deine Bewertung. <b>Edit › Undo</b> holt die bisherige Einschätzung zurück. Jeder Katalog lernt für sich.</p>
+  </div>
+</article>
+
+<article class="lesson" id="markers" data-s="scene=cat;insp=1;song=10;focus=i-markers">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Direction, intro and outro</h3>
+    <ul class="beats">
+      <li data-s="focus=i-dir"><b>Direction</b> says where a song belongs on a set's curve. <b>Up</b> songs are only placed on the way up to a peak, <b>Down</b> songs only on the way down, <b>Steady</b> songs on flat stretches. <b>Either</b> has no rule.</li>
+      <li data-s="focus=i-markers"><b>Intro ends</b> and <b>Outro starts</b> mark where the song's main part begins and ends. Type a time (m:ss), or press <b>Now</b> while the song plays there; the button beside goes back to automatic. A crossfade into a song is about as long as its intro.</li>
+      <li data-s="focus=i-markers"><b>Use from</b> and <b>Use until</b> mark a part: every set then uses only that part, as if it were the whole song. <b>Use only</b> offers parts the analysis found: the intro, the song without intro and outro, the outro, or a livelier or calmer section. <b>The Whole Song</b> clears it, <b>All Markers to Automatic</b> clears all markers.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Richtung, Intro und Outro</h3>
+    <ul class="beats">
+      <li data-s="focus=i-dir"><b>Direction</b> (Richtung) sagt, wohin ein Song auf der Kurve eines Sets gehört. <b>Up</b>-Songs kommen nur auf den Weg hinauf zu einem Höhepunkt, <b>Down</b>-Songs nur auf den Weg hinunter, <b>Steady</b>-Songs auf flache Stücke. <b>Either</b> hat keine Regel.</li>
+      <li data-s="focus=i-markers"><b>Intro ends</b> und <b>Outro starts</b> markieren, wo der Hauptteil des Songs beginnt und endet. Tipp eine Zeit ein (m:ss), oder drück <b>Now</b>, während der Song dort spielt; der Knopf daneben geht zum automatischen Wert zurück. Eine Überblendung in einen Song ist etwa so lang wie sein Intro.</li>
+      <li data-s="focus=i-markers"><b>Use from</b> und <b>Use until</b> markieren einen Teil: Jedes Set verwendet dann nur diesen Teil, als wäre er der ganze Song. <b>Use only</b> bietet Teile an, die die Analyse gefunden hat: das Intro, den Song ohne Intro und Outro, das Outro oder einen lebhafteren oder ruhigeren Abschnitt. <b>The Whole Song</b> hebt ihn auf, <b>All Markers to Automatic</b> alle Marken.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="keys" data-s="scene=cat;cols=t,int,dir,key;song=10;focus=col:key">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Keys</h3>
+    <p>The analysis finds each song's key, such as “A minor”, for the whole song and for each part where the music changes. Songs with no clear key, such as drumming or a drone, show “–”.</p>
+    <ul class="beats">
+      <li data-s="insp=1;focus=i-key">Show the <b>Key</b> column by right-clicking the table's header. The <b>Key</b> menu in the Inspector sets your own, or <b>No Clear Key</b>.</li>
+      <li data-s="scene=set;gen=1;focus=marks">When it generates, the app prefers neighbours whose keys go together where they overlap. Keys never outweigh the curve. On the timeline, a small orange dot by a transition says the keys clash there. Songs always play at their own pitch.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Tonarten</h3>
+    <p>Die Analyse findet die Tonart jedes Songs, etwa „A minor“, für den ganzen Song und für jeden Teil, an dem sich die Musik ändert. Songs ohne klare Tonart, etwa Trommeln oder ein Drone, zeigen „–“.</p>
+    <ul class="beats">
+      <li data-s="insp=1;focus=i-key">Die Spalte <b>Key</b> blendest du per Rechtsklick auf den Kopf der Tabelle ein. Das Menü <b>Key</b> im Inspector legt deine eigene fest, oder <b>No Clear Key</b>.</li>
+      <li data-s="scene=set;gen=1;focus=marks">Beim Generieren bevorzugt die App Nachbarn, deren Tonarten dort zusammenpassen, wo sie sich überlappen. Die Tonart wiegt nie schwerer als die Kurve. In der Zeitleiste zeigt ein kleiner orangefarbener Punkt an einem Übergang, dass die Tonarten dort nicht passen. Songs spielen immer in ihrer eigenen Tonhöhe.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="level" data-s="scene=cat;insp=1;song=10;focus=i-level">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Level</h3>
+    <p>In a set, every song plays equally loud: the app levels them by measurement. If one still sounds too loud or too quiet next to the others, play it and drag the <b>Level</b> slider: −6 to +6 dB, in steps of 0.5 dB, and you hear the change at once.</p>
+    <p>Let go and it's kept, for this song in every set. Double-click the slider to go back to <b>As levelled</b>. The level doesn't change a song's intensity. In a set, the song's details say “Level +1.5 dB, set in the catalogue”.</p>
+  </div>
+  <div lang="de">
+    <h3>Pegel (Level)</h3>
+    <p>In einem Set spielt jeder Song gleich laut: Die App gleicht sie nach Messung aus. Klingt einer neben den anderen trotzdem zu laut oder zu leise, spiel ihn ab und zieh den Regler <b>Level</b>: −6 bis +6 dB, in Schritten von 0,5 dB, und du hörst die Änderung sofort.</p>
+    <p>Lässt du los, bleibt sie, für diesen Song in jedem Set. Ein Doppelklick auf den Regler geht zurück zu <b>As levelled</b>. Der Pegel ändert die Intensität nicht. Im Set sagen die Details des Songs „Level +1.5 dB, set in the catalogue“.</p>
+  </div>
+</article>
+
+<article class="lesson" id="vocals" data-s="scene=cat;cols=t,ar,voc,wor;song=10;focus=col:wor">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Vocals and words</h3>
+    <p>A song whose words people understand pulls them into their heads. A chant in Sanskrit, humming or a choir's “aah” doesn't. So each song has two values: <b>Vocals</b> (<b>None</b>, <b>Some</b> or <b>Throughout</b>) and <b>Words</b> (<b>Understood</b>, <b>Not Understood</b> or <b>None</b>).</p>
+    <ul class="beats">
+      <li data-s="focus=col:voc">The analysis listens for voices, singing, speech, chant or a choir, second by second, and fills in Vocals.</li>
+      <li data-s="focus=col:wor">For songs with vocals, the app looks up the language of the lyrics on MusicBrainz, a public music database. Only the artist and title are sent. The Words column names the language, such as “Understood (English)”. Until it's known, Words says <b>Unknown</b>.</li>
+      <li data-s="insp=1;focus=i-words">Where MusicBrainz doesn't know a song, the app offers once to listen on your Mac: it downloads a language model of about 140 MB (Whisper) and hears the language in each song's most vocal 30 seconds. Nothing is sent. If it can't tell, Words says <b>Unclear</b> and counts as Not Understood.</li>
+      <li data-s="sheet=settings;focus=set-lang">In Settings: <b>Look up song languages online</b>, the <b>Language model</b>, and <b>Understood languages</b>, which starts with English and your Mac's language. Changing that list changes every song's Words at once.</li>
+    </ul>
+    <p class="small">Set both yourself in the Inspector, or for several songs by right-clicking. A set can leave out songs whose words people understand: see the set's options.</p>
+  </div>
+  <div lang="de">
+    <h3>Gesang und Worte (Vocals, Words)</h3>
+    <p>Ein Song, dessen Worte man versteht, holt die Leute in den Kopf. Ein Gesang auf Sanskrit, Summen oder das „Aah“ eines Chors tun das nicht. Darum hat jeder Song zwei Werte: <b>Vocals</b> (<b>None</b>, <b>Some</b> oder <b>Throughout</b>) und <b>Words</b> (<b>Understood</b>, <b>Not Understood</b> oder <b>None</b>).</p>
+    <ul class="beats">
+      <li data-s="focus=col:voc">Die Analyse hört Sekunde für Sekunde auf Stimmen, Gesang, Sprache, Chant oder einen Chor und füllt Vocals aus.</li>
+      <li data-s="focus=col:wor">Für Songs mit Gesang schlägt die App die Sprache des Texts bei MusicBrainz nach, einer öffentlichen Musikdatenbank. Gesendet werden nur Interpret und Titel. Die Spalte Words nennt die Sprache, etwa „Understood (English)“. Solange sie nicht bekannt ist, steht dort <b>Unknown</b>.</li>
+      <li data-s="insp=1;focus=i-words">Kennt MusicBrainz einen Song nicht, bietet die App einmal an, auf deinem Mac zuzuhören: Sie lädt ein Sprachmodell von etwa 140 MB (Whisper) und hört die Sprache in den 30 Sekunden jedes Songs mit dem meisten Gesang heraus. Gesendet wird nichts. Ist sie sich nicht sicher, steht dort <b>Unclear</b>, und es zählt als Not Understood.</li>
+      <li data-s="sheet=settings;focus=set-lang">In den Settings: <b>Look up song languages online</b>, das <b>Language model</b> und <b>Understood languages</b>, am Anfang Englisch und die Sprache deines Macs. Änderst du die Liste, ändern sich die Words aller Songs auf einmal.</li>
+    </ul>
+    <p class="small">Beides kannst du im Inspector selbst festlegen, für mehrere Songs per Rechtsklick. Ein Set kann Songs weglassen, deren Worte man versteht: siehe die Optionen des Sets.</p>
+  </div>
+</article>
+
+<article class="lesson" id="leave-out" data-s="scene=cat;insp=1;song=12;imode=leave;focus=i-chart">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Leaving parts out, and loops</h3>
+    <p>To leave out a stretch of a song, such as a long silence or a spoken part, click <b>Leave Out Parts…</b> under its chart and drag across the stretch. The edges snap to where the music changes, or to a beat. Play the song meanwhile: it jumps over the stretch with a short crossfade.</p>
+    <ul class="beats">
+      <li data-s="focus=i-parts"><b>Edit This Song</b> keeps the stretches with the song: every set, the preview and exports leave them out. <b>Play the Whole Song</b> brings them back.</li>
+      <li data-s="focus=i-parts"><b>Save as New Song…</b> adds a second song, “Title (edited)”. <b>Its Own File…</b> writes a FLAC next to the original; <b>No, Just a New Song</b> plays the original file without those parts. The original file is never changed.</li>
+      <li data-s="imode=loop;focus=i-chart"><b>Loop Part…</b> marks a part to repeat. <b>Hear the Join</b> plays the crossfade back to the part's start. Generate may then repeat the part to play the song longer, up to the number of times you set.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Teile auslassen, und Loops</h3>
+    <p>Um einen Abschnitt eines Songs auszulassen, etwa eine lange Stille oder einen gesprochenen Teil, klick unter seinem Diagramm auf <b>Leave Out Parts…</b> und zieh über den Abschnitt. Die Kanten rasten dort ein, wo sich die Musik ändert, oder auf einem Beat. Spiel den Song dabei ab: Er springt mit einer kurzen Überblendung darüber.</p>
+    <ul class="beats">
+      <li data-s="focus=i-parts"><b>Edit This Song</b> behält die Abschnitte beim Song: Jedes Set, die Vorschau und Exporte lassen sie aus. <b>Play the Whole Song</b> holt sie zurück.</li>
+      <li data-s="focus=i-parts"><b>Save as New Song…</b> fügt einen zweiten Song hinzu, „Titel (edited)“. <b>Its Own File…</b> schreibt eine FLAC-Datei neben das Original; <b>No, Just a New Song</b> spielt die Originaldatei ohne diese Teile. Die Originaldatei wird nie verändert.</li>
+      <li data-s="imode=loop;focus=i-chart"><b>Loop Part…</b> markiert einen Teil zum Wiederholen. <b>Hear the Join</b> spielt die Überblendung zurück an den Anfang des Teils. Generate darf den Teil dann wiederholen, um den Song länger zu spielen, bis zu so oft, wie du festlegst.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="several" data-s="scene=cat;insp=1;song=multi;focus=i-info">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Changing several songs at once</h3>
+    <p>Select several songs (<kbd>⌘</kbd>-click, <kbd>⇧</kbd>-click, or <kbd>⌘A</kbd>). The Inspector then shows <b>Artist</b> and <b>Album</b> for all of them: type one and press <kbd>Return</kbd> to set it for every selected song. A field that says “Several” in grey stays as it is for each song while you leave it empty.</p>
+    <ul class="beats">
+      <li data-s="sheet=folder;focus=">When you change a song's artist or album and other songs from its folder had the same one, the app asks. <b>Change All</b> changes them too, as one step for <kbd>⌘Z</kbd>; <b>Only This Song</b> leaves them. <b>Don't ask again</b> stops the question; Settings turns it on again.</li>
+      <li data-s="insp=0;menu=ctx;focus=menu">Right-click them for rhythm, intensity, direction, vocals and words, <b>Confirm Intensity</b>, <b>Reset to Automatic</b>, <b>Markers to Automatic</b>, titles and tags, <b>Re-analyse</b>, the BPM fixes, <b>Copy to Catalogue</b>, <b>Move to Catalogue</b>, <b>Show in Finder</b> and <b>Remove from Catalogue</b>.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Mehrere Songs auf einmal ändern</h3>
+    <p>Wähl mehrere Songs aus (<kbd>⌘</kbd>-Klick, <kbd>⇧</kbd>-Klick oder <kbd>⌘A</kbd>). Der Inspector zeigt dann <b>Artist</b> und <b>Album</b> für alle: Tipp eins ein und drück <kbd>Return</kbd>, dann gilt es für jeden ausgewählten Song. Ein Feld, in dem grau „Several“ steht, bleibt für jeden Song, wie es ist, solange du es leer lässt.</p>
+    <ul class="beats">
+      <li data-s="sheet=folder;focus=">Änderst du Interpret oder Album eines Songs und andere Songs aus seinem Ordner hatten dasselbe, fragt die App. <b>Change All</b> ändert sie mit, als ein Schritt für <kbd>⌘Z</kbd>; <b>Only This Song</b> lässt sie. Mit <b>Don't ask again</b> hört die Frage auf; die Settings schalten sie wieder ein.</li>
+      <li data-s="insp=0;menu=ctx;focus=menu">Per Rechtsklick: Rhythmus, Intensität, Richtung, Gesang und Worte, <b>Confirm Intensity</b>, <b>Reset to Automatic</b>, <b>Markers to Automatic</b>, Titel und Tags, <b>Re-analyse</b>, die BPM-Korrekturen, <b>Copy to Catalogue</b>, <b>Move to Catalogue</b>, <b>Show in Finder</b> und <b>Remove from Catalogue</b>.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="copies" data-s="scene=cat;insp=1;song=10;focus=i-copies">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Other copies</h3>
+    <p>The same recording in other files, such as an MP3 of a song you also have as FLAC, or one file in two folders, is one song in the catalogue, shown as its best copy: lossless before MP3, then the higher quality. The Inspector lists the other copies.</p>
+    <p>Sets use the best copy, or the next best when its drive isn't connected, and your ratings on any copy count for the song. The app recognises copies by how they sound, so different spellings in the tags don't matter; a radio edit or a remaster stays a song of its own. <b>These Are Different Songs</b> separates two files for good.</p>
+  </div>
+  <div lang="de">
+    <h3>Weitere Kopien (Other Copies)</h3>
+    <p>Dieselbe Aufnahme in anderen Dateien, etwa ein MP3 eines Songs, den du auch als FLAC hast, oder eine Datei in zwei Ordnern, ist im Katalog ein Song, gezeigt als seine beste Kopie: verlustfrei vor MP3, dann die höhere Qualität. Der Inspector listet die anderen Kopien.</p>
+    <p>Sets nehmen die beste Kopie, oder die nächstbeste, wenn ihr Laufwerk fehlt, und deine Bewertungen an einer Kopie gelten für den Song. Die App erkennt Kopien am Klang, andere Schreibweisen in den Tags spielen keine Rolle; ein Radio-Edit oder ein Remaster bleibt ein eigener Song. <b>These Are Different Songs</b> trennt zwei Dateien dauerhaft.</p>
+  </div>
+</article>
+
+<!-- ============ Chapter 4 ============ -->
+<header class="chapter" id="making" data-s="scene=set;gen=1">
+  <div lang="en"><p class="eyebrow">Chapter 4</p><h2>Making a set</h2><p>The pool, the curve and its phases, the options, and Generate: how a set is shaped, and how to change it song by song.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 4</p><h2>Ein Set machen</h2><p>Der Pool, die Kurve und ihre Phasen, die Optionen und Generate: wie ein Set Form bekommt und wie du es Song für Song änderst.</p></div>
+</header>
+
+<article class="lesson" id="new-set" data-s="scene=cat;focus=newset">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Starting a set</h3>
+    <p>Click <b>New Set</b> in the catalogue's toolbar. If two or more songs are selected, the new set's <b>pool</b>, the songs it may use, is those songs; otherwise it's the whole catalogue. <b>File › New</b> (<kbd>⌘N</kbd>) makes a set from the whole catalogue. The arrow beside New Set starts one from a template.</p>
+    <ul class="beats">
+      <li data-s="scene=set;gen=0;focus=setname">A set is a document, like a text file. <kbd>⌘S</kbd> saves it, and the Mac keeps earlier versions (<b>File › Revert To</b>). Click its name in the title bar to rename it; <b>File › Duplicate</b> makes a copy. A set you haven't saved yet is called “Untitled Set”.</li>
+      <li data-s="scene=set;gen=0;focus=setname"><b>New Set from Playlist…</b> makes a set from an M3U or M3U8 playlist, with its songs in order. <b>Add Playlist to End of Set…</b> adds one to the open set. <span class="badge">Mac</span></li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Ein Set anfangen</h3>
+    <p>Klick in der Symbolleiste des Katalogs auf <b>New Set</b>. Sind zwei oder mehr Songs ausgewählt, ist der <b>Pool</b> des neuen Sets, also die Songs, die es verwenden darf, genau diese; sonst der ganze Katalog. <b>File › New</b> (<kbd>⌘N</kbd>) macht ein Set aus dem ganzen Katalog. Der Pfeil neben New Set beginnt eins aus einer Vorlage.</p>
+    <ul class="beats">
+      <li data-s="scene=set;gen=0;focus=setname">Ein Set ist ein Dokument wie eine Textdatei. <kbd>⌘S</kbd> speichert es, und der Mac behält frühere Versionen (<b>File › Revert To</b>). Ein Klick auf seinen Namen in der Titelleiste benennt es um; <b>File › Duplicate</b> macht eine Kopie. Ein noch nicht gespeichertes Set heißt „Untitled Set“.</li>
+      <li data-s="scene=set;gen=0;focus=setname"><b>New Set from Playlist…</b> macht ein Set aus einer M3U- oder M3U8-Playlist, mit ihren Songs in der Reihenfolge. <b>Add Playlist to End of Set…</b> hängt eine an das offene Set an. <span class="badge">Mac</span></li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="set-window" data-s="scene=set;gen=1">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The set window</h3>
+    <ul class="beats">
+      <li data-s="focus=pool"><b>The pool</b> on the left: the songs this set may use.</li>
+      <li data-s="focus=tb-set"><b>The toolbar</b>: <b>Curve</b>, the set's options, <b>Generate Again</b>, <b>Generate</b>, <b>Review</b>, <b>Export</b> and <b>Go Live</b>.</li>
+      <li data-s="focus=timeline"><b>The timeline</b>: the phases, the intensity curve, the songs as silhouettes of their own intensity, and the time.</li>
+      <li data-s="focus=transport"><b>The transport</b>: <b>Preview</b>, 15 seconds back and forward, where the set is, the phase, the song playing and when the next one comes.</li>
+      <li data-s="det=summary;focus=details"><b>The details</b> of the selected song or transition; with nothing selected, a summary of the set.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Das Set-Fenster</h3>
+    <ul class="beats">
+      <li data-s="focus=pool"><b>Der Pool</b> links: die Songs, die dieses Set verwenden darf.</li>
+      <li data-s="focus=tb-set"><b>Die Symbolleiste</b>: <b>Curve</b> (Kurve), die Optionen des Sets, <b>Generate Again</b>, <b>Generate</b>, <b>Review</b>, <b>Export</b> und <b>Go Live</b>.</li>
+      <li data-s="focus=timeline"><b>Die Zeitleiste</b>: die Phasen, die Intensitätskurve, die Songs als Silhouetten ihrer eigenen Intensität und die Zeit.</li>
+      <li data-s="focus=transport"><b>Die Wiedergabe</b>: <b>Preview</b>, 15 Sekunden zurück und vor, wo das Set ist, die Phase, der Song, der spielt, und wann der nächste kommt.</li>
+      <li data-s="det=summary;focus=details"><b>Die Details</b> zum ausgewählten Song oder Übergang; ist nichts ausgewählt, eine Übersicht des Sets.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="curve" data-s="scene=set;gen=0;morph=1;focus=curve">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Shaping the curve</h3>
+    <p>The curve says how intense the set should be from start to end. It's drawn as a landscape, warmer the higher it goes, with the intensity from 1 to 10 on the left.</p>
+    <ul>
+      <li><b>Drag</b> a point to move it. The first and last points only move up and down.</li>
+      <li><b>Click</b> the line to add a point. <b>Double-click</b> a point to remove it.</li>
+      <li><b>Right-click</b> for <b>Add Point Here</b>, <b>Remove Point</b> and <b>Replace Curve with Preset</b>.</li>
+    </ul>
+    <div class="try"><span class="lbl">Try it</span><p><b>Curve</b> in the toolbar offers ready-made shapes. Pick one, then drag the points in the window.</p><div class="seg grid2" data-presets></div></div>
+    <p>The curve is relative to the set's length, so the same shape fits one hour or three. The app reads it in three kinds of stretches: <b>up</b> into a peak, <b>down</b> after one, and <b>flat</b>. That's where a song's Direction counts.</p>
+  </div>
+  <div lang="de">
+    <h3>Die Kurve formen</h3>
+    <p>Die Kurve sagt, wie intensiv das Set vom Anfang bis zum Ende sein soll. Sie ist als Landschaft gezeichnet, je höher, desto wärmer, mit der Intensität von 1 bis 10 links.</p>
+    <ul>
+      <li><b>Zieh</b> einen Punkt, um ihn zu verschieben. Der erste und der letzte gehen nur rauf und runter.</li>
+      <li><b>Klick</b> auf die Linie, um einen Punkt hinzuzufügen. Ein <b>Doppelklick</b> auf einen Punkt entfernt ihn.</li>
+      <li><b>Rechtsklick</b> für <b>Add Point Here</b>, <b>Remove Point</b> und <b>Replace Curve with Preset</b>.</li>
+    </ul>
+    <div class="try"><span class="lbl">Probier es</span><p><b>Curve</b> in der Symbolleiste bietet fertige Formen. Wähl eine und zieh dann die Punkte im Fenster.</p><div class="seg grid2" data-presets></div></div>
+    <p>Die Kurve ist relativ zur Länge des Sets: Dieselbe Form passt zu einer Stunde wie zu drei. Die App liest sie in drei Arten von Abschnitten: <b>aufwärts</b> zu einem Höhepunkt, <b>abwärts</b> danach und <b>flach</b>. Dort zählt die Direction eines Songs.</p>
+  </div>
+</article>
+
+<article class="lesson" id="phases" data-s="scene=set;gen=0;focus=phases">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Phases</h3>
+    <p>The strip above the curve names the stretches of the set. New sets start with the four phases of the classic breathwork arc, <b>Evocative</b>, <b>Breakthrough</b>, <b>Heart</b> and <b>Meditative</b>. Rename them for any other kind of session.</p>
+    <ul class="beats">
+      <li data-s="focus=phases">Drag the line between two phases to move it. The lines are tied to the curve: drag a point, and the phases around it move along.</li>
+      <li data-s="menu=phase;focus=menu">Double-click a phase's name for its <b>Phase Rules</b>, where you can rename it too. Right-click for <b>Phase Rules…</b>, <b>Rename…</b>, <b>Add Phase Here</b>, <b>Regenerate This Phase</b> and <b>Remove Phase</b>.</li>
+    </ul>
+    <p class="small">Phases are labels for you until you give them rules. They show while the set plays, and in the live view.</p>
+  </div>
+  <div lang="de">
+    <h3>Phasen</h3>
+    <p>Der Streifen über der Kurve benennt die Abschnitte des Sets. Neue Sets beginnen mit den vier Phasen des klassischen Breathwork-Bogens, <b>Evocative</b>, <b>Breakthrough</b>, <b>Heart</b> und <b>Meditative</b>. Für jede andere Art von Session benennst du sie um.</p>
+    <ul class="beats">
+      <li data-s="focus=phases">Zieh die Linie zwischen zwei Phasen, um sie zu verschieben. Die Linien hängen an der Kurve: Ziehst du einen Punkt, wandern die Phasen daneben mit.</li>
+      <li data-s="menu=phase;focus=menu">Ein Doppelklick auf den Namen einer Phase öffnet ihre <b>Phase Rules</b>; dort kannst du sie auch umbenennen. Per Rechtsklick: <b>Phase Rules…</b>, <b>Rename…</b>, <b>Add Phase Here</b>, <b>Regenerate This Phase</b> und <b>Remove Phase</b>.</li>
+    </ul>
+    <p class="small">Phasen sind Beschriftungen für dich, bis du ihnen Regeln gibst. Sie werden beim Abspielen gezeigt und in der Live-Ansicht.</p>
+  </div>
+</article>
+
+<article class="lesson" id="phase-rules" data-s="scene=set;gen=1;sheet=rules">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Phase rules</h3>
+    <p>Each phase can say which songs may play in it, and how they play. Every rule starts at <b>Any</b> or <b>As the Set</b>; a new set has none.</p>
+    <ul class="beats">
+      <li data-s="focus=r-which"><b>Which songs</b>: <b>Vocals</b> (Any, No Understood Words or No Vocals); <b>Room to talk</b>, no vocals in the phase's first 1 to 5 minutes while you guide the room; <b>Beat</b>; <b>Tempo</b> from … to … BPM; <b>Only tagged</b> and <b>Never tagged</b>; <b>Songs</b> (Any, Fresh or Familiar); <b>One song per artist</b>.</li>
+      <li data-s="focus=r-how"><b>How they play</b>: <b>Whole songs</b> (not cut, no loops, no part again); <b>No loops</b>; and the phase's own <b>Transitions</b>, <b>Crossfades</b>, <b>Fade shape</b> and <b>Keys</b>. A transition follows the phase of the song coming in.</li>
+      <li data-s="sheet=;focus=phases">Generate keeps the rules, and so do the live changes; Swap offers only songs that keep them. A song you place by hand against a rule stays, with a purple warning sign. A phase with rules shows a small symbol for each kind.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Phasenregeln (Phase Rules)</h3>
+    <p>Jede Phase kann sagen, welche Songs in ihr spielen dürfen und wie sie spielen. Jede Regel steht zuerst auf <b>Any</b> oder <b>As the Set</b>; ein neues Set hat keine.</p>
+    <ul class="beats">
+      <li data-s="focus=r-which"><b>Welche Songs</b>: <b>Vocals</b> (Any, No Understood Words oder No Vocals); <b>Room to talk</b>, kein Gesang in den ersten 1 bis 5 Minuten der Phase, während du den Raum anleitest; <b>Beat</b>; <b>Tempo</b> von … bis … BPM; <b>Only tagged</b> und <b>Never tagged</b>; <b>Songs</b> (Any, Fresh oder Familiar); <b>One song per artist</b>.</li>
+      <li data-s="focus=r-how"><b>Wie sie spielen</b>: <b>Whole songs</b> (nicht geschnitten, keine Loops, kein Teil noch einmal); <b>No loops</b>; und die eigenen <b>Transitions</b>, <b>Crossfades</b>, <b>Fade shape</b> und <b>Keys</b> der Phase. Ein Übergang folgt der Phase des kommenden Songs.</li>
+      <li data-s="sheet=;focus=phases">Generate hält die Regeln ein, ebenso die Live-Änderungen; Swap bietet nur Songs an, die sie einhalten. Ein Song, den du von Hand gegen eine Regel platzierst, bleibt, mit einem lila Warnzeichen. Eine Phase mit Regeln zeigt ein kleines Symbol für jede Art.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="options" data-s="scene=set;gen=1;pop=options;focus=optsbtn">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The set's options</h3>
+    <p>The button in the toolbar shows the set's options in short, such as “58–62 min · max 130 BPM”. Click it for:</p>
+    <ul class="beats">
+      <li data-s="focus=o-length"><b>Length</b>: a range in minutes, 58 to 62 by default, with buttons for 1, 2 and 3 hours. With <b>Plan in Minutes</b>, each phase gets its own minutes instead, and the curve keeps its shape inside each phase.</li>
+      <li data-s="focus=o-clock"><b>Clock</b>: <b>Starts at</b>, when the session begins, such as 10:15. The timeline, the details and the tracklist then show clock times too.</li>
+      <li data-s="focus=o-tempo"><b>Tempo</b>: the <b>Maximum BPM</b> and the <b>Tempo line</b>, both explained below.</li>
+      <li data-s="focus=o-trans"><b>Transitions</b>, the set's standard: a kind, or <b>Recommended</b>; and <b>Crossfades</b>: Shorter, Normal, Longer or Much Longer.</li>
+      <li data-s="focus=o-group"><b>Group</b>: who the set is for, such as “Tuesday Group”. Generate then prefers songs the group's other sets don't use.</li>
+      <li data-s="focus=o-loops"><b>Loops</b>: the songs of the <b>Pre Loop</b> and the <b>Post Loop</b>, from the pool.</li>
+      <li data-s="focus=o-other"><b>Other sets</b>: <b>Prefer songs not used in other sets</b>, and <b>In production</b>.</li>
+      <li data-s="focus=o-songs"><b>Songs</b>: <b>Cut songs to follow the curve</b>. Generate may end a song early or start it later where its music changes, or leave out intros and outros. A cut song plays alone for at least the time you choose, 90 seconds by default.</li>
+      <li data-s="focus=o-keys"><b>Keys</b>: how much Generate cares that neighbours' keys fit: <b>Off</b>, <b>Some</b> (the default), <b>Strong</b>, or <b>Must Fit</b>.</li>
+      <li data-s="focus=o-words"><b>Understood Words</b>: <b>Include</b>, <b>Exclude</b> (nowhere in the set, transitions included), or <b>Per Phase</b>, for the phases you mark.</li>
+      <li data-s="focus=o-fades"><b>Fades</b>: one fade shape for the whole set, <b>End with a fade</b>, and <b>Reset Volume</b>.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Die Optionen des Sets</h3>
+    <p>Der Knopf in der Symbolleiste zeigt die Optionen in Kurzform, etwa „58–62 min · max 130 BPM“. Ein Klick darauf zeigt:</p>
+    <ul class="beats">
+      <li data-s="focus=o-length"><b>Length</b>: eine Spanne in Minuten, voreingestellt 58 bis 62, mit Knöpfen für 1, 2 und 3 Stunden. Mit <b>Plan in Minutes</b> bekommt stattdessen jede Phase ihre eigenen Minuten, und die Kurve behält in jeder Phase ihre Form.</li>
+      <li data-s="focus=o-clock"><b>Clock</b>: <b>Starts at</b>, wann die Session beginnt, etwa 10:15. Zeitleiste, Details und Trackliste zeigen dann auch Uhrzeiten.</li>
+      <li data-s="focus=o-tempo"><b>Tempo</b>: die <b>Maximum BPM</b> und die <b>Tempo line</b>, beide weiter unten erklärt.</li>
+      <li data-s="focus=o-trans"><b>Transitions</b>, der Standard des Sets: eine Art oder <b>Recommended</b>; und <b>Crossfades</b>: Shorter, Normal, Longer oder Much Longer.</li>
+      <li data-s="focus=o-group"><b>Group</b>: für wen das Set ist, etwa „Dienstagsgruppe“. Generate bevorzugt dann Songs, die die anderen Sets der Gruppe nicht verwenden.</li>
+      <li data-s="focus=o-loops"><b>Loops</b>: die Songs von <b>Pre Loop</b> (Vorlauf) und <b>Post Loop</b> (Nachlauf), aus dem Pool.</li>
+      <li data-s="focus=o-other"><b>Other sets</b>: <b>Prefer songs not used in other sets</b> und <b>In production</b>.</li>
+      <li data-s="focus=o-songs"><b>Songs</b>: <b>Cut songs to follow the curve</b>. Generate darf einen Song früher enden oder später beginnen lassen, wo seine Musik wechselt, oder Intros und Outros weglassen. Ein geschnittener Song spielt mindestens so lange allein, wie du wählst, voreingestellt 90 Sekunden.</li>
+      <li data-s="focus=o-keys"><b>Keys</b>: wie wichtig es Generate ist, dass die Tonarten der Nachbarn passen: <b>Off</b>, <b>Some</b> (voreingestellt), <b>Strong</b> oder <b>Must Fit</b>.</li>
+      <li data-s="focus=o-words"><b>Understood Words</b>: <b>Include</b>, <b>Exclude</b> (nirgends im Set, auch nicht in Übergängen) oder <b>Per Phase</b>, für die Phasen, die du markierst.</li>
+      <li data-s="focus=o-fades"><b>Fades</b>: eine Blendenform für das ganze Set, <b>End with a fade</b> und <b>Reset Volume</b>.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="generate" data-s="scene=set;gen=scroll;focus=genbtn">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Generate</h3>
+    <p><b>Generate</b> (<kbd>⌘G</kbd>) chooses songs from the pool to fill a length in the range, following the curve, and arranges every transition. It keeps the songs you've pinned or placed by hand, and fills the time around them.</p>
+    <p><b>Generate Again</b> tries a different set: it chooses afresh. Your settings for a transition come back wherever the same two songs meet again. Generate never puts more than two songs by the same artist in a row.</p>
+    <div class="try"><span class="lbl">Try it</span><p><button class="cap" type="button" data-gen><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.4 4.8 4.8 1.4-4.8 1.4L8 14.2l-1.4-4.8L1.8 8l4.8-1.4z" class="f"/></svg>Generate Again</button></p></div>
+    <p class="small">Whenever you change something, the set is arranged again at once: what you hear is always the current set. Sets have no longest length.</p>
+  </div>
+  <div lang="de">
+    <h3>Generieren (Generate)</h3>
+    <p><b>Generate</b> (<kbd>⌘G</kbd>) wählt Songs aus dem Pool, die eine Länge in der Spanne füllen und der Kurve folgen, und plant jeden Übergang. Songs, die du gepinnt oder von Hand platziert hast, bleiben, und es füllt die Zeit drumherum.</p>
+    <p><b>Generate Again</b> versucht ein anderes Set: Es wählt neu. Deine Einstellungen für einen Übergang kommen zurück, wo immer dieselben zwei Songs wieder aufeinandertreffen. Generate setzt nie mehr als zwei Songs desselben Interpreten hintereinander.</p>
+    <div class="try"><span class="lbl">Probier es</span><p><button class="cap" type="button" data-gen><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8l1.4 4.8 4.8 1.4-4.8 1.4L8 14.2l-1.4-4.8L1.8 8l4.8-1.4z" class="f"/></svg>Generate Again</button></p></div>
+    <p class="small">Sobald du etwas änderst, wird das Set sofort neu geplant: Was du hörst, ist immer das aktuelle Set. Eine größte Länge gibt es nicht.</p>
+  </div>
+</article>
+
+<article class="lesson" id="short" data-s="scene=set;gen=0;demo=short;focus=bands">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>When the pool runs short</h3>
+    <p>Two marks show where the pool can't serve the curve well. This curve stays at 6 for a long time, and few example songs are a 6.</p>
+    <ul class="beats">
+      <li data-s="focus=bands">An <b>orange band</b> under the curve: an intensity the pool is short of, with about how many more songs it needs, such as “Intensity 6 short · about 5 more songs”.</li>
+      <li data-s="focus=bands">A <b>hatched band</b> under the songs: fewer than four pool songs fit the curve there (“Only 2 songs fit here”). Add songs that fit there, or change the curve.</li>
+      <li data-s="det=summary;focus=details">The set's summary, under the timeline when nothing is selected, lists each short intensity, with a button that adds fitting songs from the catalogue.</li>
+      <li data-s="sheet=shortq;focus=">When the pool is short, Generate asks first: <b>Approximate</b>, so the nearest intensities stand in, <b>Add 4 from the Catalogue</b>, or <b>Cancel</b>. A song standing in has a small “5 for 6” at its foot. <b>Ask Before Approximating</b> in the summary makes it ask again.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Wenn der Pool knapp wird</h3>
+    <p>Zwei Zeichen zeigen, wo der Pool die Kurve nicht gut bedienen kann. Diese Kurve bleibt lange auf 6, und wenige Beispielsongs sind eine 6.</p>
+    <ul class="beats">
+      <li data-s="focus=bands">Ein <b>orangefarbenes Band</b> unter der Kurve: eine Intensität, von der der Pool zu wenig hat, mit ungefähr, wie viele Songs fehlen, etwa „Intensity 6 short · about 5 more songs“.</li>
+      <li data-s="focus=bands">Ein <b>schraffiertes Band</b> unter den Songs: Dort passen weniger als vier Pool-Songs zur Kurve („Only 2 songs fit here“). Füg Songs hinzu, die dort passen, oder ändere die Kurve.</li>
+      <li data-s="det=summary;focus=details">Die Übersicht des Sets, unter der Zeitleiste, wenn nichts ausgewählt ist, nennt jede knappe Intensität, mit einem Knopf, der passende Songs aus dem Katalog hinzufügt.</li>
+      <li data-s="sheet=shortq;focus=">Ist der Pool knapp, fragt Generate zuerst: <b>Approximate</b>, dann springen die nächsten Intensitäten ein, <b>Add 4 from the Catalogue</b> oder <b>Cancel</b>. Ein Song, der einspringt, hat ein kleines „5 for 6“ an seinem Fuß. <b>Ask Before Approximating</b> in der Übersicht lässt es wieder fragen.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="regenerate" data-s="scene=set;gen=1;det=run;focus=details">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Regenerating part of a set</h3>
+    <p>Click a song, then <kbd>⇧</kbd>-click another: the songs between them are selected as one run, outlined together. <b>Regenerate These Songs</b> chooses them again as Generate would. The songs before and after stay, and so do pinned songs inside.</p>
+    <p>The new part takes the same time within 30 seconds, and the details say by how much, such as “Regenerated 4 songs · +0:12”. Press it again for another choice; <kbd>⌘Z</kbd> goes back one press at a time.</p>
+    <div class="try"><span class="lbl">Try it</span><p>Click <b>Regenerate These Songs</b> in the window.</p></div>
+    <p class="small"><b>Regenerate This Song</b> (right-click a song) and <b>Regenerate This Phase</b> (right-click a phase) do the same for one song or one phase. Not while a set is live: <b>Change the Set</b> is the way then.</p>
+  </div>
+  <div lang="de">
+    <h3>Einen Teil des Sets neu erzeugen</h3>
+    <p>Klick einen Song an, dann mit <kbd>⇧</kbd> einen anderen: Die Songs dazwischen sind als eine Folge ausgewählt und gemeinsam umrandet. <b>Regenerate These Songs</b> wählt sie neu, wie Generate es täte. Die Songs davor und danach bleiben, ebenso gepinnte Songs darin.</p>
+    <p>Der neue Teil dauert gleich lang, auf 30 Sekunden genau, und die Details sagen, um wie viel, etwa „Regenerated 4 songs · +0:12“. Noch einmal drücken gibt eine andere Wahl; <kbd>⌘Z</kbd> geht Druck für Druck zurück.</p>
+    <div class="try"><span class="lbl">Probier es</span><p>Klick im Fenster auf <b>Regenerate These Songs</b>.</p></div>
+    <p class="small"><b>Regenerate This Song</b> (Rechtsklick auf einen Song) und <b>Regenerate This Phase</b> (Rechtsklick auf eine Phase) tun dasselbe für einen Song oder eine Phase. Nicht, während ein Set live läuft: Dann ist <b>Change the Set</b> der Weg.</p>
+  </div>
+</article>
+
+<article class="lesson" id="max-bpm" data-s="scene=set;gen=1;maxbpm=130;focus=reddots">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Maximum BPM</h3>
+    <p><b>Maximum BPM</b> in the options is the fastest tempo the set should have; leave it empty for no limit. A song over the maximum isn't slowed down. Generate leaves it out, unless you've required it or placed it yourself; then it's marked with a red dot, like the required Ekahalat at 156 BPM here.</p>
+    <p>A song's BPM is the one the catalogue shows, with your corrections: a drum track detected at 220 BPM counts as too fast for a 130 maximum until you halve it. If a song is fine anyway, tick <b>Fine in a set with a lower maximum</b> in its Inspector, or choose <b>It's Fine, Include It</b> in the pool.</p>
+  </div>
+  <div lang="de">
+    <h3>Höchste BPM (Maximum BPM)</h3>
+    <p><b>Maximum BPM</b> in den Optionen ist das schnellste Tempo, das das Set haben soll; leer heißt unbegrenzt. Ein Song über dem Maximum wird nicht langsamer gemacht. Generate lässt ihn weg, außer du hast ihn als Required markiert oder selbst platziert; dann trägt er einen roten Punkt, wie hier Ekahalat mit 156 BPM.</p>
+    <p>Es zählt das BPM, das der Katalog zeigt, mit deinen Korrekturen: Ein Trommelstück, das mit 220 BPM erkannt wurde, gilt bei einem Maximum von 130 als zu schnell, bis du es halbierst. Passt ein Song trotzdem, kreuz in seinem Inspector <b>Fine in a set with a lower maximum</b> an, oder wähl im Pool <b>It's Fine, Include It</b>.</p>
+  </div>
+</article>
+
+<article class="lesson" id="tempo-line" data-s="scene=set;gen=1;tempo=1;focus=tempoline">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The tempo line</h3>
+    <p>An optional guide for the songs' tempos across the set, drawn dashed over the curve with a BPM scale on the right. The grey bars are the songs' own tempos. Switch on <b>Tempo line</b> in the options and set its range, such as 80 to 128 BPM.</p>
+    <p>At first it follows the intensity curve. <b>Edit Tempo Separately</b> gives it a shape of its own; <b>Intensity | Tempo</b> above the timeline then chooses which line you drag. <b>Edit Tempo Together with Intensity</b> links them again.</p>
+    <p class="small">It only guides which songs are chosen. When it and the curve disagree, intensity wins. It never speeds up or slows down a song.</p>
+  </div>
+  <div lang="de">
+    <h3>Die Tempolinie (Tempo line)</h3>
+    <p>Eine freiwillige Vorgabe für die Tempi der Songs über das Set, gestrichelt über der Kurve gezeichnet, mit einer BPM-Skala rechts. Die grauen Striche sind die Tempi der Songs selbst. Schalte in den Optionen <b>Tempo line</b> ein und leg ihren Bereich fest, etwa 80 bis 128 BPM.</p>
+    <p>Zuerst folgt sie der Intensitätskurve. <b>Edit Tempo Separately</b> gibt ihr eine eigene Form; <b>Intensity | Tempo</b> über der Zeitleiste wählt dann, welche Linie du ziehst. <b>Edit Tempo Together with Intensity</b> verbindet sie wieder.</p>
+    <p class="small">Sie lenkt nur, welche Songs gewählt werden. Widersprechen sie und die Kurve sich, gewinnt die Intensität. Sie macht nie einen Song schneller oder langsamer.</p>
+  </div>
+</article>
+
+<article class="lesson" id="other-sets" data-s="scene=set;gen=1;pop=options;focus=o-group">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Songs in other sets, and groups</h3>
+    <ul class="beats">
+      <li data-s="focus=o-other"><b>Prefer songs not used in other sets</b>, on for new sets: songs already in other saved sets are used only where they fit clearly better. Songs you've required or placed yourself are always used.</li>
+      <li data-s="focus=o-other"><b>In production</b>: tick this while you're still working on a set, so its songs don't count as used in your other sets.</li>
+      <li data-s="focus=o-group"><b>Group</b>: who the set is for. Generate prefers songs the group hasn't heard lately, the more recently a set was saved the more. Settings says when such a song is fresh again: after 4 weeks, 8 weeks, 3 months, or never.</li>
+      <li data-s="pop=;focus=pool">In the pool, a people symbol marks songs the group had, and the notes name other sets that use a song.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Songs in anderen Sets, und Gruppen</h3>
+    <ul class="beats">
+      <li data-s="focus=o-other"><b>Prefer songs not used in other sets</b>, bei neuen Sets an: Songs, die schon in anderen gespeicherten Sets sind, kommen nur dort zum Zug, wo sie deutlich besser passen. Songs, die du als Required markiert oder selbst platziert hast, werden immer verwendet.</li>
+      <li data-s="focus=o-other"><b>In production</b>: Kreuz das an, solange du noch an einem Set arbeitest; dann zählen seine Songs in deinen anderen Sets nicht als verwendet.</li>
+      <li data-s="focus=o-group"><b>Group</b>: für wen das Set ist. Generate bevorzugt Songs, die die Gruppe länger nicht gehört hat, umso mehr, je kürzer das Speichern eines Sets zurückliegt. In den Settings legst du fest, wann so ein Song wieder frisch ist: nach 4 Wochen, 8 Wochen, 3 Monaten oder nie.</li>
+      <li data-s="pop=;focus=pool">Im Pool markiert ein Personen-Symbol Songs, die die Gruppe hatte, und die Notizen nennen andere Sets, die einen Song verwenden.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="pool" data-s="scene=set;gen=1;focus=pool">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The pool</h3>
+    <p>The pool lists the songs this set may use. Click the circle in front of a song to make it <b>Required</b>, a green tick: it must be in the set somewhere. An <b>Excluded</b> song is struck through and never chosen. Try the circles in the window, then generate.</p>
+    <ul class="beats">
+      <li data-s="focus=pool">The notes say what else matters: where in the set the song belongs (“@2-4”), a tempo over the maximum, in red, other sets that use it, or a part of the song.</li>
+      <li data-s="menu=poolctx;focus=menu">Right-click for <b>Play</b>, <b>Add to End of Set</b>, <b>Use</b> (Allowed, Required, Excluded), <b>Position in Set…</b>, <b>Repeats</b>, <b>It's Fine, Include It</b> and <b>Remove from Pool</b>. Position counts in tenths of the set: “2-4” means 10 to 40 % of the way through.</li>
+      <li data-s="menu=;focus=poolfoot"><b>⋯</b> at the bottom: <b>Add Whole Catalogue</b>, <b>Remove Selected from Pool</b> and <b>Uncheck All Required</b>. Drag songs in from the catalogue window, or drop audio files on the pool.</li>
+      <li data-s="focus=pool"><b>Repeats</b> lets Generate use a song more than once, each time another part: the intro, the middle, the outro, or a section that stands out. Two parts of a song never follow each other directly.</li>
+    </ul>
+    <p class="small">Required means “somewhere in this set”. To keep a song exactly where it is, pin it instead.</p>
+  </div>
+  <div lang="de">
+    <h3>Der Pool</h3>
+    <p>Der Pool listet die Songs, die dieses Set verwenden darf. Ein Klick auf den Kreis vor einem Song macht ihn <b>Required</b> (gesetzt), ein grünes Häkchen: Er muss irgendwo ins Set. Ein <b>Excluded</b>-Song ist durchgestrichen und wird nie gewählt. Probier die Kreise im Fenster aus und generiere dann.</p>
+    <ul class="beats">
+      <li data-s="focus=pool">Die Notizen sagen, was sonst zählt: wohin im Set der Song gehört („@2-4“), ein Tempo über dem Maximum, in Rot, andere Sets, die ihn verwenden, oder ein Teil des Songs.</li>
+      <li data-s="menu=poolctx;focus=menu">Per Rechtsklick: <b>Play</b>, <b>Add to End of Set</b>, <b>Use</b> (Allowed, Required, Excluded), <b>Position in Set…</b>, <b>Repeats</b>, <b>It's Fine, Include It</b> und <b>Remove from Pool</b>. Die Position zählt in Zehnteln des Sets: „2-4“ heißt 10 bis 40 % des Wegs.</li>
+      <li data-s="menu=;focus=poolfoot"><b>⋯</b> ganz unten: <b>Add Whole Catalogue</b>, <b>Remove Selected from Pool</b> und <b>Uncheck All Required</b>. Zieh Songs aus dem Katalogfenster herein, oder leg Audiodateien auf den Pool.</li>
+      <li data-s="focus=pool"><b>Repeats</b> erlaubt Generate, einen Song mehrmals zu verwenden, jedes Mal einen anderen Teil: das Intro, die Mitte, das Outro oder einen Abschnitt, der heraussticht. Zwei Teile eines Songs folgen nie direkt aufeinander.</li>
+    </ul>
+    <p class="small">Required heißt „irgendwo in diesem Set“. Soll ein Song genau dort bleiben, wo er ist, pinne ihn stattdessen.</p>
+  </div>
+</article>
+
+<article class="lesson" id="timeline" data-s="scene=set;gen=1">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Reading the timeline</h3>
+    <ul class="beats">
+      <li data-s="focus=lane"><b>The songs</b> are silhouettes of their own intensity, tapering into each other where they overlap. Click one to select it, double-click to play from there, drag it to change the order.</li>
+      <li data-s="focus=marks"><b>The transitions</b> are the marks between songs: a metronome where the beats are matched, a cross where the songs simply crossfade. Click one to select it, double-click to hear it.</li>
+      <li data-s="menu=clipctx;focus=menu"><b>Right-click</b> a song for <b>Play Set from Here</b>, <b>Play Transition In</b>, <b>Play Song Alone</b>, <b>Pin</b>, <b>Start After the Intro</b>, <b>Move Earlier</b>, <b>Move Later</b>, <b>Regenerate This Song</b> and <b>Remove from Set</b>.</li>
+      <li data-s="menu=;focus=axis"><b>The play line</b>: click below the curve to move it there, drag it to move through the set, double-click the time axis to play from there.</li>
+      <li data-s="menu=;focus=timeline"><b>Zoom</b> with <kbd>⌘−</kbd> and <kbd>⌘+</kbd>, <b>Fit</b> (<kbd>⌘0</kbd>), a pinch, or <kbd>⌘</kbd> and the scroll wheel. Zoomed in, a bar under the timeline shows the whole set, and the timeline follows the play line until you scroll; <b>Follow</b> brings that back. <kbd>←</kbd> and <kbd>→</kbd> step through songs and transitions.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Die Zeitleiste lesen</h3>
+    <ul class="beats">
+      <li data-s="focus=lane"><b>Die Songs</b> sind Silhouetten ihrer eigenen Intensität und laufen ineinander, wo sie sich überlappen. Ein Klick wählt einen aus, ein Doppelklick spielt von dort, Ziehen ändert die Reihenfolge.</li>
+      <li data-s="focus=marks"><b>Die Übergänge</b> sind die Zeichen zwischen den Songs: ein Metronom, wo die Beats angeglichen sind, ein Kreuz, wo die Songs einfach überblenden. Ein Klick wählt einen aus, ein Doppelklick spielt ihn.</li>
+      <li data-s="menu=clipctx;focus=menu"><b>Rechtsklick</b> auf einen Song: <b>Play Set from Here</b>, <b>Play Transition In</b>, <b>Play Song Alone</b>, <b>Pin</b>, <b>Start After the Intro</b>, <b>Move Earlier</b>, <b>Move Later</b>, <b>Regenerate This Song</b> und <b>Remove from Set</b>.</li>
+      <li data-s="menu=;focus=axis"><b>Die Abspiellinie</b>: Ein Klick unter die Kurve setzt sie dorthin, Ziehen bewegt dich durchs Set, ein Doppelklick auf die Zeitachse spielt von dort.</li>
+      <li data-s="menu=;focus=timeline"><b>Zoomen</b> mit <kbd>⌘−</kbd> und <kbd>⌘+</kbd>, <b>Fit</b> (<kbd>⌘0</kbd>), zwei Fingern oder <kbd>⌘</kbd> und dem Mausrad. Hineingezoomt zeigt eine Leiste unter der Zeitleiste das ganze Set, und die Zeitleiste folgt der Abspiellinie, bis du scrollst; <b>Follow</b> schaltet das wieder ein. <kbd>←</kbd> und <kbd>→</kbd> gehen durch Songs und Übergänge.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="layers" data-s="scene=set;gen=1;layers=i;focus=layers">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Chart layers</h3>
+    <p>The small buttons at the top left of the timeline choose what the songs show. Each switches on or off by itself, in any mix. Try them in the window.</p>
+    <ul class="beats">
+      <li data-s="layers=i"><b>Intensity</b>: the song's intensity. On by itself at first.</li>
+      <li data-s="layers=i+w"><b>Waveform</b>: the song's loudness peaks, ten a second. Over Intensity it's an outline; alone, it's filled.</li>
+      <li data-s="layers=i+v"><b>Vocals</b>: the stretches with singing or speech, lightly shaded.</li>
+      <li data-s="layers=i+o"><b>Volume</b>: the set's volume line, explained next.</li>
+    </ul>
+    <p class="small"><kbd>⌥1</kbd> to <kbd>⌥4</kbd> switch them, also in the <b>View</b> menu; <kbd>⌥0</kbd> switches all on, or back to Intensity alone. The choice counts for every chart and is kept.</p>
+  </div>
+  <div lang="de">
+    <h3>Ebenen der Diagramme</h3>
+    <p>Die kleinen Knöpfe oben links in der Zeitleiste wählen, was die Songs zeigen. Jeder geht für sich an und aus, in jeder Mischung. Probier sie im Fenster aus.</p>
+    <ul class="beats">
+      <li data-s="layers=i"><b>Intensity</b>: die Intensität des Songs. Am Anfang allein an.</li>
+      <li data-s="layers=i+w"><b>Waveform</b>: die Lautstärkespitzen des Songs, zehn pro Sekunde. Über Intensity ist sie ein Umriss, allein gefüllt.</li>
+      <li data-s="layers=i+v"><b>Vocals</b>: die Stellen mit Gesang oder Sprache, leicht schattiert.</li>
+      <li data-s="layers=i+o"><b>Volume</b>: die Lautstärkelinie des Sets, als Nächstes erklärt.</li>
+    </ul>
+    <p class="small"><kbd>⌥1</kbd> bis <kbd>⌥4</kbd> schalten sie, auch im Menü <b>View</b>; <kbd>⌥0</kbd> schaltet alle an oder zurück auf Intensity allein. Die Wahl gilt für jedes Diagramm und bleibt erhalten.</p>
+  </div>
+</article>
+
+<article class="lesson" id="volume" data-s="scene=set;gen=1;layers=i+o;focus=volline">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The set's volume line</h3>
+    <p><b>Volume</b> (<kbd>⌥4</kbd>) shows a line across the songs: the set's volume, at 0 dB until you change it. Click the line to add a point, drag a point up or down, from −24 dB to +12 dB, and double-click it to take it away. A point dragged near 0 dB snaps to it. The small diamond between two points bends the line.</p>
+    <p>The line stays at its time in the set, whatever songs play there, and works before the limiter, so louder never distorts. The live changes move it with the set. <b>Reset Volume</b> in the options (Fades) takes all the points away.</p>
+  </div>
+  <div lang="de">
+    <h3>Die Lautstärkelinie des Sets</h3>
+    <p><b>Volume</b> (<kbd>⌥4</kbd>) zeigt eine Linie über den Songs: die Lautstärke des Sets, bei 0 dB, bis du sie änderst. Klick auf die Linie, um einen Punkt hinzuzufügen, zieh einen Punkt rauf oder runter, von −24 bis +12 dB, und doppelklick ihn, um ihn zu entfernen. In der Nähe von 0 dB rastet er ein. Die kleine Raute zwischen zwei Punkten biegt die Linie.</p>
+    <p>Die Linie bleibt an ihrer Zeit im Set, egal welche Songs dort spielen, und wirkt vor dem Limiter, sodass lauter nie verzerrt. Die Live-Änderungen verschieben sie mit dem Set. <b>Reset Volume</b> in den Optionen (Fades) entfernt alle Punkte.</p>
+  </div>
+</article>
+
+<article class="lesson" id="song-in-set" data-s="scene=set;gen=1;det=song;focus=details">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>A song in the set</h3>
+    <p>The details under the timeline are one strip: the set's summary, then every song and transition in order. Scroll it sideways; what fills it is selected. While the set plays, it follows what's playing; <b>Follow</b> brings that back after you've scrolled.</p>
+    <ul class="beats">
+      <li data-s="focus=partchart"><b>The part that plays</b>, drawn over the whole song. Drag its edges, or the whole part, to change it in every set; it plays what you dragged at once. <b>Play Uncut</b> plays a cut song whole.</li>
+      <li data-s="focus=partchart"><b>Leave out a stretch in this set only</b>: drag across the chart and press <b>Leave Out</b>. The songs after it move up; other sets and the catalogue keep the song whole.</li>
+      <li data-s="focus=pin"><b>Pinned</b> keeps the song where it is when you generate. <b>After the intro</b> leaves its intro out.</li>
+      <li data-s="focus=alts"><b>Alternatives for this place</b>: the pool songs that would fit best. Play one, then <b>Swap</b> it in. A song you swap in is pinned. Try it in the window.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Ein Song im Set</h3>
+    <p>Die Details unter der Zeitleiste sind ein durchgehender Streifen: zuerst die Übersicht des Sets, dann jeder Song und jeder Übergang der Reihe nach. Scroll ihn seitlich; was ihn füllt, ist ausgewählt. Während das Set spielt, folgt er dem, was läuft; <b>Follow</b> bringt das zurück, wenn du selbst gescrollt hast.</p>
+    <ul class="beats">
+      <li data-s="focus=partchart"><b>Der Teil, der spielt</b>, über den ganzen Song gezeichnet. Zieh seine Ränder oder den ganzen Teil, um ihn in jedem Set zu ändern; er spielt sofort, was du gezogen hast. <b>Play Uncut</b> spielt einen geschnittenen Song ganz.</li>
+      <li data-s="focus=partchart"><b>Ein Stück nur in diesem Set weglassen</b>: Zieh über das Diagramm und drück <b>Leave Out</b>. Die Songs danach rücken nach vorn; andere Sets und der Katalog behalten den Song ganz.</li>
+      <li data-s="focus=pin"><b>Pinned</b> (gepinnt) hält den Song beim Generieren an seiner Stelle. <b>After the intro</b> lässt sein Intro weg.</li>
+      <li data-s="focus=alts"><b>Alternatives for this place</b>: die Pool-Songs, die am besten an diese Stelle passen würden. Spiel einen an, dann <b>Swap</b>. Ein eingewechselter Song ist gepinnt. Probier es im Fenster.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="by-hand" data-s="scene=set;gen=1;focus=pool">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Building a set by hand</h3>
+    <p>You don't have to generate. Drag songs from the pool, or straight from the catalogue window, onto the timeline: they're placed where you let go. Drag songs along the timeline to change the order.</p>
+    <p>Songs you place or move by hand are pinned, so Generate keeps them and fills only the time that's left.</p>
+  </div>
+  <div lang="de">
+    <h3>Ein Set von Hand bauen</h3>
+    <p>Du musst nicht generieren. Zieh Songs aus dem Pool, oder direkt aus dem Katalogfenster, auf die Zeitleiste: Sie landen dort, wo du sie loslässt. Zieh Songs entlang der Zeitleiste, um die Reihenfolge zu ändern.</p>
+    <p>Songs, die du von Hand platzierst oder verschiebst, sind gepinnt: Generate behält sie und füllt nur die Zeit, die noch übrig ist.</p>
+  </div>
+</article>
+
+<article class="lesson" id="templates" data-s="scene=set;gen=1;pop=curve;focus=menu">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Templates</h3>
+    <p>A set's shape can be kept as a template: its curve, phases, length, tempo line, maximum BPM, kind of transition, crossfade length and understood words, but not its songs. Phase rules come along too.</p>
+    <ul>
+      <li><b>Save as Template…</b> in the Curve menu saves the set's shape under a name. The same name replaces a template.</li>
+      <li>The templates are listed in the same menu, under the presets: choose one to give the set its shape.</li>
+      <li>In the catalogue, the arrow beside <b>New Set</b> starts a new set from a template.</li>
+      <li><b>Manage Templates</b> has <b>Export</b> (a file to pass on), <b>Import…</b> and <b>Delete</b>.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Vorlagen (Templates)</h3>
+    <p>Die Form eines Sets lässt sich als Vorlage behalten: Kurve, Phasen, Länge, Tempolinie, höchste BPM, Art der Übergänge, Länge der Überblendungen und verständliche Worte, aber nicht seine Songs. Die Phasenregeln kommen mit.</p>
+    <ul>
+      <li><b>Save as Template…</b> im Menü Curve sichert die Form des Sets unter einem Namen. Derselbe Name ersetzt eine Vorlage.</li>
+      <li>Die Vorlagen stehen im selben Menü, unter den fertigen Formen: Wähl eine, um dem Set ihre Form zu geben.</li>
+      <li>Im Katalog beginnt der Pfeil neben <b>New Set</b> ein neues Set aus einer Vorlage.</li>
+      <li><b>Manage Templates</b> bietet <b>Export</b> (eine Datei zum Weitergeben), <b>Import…</b> und <b>Delete</b>.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="review" data-s="scene=set;gen=1;sheet=review" data-mac>
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Review</h3>
+    <p><b>Review</b> in the toolbar plays every transition, every join inside a song and every phase start, 5 seconds either side, one after the other. For each, <b>Keep</b> it, <b>Replay</b> it, or <b>Adjust</b> it and come <b>Back to Review</b>. At the end, <b>Review finished</b> says how many you kept and changed.</p>
+    <p class="small">It's the quickest way to check a whole set by ear before a session.</p>
+  </div>
+  <div lang="de">
+    <h3>Review</h3>
+    <p><b>Review</b> in der Symbolleiste spielt jeden Übergang, jede Verbindung innerhalb eines Songs und jeden Phasenbeginn, je 5 Sekunden davor und danach, einen nach dem anderen. Bei jedem wählst du <b>Keep</b> (behalten), <b>Replay</b> (noch einmal) oder <b>Adjust</b> (anpassen), danach <b>Back to Review</b>. Am Ende sagt <b>Review finished</b>, wie viele du behalten und geändert hast.</p>
+    <p class="small">So prüfst du ein ganzes Set am schnellsten mit dem Ohr, bevor eine Session beginnt.</p>
+  </div>
+</article>
+
+<!-- ============ Chapter 5 ============ -->
+<header class="chapter" id="transitions" data-s="scene=set;gen=1;det=tr;clip=beat">
+  <div lang="en"><p class="eyebrow">Chapter 5</p><h2>Transitions</h2><p>Every song blends into the next; there are no hard cuts or silences. Each blend is a transition, and each one can be chosen and adjusted on its own.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 5</p><h2>Übergänge</h2><p>Jeder Song geht in den nächsten über; es gibt keine harten Schnitte und keine Stille. Jede Überblendung ist ein Übergang, und jeder lässt sich einzeln wählen und anpassen.</p></div>
+</header>
+
+<article class="lesson" id="kinds" data-s="scene=set;gen=1;det=tr;clip=beat;focus=closeup">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>The kinds of transition</h3>
+    <p>Click a mark between two songs to select the transition. Its close-up shows the outgoing song above, the incoming one below, and the overlap shaded. Try the <b>Kind</b> menu in the window.</p>
+    <ul class="beats">
+      <li data-s="kind=cross"><b>Crossfade</b>: one song fades out while the next fades in. Works with any music.</li>
+      <li data-s="kind=blend"><b>Beatmatched Blend</b>: a crossfade with the two songs' beats locked together.</li>
+      <li data-s="kind=bass;focus=closeup"><b>Bass Swap</b>: beatmatched, and only one song has the bass at a time. The bass changes over on one beat, the swap point.</li>
+      <li data-s="kind=eq"><b>EQ Blend</b>: beatmatched, and the gentlest handover: first the highs change over, then the mids, then the bass.</li>
+      <li data-s="kind=sweep"><b>Filter Sweep</b>: a rising filter thins the outgoing song (<b>Out</b>), opens up the incoming one (<b>In</b>), or does both.</li>
+      <li data-s="kind=auto;focus=kind"><b>Automatic</b>: the set's standard kind, named in brackets, such as “Automatic (Bass Swap)”. The next lesson is about the standard Recommended.</li>
+    </ul>
+    <p>The kinds that match beats need two songs with steady beats at tempos close enough to meet. Where they can't, the transition is a crossfade, and its details say why.</p>
+    <p class="small">The kind new sets start with is in <b>Settings › Transitions in new sets</b>; it starts as Recommended. <b>Transitions</b> in the set's options is the set's standard. <b>Kind</b> in a transition's details is that one transition's own.</p>
+  </div>
+  <div lang="de">
+    <h3>Die Arten von Übergängen</h3>
+    <p>Klick auf ein Zeichen zwischen zwei Songs, um den Übergang auszuwählen. Seine Nahansicht zeigt oben den gehenden Song, unten den kommenden und die Überlappung schattiert. Probier im Fenster das Menü <b>Kind</b> (Art).</p>
+    <ul class="beats">
+      <li data-s="kind=cross"><b>Crossfade</b>: Ein Song wird leiser, während der nächste lauter wird. Geht mit jeder Musik.</li>
+      <li data-s="kind=blend"><b>Beatmatched Blend</b>: ein Crossfade, bei dem die Beats beider Songs aufeinanderliegen.</li>
+      <li data-s="kind=bass;focus=closeup"><b>Bass Swap</b>: im Beat, und nur ein Song hat jeweils den Bass. Der Bass wechselt auf einem Schlag, dem Wechselpunkt.</li>
+      <li data-s="kind=eq"><b>EQ Blend</b>: im Beat, und die sanfteste Übergabe: erst wechseln die Höhen, dann die Mitten, dann der Bass.</li>
+      <li data-s="kind=sweep"><b>Filter Sweep</b>: Ein steigender Filter dünnt den gehenden Song aus (<b>Out</b>), öffnet den kommenden (<b>In</b>) oder beides.</li>
+      <li data-s="kind=auto;focus=kind"><b>Automatic</b>: die Standardart des Sets, in Klammern genannt, etwa „Automatic (Bass Swap)“. Um den Standard Recommended geht es in der nächsten Lektion.</li>
+    </ul>
+    <p>Die Arten, die Beats angleichen, brauchen zwei Songs mit gleichmäßigem Beat und Tempi, die nah genug beieinanderliegen. Wo das nicht geht, wird der Übergang ein Crossfade, und seine Details sagen, warum.</p>
+    <p class="small">Mit welcher Art neue Sets beginnen, steht unter <b>Settings › Transitions in new sets</b>; zu Beginn ist es Recommended. <b>Transitions</b> in den Optionen ist der Standard des Sets. <b>Kind</b> in den Details eines Übergangs gilt nur für diesen einen.</p>
+  </div>
+</article>
+
+<article class="lesson" id="recommended" data-s="scene=set;gen=1;det=tr;clip=rec;kind=auto;focus=recline">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Recommended transitions</h3>
+    <p>The app recommends a kind for every transition, from what its two songs are like where they meet: the end of the one and the start of the other. Nine criteria count, each with a number:</p>
+    <table class="tbl"><tr><th></th><th>Criterion</th><th>Points to</th></tr>
+      <tr><td>1</td><td>No beat in either</td><td>Crossfade</td></tr>
+      <tr><td>2</td><td>Tempos too far apart to meet</td><td>Crossfade</td></tr>
+      <tr><td>3</td><td>Keys clash</td><td>Filter Sweep Out</td></tr>
+      <tr><td>4</td><td>A beat starts: only the incoming song has one</td><td>Filter Sweep In</td></tr>
+      <tr><td>5</td><td>A beat ends: only the outgoing song has one</td><td>Filter Sweep Out</td></tr>
+      <tr><td>6</td><td>Strong bass in both</td><td>Bass Swap</td></tr>
+      <tr><td>7</td><td>Vocals in both</td><td>EQ Blend</td></tr>
+      <tr><td>8</td><td>Intensity rises a lot, by 2 or more</td><td>Filter Sweep In</td></tr>
+      <tr><td>9</td><td>Intensity drops a lot, by 2 or more</td><td>Filter Sweep Out</td></tr>
+    </table>
+    <ul class="beats">
+      <li data-s="focus=recline">The kind most criteria point to is recommended, and they are its reasons, as in the details here. Where none holds, both songs have a beat and their tempos meet: a beatmatched blend. <b>Use</b> gives the transition that kind, as if you had chosen it.</li>
+      <li data-s="sheet=transitions;focus=reclist"><b>Review › Transitions…</b> lists every transition: its kind now, the recommended one and the criteria's numbers, with <b>Use</b> for each.</li>
+      <li data-s="sheet=transitions;focus=recall"><b>Use Recommended for All</b> makes Recommended the set's standard: every transition on Automatic takes its recommended kind. Transitions you set yourself keep their kind.</li>
+      <li data-s="std=rec;focus=kind"><b>Recommended</b> is a standard like the kinds: in the set's options, for a phase, and in <b>Settings › Transitions in new sets</b>. New sets start with it. Automatic then says what it takes, such as “Automatic (Bass Swap, recommended)”.</li>
+    </ul>
+    <p class="small">A recommendation is only as good as the analysis: a beat missed or a key misread gives the wrong reason. The reasons show it, and what you choose in the Kind menu wins.</p>
+  </div>
+  <div lang="de">
+    <h3>Empfohlene Übergänge</h3>
+    <p>Die App empfiehlt für jeden Übergang eine Art, je nachdem, wie seine beiden Songs dort sind, wo sie sich treffen: am Ende des einen und am Anfang des anderen. Neun Kriterien zählen, jedes mit einer Nummer:</p>
+    <table class="tbl"><tr><th></th><th>Kriterium</th><th>Spricht für</th></tr>
+      <tr><td>1</td><td>Kein Beat in beiden</td><td>Crossfade</td></tr>
+      <tr><td>2</td><td>Tempi zu weit auseinander, um sich zu treffen</td><td>Crossfade</td></tr>
+      <tr><td>3</td><td>Die Tonarten beißen sich</td><td>Filter Sweep Out</td></tr>
+      <tr><td>4</td><td>Ein Beat beginnt: Nur der kommende Song hat einen</td><td>Filter Sweep In</td></tr>
+      <tr><td>5</td><td>Ein Beat endet: Nur der gehende Song hat einen</td><td>Filter Sweep Out</td></tr>
+      <tr><td>6</td><td>Starker Bass in beiden</td><td>Bass Swap</td></tr>
+      <tr><td>7</td><td>Gesang in beiden</td><td>EQ Blend</td></tr>
+      <tr><td>8</td><td>Die Intensität steigt stark, um 2 oder mehr</td><td>Filter Sweep In</td></tr>
+      <tr><td>9</td><td>Die Intensität fällt stark, um 2 oder mehr</td><td>Filter Sweep Out</td></tr>
+    </table>
+    <ul class="beats">
+      <li data-s="focus=recline">Empfohlen wird die Art, auf die die meisten Kriterien zeigen, und sie sind ihre Gründe, wie hier in den Details. Trifft keines zu, haben beide Songs einen Beat, und ihre Tempi treffen sich: ein Beatmatched Blend. <b>Use</b> gibt dem Übergang diese Art, als hättest du sie gewählt.</li>
+      <li data-s="sheet=transitions;focus=reclist"><b>Review › Transitions…</b> listet alle Übergänge: ihre Art jetzt, die empfohlene und die Nummern der Kriterien, mit <b>Use</b> für jeden.</li>
+      <li data-s="sheet=transitions;focus=recall"><b>Use Recommended for All</b> macht Recommended zum Standard des Sets: Jeder Übergang auf Automatic nimmt seine empfohlene Art. Übergänge, die du selbst eingestellt hast, behalten ihre.</li>
+      <li data-s="std=rec;focus=kind"><b>Recommended</b> ist ein Standard wie die Arten: in den Optionen des Sets, für eine Phase und unter <b>Settings › Transitions in new sets</b>. Neue Sets beginnen damit. Automatic sagt dann, was es nimmt, etwa „Automatic (Bass Swap, recommended)“.</li>
+    </ul>
+    <p class="small">Eine Empfehlung ist nur so gut wie die Analyse: Ein überhörter Beat oder eine falsch erkannte Tonart ergibt den falschen Grund. Die Gründe zeigen es, und was du im Menü Kind wählst, gilt.</p>
+  </div>
+</article>
+
+<article class="lesson" id="beatmatching" data-s="scene=set;gen=1;det=tr;clip=beat;kind=blend;focus=closeup">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Beatmatching</h3>
+    <p>When two songs' beats are matched, they <b>meet halfway</b>. At 118 and 122 BPM, the first slowly speeds up to 120, both play at 120 while they overlap, and the second then returns to its own 122. Each song changes by at most 4 %.</p>
+    <p><b>Outside transitions, every song plays exactly as recorded.</b></p>
+    <ul class="beats">
+      <li data-s="focus=beats">If the beats don't quite line up, <b>Beats ‹ ›</b> moves the incoming song a beat earlier or later.</li>
+      <li data-s="scene=cat;insp=1;song=10;focus=i-bpm">If that happens with every transition of one song, tick <b>Moved by half a beat</b> in that song's Inspector.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Beats angleichen</h3>
+    <p>Werden die Beats zweier Songs angeglichen, <b>treffen sie sich in der Mitte</b>. Bei 118 und 122 BPM wird der erste langsam schneller bis 120, beide spielen mit 120, solange sie sich überlappen, und der zweite kehrt danach zu seinen 122 zurück. Jeder Song ändert sich um höchstens 4 %.</p>
+    <p><b>Außerhalb der Übergänge spielt jeder Song genau so, wie er aufgenommen wurde.</b></p>
+    <ul class="beats">
+      <li data-s="focus=beats">Liegen die Beats nicht ganz übereinander, verschiebt <b>Beats ‹ ›</b> den kommenden Song einen Schlag früher oder später.</li>
+      <li data-s="scene=cat;insp=1;song=10;focus=i-bpm">Passiert das bei jedem Übergang eines Songs, kreuz in seinem Inspector <b>Moved by half a beat</b> an.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="length" data-s="scene=set;gen=1;det=tr;clip=auto;focus=trlen">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Crossfade length</h3>
+    <p>The app makes each crossfade about as long as the incoming song's intro, between 15 seconds and 3 minutes. Without an intro, it's 30 seconds between two songs with a beat, and a minute if either has none. It's never more than half of either song.</p>
+    <p><b>Crossfades</b> in the set's options makes all of them shorter or longer. <b>Length</b> <b>−</b> and <b>+</b> in a transition's details changes one, in 5-second steps; <b>Automatic</b> goes back. Or drag the overlap's edges in the close-up. Try it in the window.</p>
+  </div>
+  <div lang="de">
+    <h3>Länge der Überblendung</h3>
+    <p>Die App macht jede Überblendung etwa so lang wie das Intro des kommenden Songs, zwischen 15 Sekunden und 3 Minuten. Ohne Intro sind es 30 Sekunden zwischen zwei Songs mit Beat und eine Minute, wenn einer keinen hat. Nie mehr als die Hälfte eines der beiden Songs.</p>
+    <p><b>Crossfades</b> in den Optionen macht alle kürzer oder länger. <b>Length</b> <b>−</b> und <b>+</b> in den Details eines Übergangs ändert einen, in Schritten von 5 Sekunden; <b>Automatic</b> geht zurück. Oder zieh in der Nahansicht die Ränder der Überlappung. Probier es im Fenster.</p>
+  </div>
+</article>
+
+<article class="lesson" id="fades" data-s="scene=set;gen=1;det=tr;clip=auto;kind=cross;fade=even;focus=closeup">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Fade shapes</h3>
+    <p>A crossfade or a beatmatched blend fades in one of four shapes. The two lines in the close-up are the songs' volumes.</p>
+    <ul class="beats">
+      <li data-s="fade=even"><b>Even</b>: one song sinks as the other rises.</li>
+      <li data-s="fade=smooth"><b>Smooth</b>: both hold longer, then cross quickly in the middle.</li>
+      <li data-s="fade=slowout"><b>Slow Out</b>: the old song lingers and the new one comes in early.</li>
+      <li data-s="fade=slowin"><b>Slow In</b>: the old song leaves early and the new one creeps in.</li>
+    </ul>
+    <p>On <b>Automatic</b>, the app picks by the music: Smooth between two songs without a beat, Slow Out where the set climbs, Slow In where it falls, and Even otherwise. <b>Fades › Shape</b> in the options sets one shape for the whole set; <b>Fade</b> in a transition's details sets one for that transition. Bass swaps, EQ blends and filter sweeps keep their own curves.</p>
+    <p class="small"><b>End with a fade</b>, in the same place, lets the last song fade to silence, over 10 seconds to 2 minutes, in a shape of its own.</p>
+  </div>
+  <div lang="de">
+    <h3>Blendenformen (Fades)</h3>
+    <p>Ein Crossfade oder ein Beatmatched Blend blendet in einer von vier Formen. Die beiden Linien in der Nahansicht sind die Lautstärken der Songs.</p>
+    <ul class="beats">
+      <li data-s="fade=even"><b>Even</b>: Ein Song sinkt, während der andere steigt.</li>
+      <li data-s="fade=smooth"><b>Smooth</b>: Beide halten länger, dann kreuzen sie sich schnell in der Mitte.</li>
+      <li data-s="fade=slowout"><b>Slow Out</b>: Der alte Song bleibt länger, der neue kommt früh.</li>
+      <li data-s="fade=slowin"><b>Slow In</b>: Der alte Song geht früh, der neue schleicht sich hinein.</li>
+    </ul>
+    <p>Auf <b>Automatic</b> wählt die App nach der Musik: Smooth zwischen zwei Songs ohne Beat, Slow Out, wo das Set ansteigt, Slow In, wo es abfällt, sonst Even. <b>Fades › Shape</b> in den Optionen legt eine Form für das ganze Set fest; <b>Fade</b> in den Details eines Übergangs eine für diesen Übergang. Bass Swap, EQ Blend und Filter Sweep behalten ihre eigenen Kurven.</p>
+    <p class="small"><b>End with a fade</b>, an derselben Stelle, lässt den letzten Song in die Stille ausblenden, über 10 Sekunden bis 2 Minuten, in einer eigenen Form.</p>
+  </div>
+</article>
+
+<article class="lesson" id="drawn" data-s="scene=set;gen=1;det=tr;clip=auto;kind=cross;fade=drawn;focus=closeup">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Drawn fades</h3>
+    <p>For a fade no shape gives, choose <b>Drawn</b> in a transition's <b>Fade</b> menu; for a bass swap, EQ blend or filter sweep, <b>Draw</b> beside Volume. Two lines appear over the overlap, the outgoing and the incoming song's volume, full at the top. They start as the shape the transition had.</p>
+    <p>Click a line to add a point, drag points anywhere in the overlap, double-click one to remove it. The small diamond between two points bends the segment. A longer or shorter overlap stretches the drawing. <b>Reset to Shape</b> goes back. The drawing belongs to the transition and comes back whenever the same two songs meet again.</p>
+  </div>
+  <div lang="de">
+    <h3>Gezeichnete Blenden</h3>
+    <p>Für eine Blende, die keine Form hergibt, wähl <b>Drawn</b> im Menü <b>Fade</b> eines Übergangs; bei Bass Swap, EQ Blend oder Filter Sweep <b>Draw</b> neben Volume. Über der Überlappung erscheinen zwei Linien, die Lautstärke des gehenden und des kommenden Songs, oben voll. Sie beginnen mit der Form, die der Übergang hatte.</p>
+    <p>Klick auf eine Linie, um einen Punkt hinzuzufügen, zieh Punkte irgendwohin in der Überlappung, doppelklick einen, um ihn zu entfernen. Die kleine Raute zwischen zwei Punkten biegt das Stück. Eine längere oder kürzere Überlappung dehnt die Zeichnung mit. <b>Reset to Shape</b> geht zurück. Die Zeichnung gehört zum Übergang und kommt wieder, wann immer dieselben zwei Songs aufeinandertreffen.</p>
+  </div>
+</article>
+
+<article class="lesson" id="closeup" data-s="scene=set;gen=1;det=tr;clip=beat;kind=bass;focus=closeup">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>A transition close up</h3>
+    <ul class="beats">
+      <li data-s="focus=closeup"><b>Drag the overlap's edges</b> to make it longer or shorter. Click to move the play line, double-click to play from there.</li>
+      <li data-s="kind=bass;focus=closeup">A <b>bass</b> mark shows a bass swap's swap point; drag it to move it.</li>
+      <li data-s="kind=eq;focus=closeup">An EQ blend also shows <b>highs</b> and <b>mids</b>, where they change over.</li>
+      <li data-s="kind=bass;focus=trbtns"><b>Play Transition</b> plays from 15 seconds before the overlap; <b>Play from the Ramp</b> from where the tempo starts changing. <b>Reset to Automatic</b> undoes your changes to this transition.</li>
+    </ul>
+    <p>A transition's settings belong to its two songs. They're kept when you generate again or move songs, and come back whenever the same two songs meet again, in this set or a new one.</p>
+  </div>
+  <div lang="de">
+    <h3>Ein Übergang in der Nahansicht</h3>
+    <ul class="beats">
+      <li data-s="focus=closeup"><b>Zieh die Ränder der Überlappung</b>, um sie länger oder kürzer zu machen. Ein Klick setzt die Abspiellinie, ein Doppelklick spielt von dort.</li>
+      <li data-s="kind=bass;focus=closeup">Ein Zeichen <b>bass</b> zeigt den Wechselpunkt eines Bass Swap; zieh es, um ihn zu verschieben.</li>
+      <li data-s="kind=eq;focus=closeup">Ein EQ Blend zeigt außerdem <b>highs</b> und <b>mids</b>, wo Höhen und Mitten wechseln.</li>
+      <li data-s="kind=bass;focus=trbtns"><b>Play Transition</b> spielt ab 15 Sekunden vor der Überlappung, <b>Play from the Ramp</b> ab der Stelle, wo sich das Tempo zu ändern beginnt. <b>Reset to Automatic</b> nimmt deine Änderungen an diesem Übergang zurück.</li>
+    </ul>
+    <p>Die Einstellungen eines Übergangs gehören zu seinen beiden Songs. Sie bleiben, wenn du neu generierst oder Songs verschiebst, und kommen zurück, wann immer dieselben zwei Songs wieder aufeinandertreffen, in diesem Set oder einem neuen.</p>
+  </div>
+</article>
+
+<!-- ============ Chapter 6 ============ -->
+<header class="chapter" id="session" data-s="scene=live;live=ready">
+  <div lang="en"><p class="eyebrow">Chapter 6</p><h2>Listening and the session</h2><p>Hearing the set while you prepare it, and playing it for the room.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 6</p><h2>Abspielen und die Session</h2><p>Das Set beim Vorbereiten anhören, und es für den Raum spielen.</p></div>
+</header>
+
+<article class="lesson" id="preview" data-s="scene=set;gen=1;focus=transport">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Listening to a set</h3>
+    <ul>
+      <li><kbd>Space</kbd> plays the set from where it is, and pauses. The buttons beside it skip 15 seconds back or forward.</li>
+      <li><b>Double-click</b> a song in the timeline, or the time axis, to play from there. A click below the curve only moves the play line.</li>
+      <li>One thing plays at a time: playing a set pauses a song in the catalogue, and the other way round. A live set plays on, whatever else starts.</li>
+    </ul>
+    <p>What you hear is exactly what the export will be, with every transition and every song levelled to the same loudness. Try <b>Preview</b> in the window.</p>
+  </div>
+  <div lang="de">
+    <h3>Ein Set anhören</h3>
+    <ul>
+      <li>Die <kbd>Leertaste</kbd> spielt das Set ab der aktuellen Stelle und pausiert. Die Knöpfe daneben springen 15 Sekunden zurück oder vor.</li>
+      <li>Ein <b>Doppelklick</b> auf einen Song in der Zeitleiste oder auf die Zeitachse spielt von dort. Ein Klick unter die Kurve setzt nur die Abspiellinie.</li>
+      <li>Es spielt immer nur eins: Spielst du ein Set, pausiert ein Song im Katalog, und umgekehrt. Ein Live-Set spielt weiter, egal was sonst startet.</li>
+    </ul>
+    <p>Was du hörst, ist genau das, was der Export wird, mit jedem Übergang und allen Songs auf dieselbe Lautheit gebracht. Probier <b>Preview</b> im Fenster.</p>
+  </div>
+</article>
+
+<article class="lesson" id="go-live" data-s="scene=live;live=ready;focus=lvctl">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Going live</h3>
+    <p><b>Go Live</b> in the set's toolbar switches to the live view for the room: large, dark and calm, with a red <b>LIVE</b> badge. It opens <b>ready but silent</b>: it checks that the drives are connected and the backup has started, and the room hears nothing until you click the big red <b>Start</b>. The set then plays from the beginning.</p>
+    <ul class="beats">
+      <li data-s="focus=lvtime">The phase you're in and how long until the next, the time in the set, and when the set will really end.</li>
+      <li data-s="focus=lvnow">The song playing, and the next one with when it comes.</li>
+      <li data-s="focus=lvchart">The set's shape, with a red play line.</li>
+      <li data-s="focus=clock">The time now.</li>
+    </ul>
+    <p class="small">Only one set can be live at a time. In the set itself, the play button is <b>Preview</b>: it plays the set for you, while Go Live plays it for the room.</p>
+  </div>
+  <div lang="de">
+    <h3>Live gehen</h3>
+    <p><b>Go Live</b> in der Symbolleiste des Sets wechselt in die Live-Ansicht für den Raum: groß, dunkel und ruhig, mit einem roten <b>LIVE</b>-Zeichen. Sie öffnet sich <b>bereit, aber still</b>: Sie prüft, ob die Laufwerke angeschlossen sind und die Sicherung läuft, und der Raum hört nichts, bis du auf das große rote <b>Start</b> klickst. Dann spielt das Set von Anfang an.</p>
+    <ul class="beats">
+      <li data-s="focus=lvtime">Die Phase, in der du bist, und wie lange bis zur nächsten, die Zeit im Set und wann es wirklich endet.</li>
+      <li data-s="focus=lvnow">Der Song, der spielt, und der nächste, mit wann er kommt.</li>
+      <li data-s="focus=lvchart">Die Form des Sets, mit einer roten Abspiellinie.</li>
+      <li data-s="focus=clock">Die Uhrzeit.</li>
+    </ul>
+    <p class="small">Es kann immer nur ein Set live sein. Im Set selbst heißt der Abspielknopf <b>Preview</b>: Er spielt das Set für dich, Go Live spielt es für den Raum.</p>
+  </div>
+</article>
+
+<article class="lesson" id="during" data-s="scene=live;live=live;focus=lvbtns">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>During the session</h3>
+    <ul class="beats">
+      <li data-s="focus=lvctl"><kbd>Space</kbd> plays and pauses; the buttons beside it skip 15 seconds.</li>
+      <li data-s="focus=talk"><b>Talk</b> (<kbd>T</kbd>) dips the music so you can speak, and brings it back.</li>
+      <li data-s="focus=fade"><b>Fade Out</b> (<kbd>F</kbd>) fades to silence over a few seconds and pauses; press it again, and it fades back in.</li>
+      <li data-s="focus=more"><b>More Time</b> +5, +10 and +20 add songs after the one playing, at once. <b>Next Song</b> hands over to the next song within about 20 seconds. Both can be undone until they're heard.</li>
+      <li data-s="focus=lvmeta"><b>Show Set</b> shows the set, locked under a red bar while it plays; <b>Back to Live</b> returns. <b>End Session</b> asks first, then stops the music. <b>Full Screen</b> (<kbd>⌃⌘F</kbd>) fills the screen. <kbd>Esc</kbd> does nothing here.</li>
+    </ul>
+    <div class="try"><span class="lbl">Try it</span><p>Click <b>Start</b> in the window, then Talk, Fade Out or More Time.</p></div>
+  </div>
+  <div lang="de">
+    <h3>Während der Session</h3>
+    <ul class="beats">
+      <li data-s="focus=lvctl">Die <kbd>Leertaste</kbd> spielt und pausiert; die Knöpfe daneben springen 15 Sekunden.</li>
+      <li data-s="focus=talk"><b>Talk</b> (<kbd>T</kbd>) senkt die Musik, damit du sprechen kannst, und holt sie zurück.</li>
+      <li data-s="focus=fade"><b>Fade Out</b> (<kbd>F</kbd>) blendet in ein paar Sekunden aus und pausiert; noch einmal, und es blendet wieder ein.</li>
+      <li data-s="focus=more"><b>More Time</b> +5, +10 und +20 fügen sofort Songs nach dem laufenden ein. <b>Next Song</b> übergibt in etwa 20 Sekunden an den nächsten Song. Beides lässt sich zurücknehmen, bis es zu hören ist.</li>
+      <li data-s="focus=lvmeta"><b>Show Set</b> zeigt das Set, gesperrt unter einem roten Balken, solange es spielt; <b>Back to Live</b> führt zurück. <b>End Session</b> fragt erst nach und hält dann die Musik an. <b>Full Screen</b> (<kbd>⌃⌘F</kbd>) füllt den Bildschirm. <kbd>Esc</kbd> tut hier nichts.</li>
+    </ul>
+    <div class="try"><span class="lbl">Probier es</span><p>Klick im Fenster auf <b>Start</b>, dann auf Talk, Fade Out oder More Time.</p></div>
+  </div>
+</article>
+
+<article class="lesson" id="loops" data-s="scene=live;live=ready;preloop=1;focus=lvctl">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Pre and post loops</h3>
+    <p>When the set has a <b>Pre Loop</b> in its options, <b>Pre Loop</b> appears beside Start. Its songs play in turn, and round again, while everyone settles; <b>Start</b> fades it under the set's first song.</p>
+    <p>A <b>Post Loop</b> fades in over the set's last 20 seconds and plays on until <b>Stop the Post Loop</b>, which fades it out over 10 seconds. Neither counts in the set's length or its export.</p>
+  </div>
+  <div lang="de">
+    <h3>Vorlauf und Nachlauf (Loops)</h3>
+    <p>Hat das Set in seinen Optionen einen <b>Pre Loop</b>, erscheint neben Start der Knopf <b>Pre Loop</b>. Seine Songs spielen der Reihe nach und immer wieder, während alle ankommen; <b>Start</b> blendet ihn unter den ersten Song des Sets.</p>
+    <p>Ein <b>Post Loop</b> blendet sich über die letzten 20 Sekunden des Sets ein und spielt weiter bis <b>Stop the Post Loop</b>, das ihn in 10 Sekunden ausblendet. Beides zählt nicht zur Länge des Sets oder zum Export.</p>
+  </div>
+</article>
+
+<!-- ============ Chapter 7 ============ -->
+<header class="chapter" id="changing" data-s="scene=live;live=live">
+  <div lang="en"><p class="eyebrow">Chapter 7</p><h2>Changing a set while it plays</h2><p>Sometimes the room needs something other than you planned: more time at this level, an earlier end, or the next phase sooner.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 7</p><h2>Ein Set ändern, während es läuft</h2><p>Manchmal braucht der Raum etwas anderes als geplant: länger auf dieser Stufe, ein früheres Ende oder früher die nächste Phase.</p></div>
+</header>
+
+<article class="lesson" id="prolong" data-s="scene=live;live=live;lsheet=menu">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Prolong, Shorten, Wrap Up Phase</h3>
+    <p><b>Change…</b> in the live view changes the set while the music plays.</p>
+    <ul>
+      <li><b>Prolong</b> stays at the current level for longer: songs are added after the one playing, for 10, 20 or 30 minutes, or any number of minutes you type. The rest of the set follows, later. Songs come from the set's pool first, then from the whole catalogue.</li>
+      <li><b>Shorten</b> takes songs from the end of the phase you're in, and from later phases if that isn't enough. The song playing finishes; each later phase keeps a song, and the last song stays.</li>
+      <li><b>Wrap Up Phase</b> ends the phase you're in: within about a minute, at a good point in the song playing, a longer transition leads into the first song of the next phase.</li>
+      <li>A phase that hasn't started yet can be made longer or shorter too. <span class="badge">Mac</span></li>
+    </ul>
+    <div class="try"><span class="lbl">Try it</span><p>Choose Prolong, Shorten or Wrap Up Phase in the window.</p></div>
+  </div>
+  <div lang="de">
+    <h3>Prolong, Shorten, Wrap Up Phase</h3>
+    <p><b>Change…</b> in der Live-Ansicht ändert das Set, während die Musik läuft.</p>
+    <ul>
+      <li><b>Prolong</b> (verlängern) bleibt länger auf der aktuellen Stufe: Nach dem laufenden Song kommen Songs dazu, für 10, 20 oder 30 Minuten oder so viele Minuten, wie du eintippst. Der Rest des Sets folgt später. Die Songs kommen zuerst aus dem Pool des Sets, dann aus dem ganzen Katalog.</li>
+      <li><b>Shorten</b> (kürzen) nimmt Songs am Ende der laufenden Phase weg, und aus späteren Phasen, wenn das nicht reicht. Der laufende Song spielt zu Ende; jede spätere Phase behält einen Song, und der letzte bleibt.</li>
+      <li><b>Wrap Up Phase</b> (Phase abschließen) beendet die laufende Phase: innerhalb von etwa einer Minute, an einer guten Stelle im laufenden Song, führt ein längerer Übergang in den ersten Song der nächsten Phase.</li>
+      <li>Auch eine Phase, die noch nicht begonnen hat, lässt sich verlängern oder kürzen. <span class="badge">Mac</span></li>
+    </ul>
+    <div class="try"><span class="lbl">Probier es</span><p>Wähl im Fenster Prolong, Shorten oder Wrap Up Phase.</p></div>
+  </div>
+</article>
+
+<article class="lesson" id="overview" data-s="scene=live;live=live;lsheet=prolong">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Checking a change before the room hears it</h3>
+    <p>Each change first shows an <b>overview</b>: when it will be heard, as a clock time, when the set will end, and which songs come in and which go. Only <b>Confirm</b> makes the change; <b>Back</b> and <b>Cancel</b> leave the set as it is.</p>
+    <p>After you confirm, a line above the play button says what you changed and how long until it's heard, with <b>Undo</b>. Undo works until the change starts playing.</p>
+    <p class="small">The set you prepared never changes: the session plays a copy with your changes.</p>
+  </div>
+  <div lang="de">
+    <h3>Eine Änderung prüfen, bevor der Raum sie hört</h3>
+    <p>Jede Änderung zeigt zuerst eine <b>Übersicht</b>: wann sie zu hören ist, als Uhrzeit, wann das Set endet und welche Songs dazukommen und welche gehen. Erst <b>Confirm</b> ändert das Set; <b>Back</b> und <b>Cancel</b> lassen es, wie es ist.</p>
+    <p>Nach dem Bestätigen steht über dem Abspielknopf, was du geändert hast und wie lange es noch dauert, bis es zu hören ist, mit <b>Undo</b>. Undo geht, bis die Änderung spielt.</p>
+    <p class="small">Das vorbereitete Set ändert sich nie: Die Session spielt eine Kopie mit deinen Änderungen.</p>
+  </div>
+</article>
+
+<article class="lesson" id="listen-first" data-s="scene=cat;sheet=settings;focus=set-preview">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Listening first</h3>
+    <p>With headphones or a second sound output, you can hear a change before the room does.</p>
+    <ol class="beats">
+      <li data-s="focus=set-preview">Choose the output in <b>Faden › Settings… › Preview output</b>. Not the one the room hears.</li>
+      <li data-s="scene=live;live=live;lsheet=prolong;focus=listen">In a change's overview, click <b>Listen on the Preview Output</b>. It plays the change from 15 seconds before it, on that output, while the room hears the set as it is.</li>
+    </ol>
+  </div>
+  <div lang="de">
+    <h3>Vorher hineinhören</h3>
+    <p>Mit Kopfhörern oder einem zweiten Tonausgang hörst du eine Änderung, bevor der Raum sie hört.</p>
+    <ol class="beats">
+      <li data-s="focus=set-preview">Wähl den Ausgang unter <b>Faden › Settings… › Preview output</b>. Nicht den, den der Raum hört.</li>
+      <li data-s="scene=live;live=live;lsheet=prolong;focus=listen">Klick in der Übersicht einer Änderung auf <b>Listen on the Preview Output</b>. Sie spielt die Änderung ab 15 Sekunden davor auf diesem Ausgang, während der Raum das Set hört, wie es ist.</li>
+    </ol>
+  </div>
+</article>
+
+<article class="lesson" id="change-set" data-s="scene=set;gen=1;bar=adjust;focus=adjust">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Change the Set</h3>
+    <p><b>Change the Set</b> switches to the set window while the music goes on. An orange bar at the top says <b>Adjusting the running set</b>.</p>
+    <ul class="beats">
+      <li data-s="focus=played">What has played and the song playing are locked: dimmed and marked <b>Played</b>. Everything after them can change: the curve, the phases, the songs.</li>
+      <li data-s="focus=adjust"><b>−</b> and <b>+</b> in the bar make the set end 5 minutes sooner or later. <b>Preset for the Rest</b> lets the rest of the set follow one of the curve presets, from a point where the session is now.</li>
+      <li data-s="focus=adjust">The room keeps hearing the set as it was until you click <b>Adjust Running Set</b>, which shows the overview to confirm. <b>Cancel</b> drops your changes. A change to the curve's shape takes over at a good point within about a minute.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Change the Set</h3>
+    <p><b>Change the Set</b> (Set anpassen) wechselt ins Set-Fenster, während die Musik weiterläuft. Ein orangefarbener Balken oben sagt <b>Adjusting the running set</b>.</p>
+    <ul class="beats">
+      <li data-s="focus=played">Was schon gespielt hat und der laufende Song sind gesperrt: abgeblendet und mit <b>Played</b> markiert. Alles danach lässt sich ändern: die Kurve, die Phasen, die Songs.</li>
+      <li data-s="focus=adjust"><b>−</b> und <b>+</b> im Balken lassen das Set 5 Minuten früher oder später enden. <b>Preset for the Rest</b> lässt den Rest des Sets einer der fertigen Kurven folgen, ab einem Punkt, wo die Session gerade ist.</li>
+      <li data-s="focus=adjust">Der Raum hört das Set wie bisher, bis du auf <b>Adjust Running Set</b> klickst; das zeigt die Übersicht zum Bestätigen. <b>Cancel</b> verwirft deine Änderungen. Eine Änderung an der Form der Kurve übernimmt an einer guten Stelle innerhalb von etwa einer Minute.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="after" data-s="scene=live;live=live;focus=">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>After a session, and if something stops</h3>
+    <ul>
+      <li>When a session with changes ends, the app saves the set as it was played, such as “Tuesday Group – as played 20 Nov”, with a FLAC and its tracklist. The first time, it asks which folder to keep them in (<b>Keep Here</b>). A session without changes saves nothing extra. If it can't save, it offers to keep the session at its next start.</li>
+      <li>While a session runs, the app keeps a <b>backup</b> of the set as it plays in your Downloads folder: “TrackCatalogue session backup.wav”. The live view says how far it's ready. As a last resort, play it in any player from where the session was.</li>
+      <li>The next time you open the app after it stopped, it asks <b>Continue the session?</b> <b>Continue Session</b> opens the set with your changes and plays from where the music stopped, fading in.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Nach einer Session, und wenn etwas ausgeht</h3>
+    <ul>
+      <li>Endet eine Session mit Änderungen, speichert die App das Set, wie es gespielt wurde, etwa „Tuesday Group – as played 20 Nov“, mit einer FLAC-Datei und der Trackliste. Beim ersten Mal fragt sie, in welchem Ordner (<b>Keep Here</b>). Eine Session ohne Änderungen speichert nichts extra. Kann sie nicht speichern, bietet sie beim nächsten Start an, die Session zu behalten.</li>
+      <li>Während eine Session läuft, hält die App eine <b>Sicherung</b> des Sets, wie es spielt, in deinem Downloads-Ordner: „TrackCatalogue session backup.wav“. Die Live-Ansicht sagt, wie weit sie fertig ist. Im Notfall spielst du sie in irgendeinem Player ab der Stelle, wo die Session war.</li>
+      <li>Öffnest du die App wieder, nachdem sie ausgegangen ist, fragt sie <b>Continue the session?</b> <b>Continue Session</b> öffnet das Set mit deinen Änderungen und spielt dort weiter, wo die Musik aufgehört hat, mit einem Einblenden.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- ============ Chapter 8 ============ -->
+<header class="chapter" id="more" data-s="scene=set;gen=1">
+  <div lang="en"><p class="eyebrow">Chapter 8</p><h2>Saving, exporting and the rest</h2><p>Files, the box, the keys, and what to do when something isn't right.</p></div>
+  <div lang="de"><p class="eyebrow">Kapitel 8</p><h2>Speichern, exportieren und der Rest</h2><p>Dateien, die Box, die Tasten, und was zu tun ist, wenn etwas nicht stimmt.</p></div>
+</header>
+
+<article class="lesson" id="saving" data-s="scene=set;gen=1;focus=setname">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Saving</h3>
+    <p>Sets save like other Mac documents (<kbd>⌘S</kbd>), and the Mac keeps their versions. A set file holds the running order, the curve, the phases, the pool and every transition's settings, but not the music: it refers to the songs in the catalogue.</p>
+  </div>
+  <div lang="de">
+    <h3>Speichern</h3>
+    <p>Sets speichern wie andere Mac-Dokumente (<kbd>⌘S</kbd>), und der Mac behält ihre Versionen. Eine Set-Datei enthält die Reihenfolge, die Kurve, die Phasen, den Pool und die Einstellungen jedes Übergangs, aber nicht die Musik: Sie verweist auf die Songs im Katalog.</p>
+  </div>
+</article>
+
+<article class="lesson" id="export" data-s="scene=set;gen=1;sheet=exportsheet">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Exporting</h3>
+    <p><b>Export › Export…</b> (<kbd>⌘E</kbd>) makes one audio file of the whole set: <b>FLAC</b> (lossless, 24-bit), <b>WAV, 24-bit</b>, <b>WAV, 16-bit</b> (CD quality) or <b>MP3, 320 kbps</b> for any player. <b>Also save the tracklist, as text and CSV</b> adds each song's start time, artist and title.</p>
+    <ul class="beats">
+      <li data-s="sheet=;focus=exportbtn"><b>Export › Quick Export for Sending</b> (<kbd>⇧⌘E</kbd>) skips every question: AAC at 192 kbps, with its tracklist as text, straight into your Downloads folder. It never overwrites an earlier one; the next gets a number.</li>
+      <li data-s="sheet=;focus=">Every song is brought to the same loudness, −16 LUFS, raised or lowered by at most 12 dB, and a limiter keeps the loudest moments from distorting.</li>
+    </ul>
+  </div>
+  <div lang="de">
+    <h3>Exportieren</h3>
+    <p><b>Export › Export…</b> (<kbd>⌘E</kbd>) macht aus dem ganzen Set eine Audiodatei: <b>FLAC</b> (verlustfrei, 24 Bit), <b>WAV, 24-bit</b>, <b>WAV, 16-bit</b> (CD-Qualität) oder <b>MP3, 320 kbps</b> für jeden Player. <b>Also save the tracklist, as text and CSV</b> legt die Startzeit, den Interpreten und den Titel jedes Songs daneben.</p>
+    <ul class="beats">
+      <li data-s="sheet=;focus=exportbtn"><b>Export › Quick Export for Sending</b> (<kbd>⇧⌘E</kbd>) überspringt alle Fragen: AAC mit 192 kbps, mit der Trackliste als Text, direkt in deinen Downloads-Ordner. Ein früherer wird nie überschrieben; der nächste bekommt eine Nummer.</li>
+      <li data-s="sheet=;focus=">Jeder Song wird auf dieselbe Lautheit gebracht, −16 LUFS, um höchstens 12 dB lauter oder leiser, und ein Limiter verhindert, dass die lautesten Stellen verzerren.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="lesson" id="box" data-s="scene=set;gen=1;sheet=box" data-mac>
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Send to Box</h3>
+    <p>A box is a small Raspberry Pi that plays a set by the speakers, controlled from a phone, with no computer in the room. <b>Send to Box…</b> copies a set and its songs to a box on your network, or to a USB stick for it.</p>
+    <p class="small">A box is set up once, with its own instructions. Sending from Windows comes later.</p>
+  </div>
+  <div lang="de">
+    <h3>Send to Box</h3>
+    <p>Eine Box ist ein kleiner Raspberry Pi, der ein Set über die Lautsprecher spielt, gesteuert vom Handy, ohne Computer im Raum. <b>Send to Box…</b> kopiert ein Set und seine Songs auf eine Box im Netzwerk, oder auf einen USB-Stick für sie.</p>
+    <p class="small">Eine Box wird einmal eingerichtet, mit eigener Anleitung. Das Senden von Windows aus kommt später.</p>
+  </div>
+</article>
+
+<article class="lesson" id="keys-undo" data-s="scene=set;gen=1">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Undo and keyboard shortcuts</h3>
+    <p><kbd>⌘Z</kbd> undoes every change and <kbd>⇧⌘Z</kbd> redoes it: in the catalogue (ratings, corrections, removing songs, re-training) and in a set (the curve, songs, transitions).</p>
+    <table class="tbl">
+      <tr><th>Keys</th><th>What it does</th></tr>
+      <tr><td>⌘N, ⌘O, ⌘S, ⌘W</td><td>New set, open a set, save, close the window</td></tr>
+      <tr><td>⌘Z, ⇧⌘Z</td><td>Undo, redo</td></tr>
+      <tr><td>⌘,</td><td>Settings</td></tr>
+      <tr><td>⌘F</td><td>Search the catalogue</td></tr>
+      <tr><td>⌥⌘I</td><td>Show or hide the Inspector</td></tr>
+      <tr><td>1 to 9, 0, C</td><td>Rate intensity (0 is 10), confirm the automatic value</td></tr>
+      <tr><td>Delete</td><td>Remove from the catalogue or the pool; remove the selected curve point</td></tr>
+      <tr><td>⌘G</td><td>Generate</td></tr>
+      <tr><td>⌥1 to ⌥4, ⌥0</td><td>Chart layers; all, or Intensity alone</td></tr>
+      <tr><td>⌘E, ⇧⌘E</td><td>Export, Quick Export</td></tr>
+      <tr><td>Space</td><td>Play or pause (in the live view, after Start)</td></tr>
+      <tr><td>T, F</td><td>Live view: Talk, Fade Out</td></tr>
+      <tr><td>← →</td><td>The previous or next song or transition</td></tr>
+      <tr><td>⌘−, ⌘+, ⌘0</td><td>Zoom out, in, fit the whole set</td></tr>
+      <tr><td>⌃⌘F</td><td>Full screen</td></tr>
+      <tr><td>Esc, Return</td><td>Cancel or confirm a sheet (in the live view, Esc does nothing)</td></tr>
+    </table>
+  </div>
+  <div lang="de">
+    <h3>Rückgängig und Tastenkürzel</h3>
+    <p><kbd>⌘Z</kbd> macht jede Änderung rückgängig, <kbd>⇧⌘Z</kbd> wiederholt sie: im Katalog (Bewertungen, Korrekturen, entfernte Songs, Neu-Lernen) und in einem Set (Kurve, Songs, Übergänge).</p>
+    <table class="tbl">
+      <tr><th>Tasten</th><th>Was sie tun</th></tr>
+      <tr><td>⌘N, ⌘O, ⌘S, ⌘W</td><td>Neues Set, Set öffnen, speichern, Fenster schließen</td></tr>
+      <tr><td>⌘Z, ⇧⌘Z</td><td>Rückgängig, wiederholen</td></tr>
+      <tr><td>⌘,</td><td>Settings</td></tr>
+      <tr><td>⌘F</td><td>Im Katalog suchen</td></tr>
+      <tr><td>⌥⌘I</td><td>Inspector ein- und ausblenden</td></tr>
+      <tr><td>1 bis 9, 0, C</td><td>Intensität bewerten (0 ist 10), automatischen Wert bestätigen</td></tr>
+      <tr><td>Delete</td><td>Aus Katalog oder Pool entfernen; den ausgewählten Kurvenpunkt entfernen</td></tr>
+      <tr><td>⌘G</td><td>Generate</td></tr>
+      <tr><td>⌥1 bis ⌥4, ⌥0</td><td>Ebenen der Diagramme; alle, oder nur Intensity</td></tr>
+      <tr><td>⌘E, ⇧⌘E</td><td>Export, Quick Export</td></tr>
+      <tr><td>Leertaste</td><td>Abspielen oder Pause (in der Live-Ansicht nach Start)</td></tr>
+      <tr><td>T, F</td><td>Live-Ansicht: Talk, Fade Out</td></tr>
+      <tr><td>← →</td><td>Voriger oder nächster Song oder Übergang</td></tr>
+      <tr><td>⌘−, ⌘+, ⌘0</td><td>Verkleinern, vergrößern, das ganze Set einpassen</td></tr>
+      <tr><td>⌃⌘F</td><td>Vollbild</td></tr>
+      <tr><td>Esc, Return</td><td>Ein Fenster abbrechen oder bestätigen (in der Live-Ansicht tut Esc nichts)</td></tr>
+    </table>
+  </div>
+</article>
+
+<article class="lesson faq" id="trouble" data-s="scene=cat">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>When something isn't right</h3>
+    <details><summary>macOS says it couldn't check the app.</summary><p>See “Installing and opening it” in chapter 1: System Settings › Privacy &amp; Security › Open Anyway, once per version.</p></details>
+    <details><summary>A song's BPM is half or double what it should be.</summary><p>Right-click it and choose Double BPM or Halve BPM, or use ½ and ×2 in the Inspector.</p></details>
+    <details><summary>The beats in a transition don't line up.</summary><p>Select the transition and use Beats ‹ ›. If it happens with every transition of one song, tick Moved by half a beat in its Inspector.</p></details>
+    <details><summary>A song is marked too fast.</summary><p>It's over the set's maximum BPM. Halve its BPM if that was misread, raise the maximum, or choose It's Fine, Include It.</p></details>
+    <details><summary>There's a hatched or orange band on the timeline.</summary><p>The pool is short of songs that fit the curve there. Add songs with the right intensity to the pool, or change the curve.</p></details>
+    <details><summary>Songs are greyed out with a drive symbol.</summary><p>Connect the drive they're on.</p></details>
+    <details><summary>The app or the Mac stopped during a session.</summary><p>Open the app again and choose Continue Session. Until then, “TrackCatalogue session backup.wav” in Downloads plays in any player.</p></details>
+    <details><summary>Listen isn't offered in a change's overview.</summary><p>Choose a Preview output in Settings, and make sure it's connected and isn't the output the room hears.</p></details>
+  </div>
+  <div lang="de">
+    <h3>Wenn etwas nicht stimmt</h3>
+    <details><summary>macOS sagt, es konnte die App nicht überprüfen.</summary><p>Siehe „Installieren und öffnen“ in Kapitel 1: Systemeinstellungen › Datenschutz &amp; Sicherheit › Trotzdem öffnen, einmal pro Version.</p></details>
+    <details><summary>Das BPM eines Songs ist halb oder doppelt so hoch, wie es sein sollte.</summary><p>Rechtsklick und Double BPM oder Halve BPM, oder ½ und ×2 im Inspector.</p></details>
+    <details><summary>Die Beats in einem Übergang liegen nicht übereinander.</summary><p>Wähl den Übergang aus und nimm Beats ‹ ›. Passiert das bei jedem Übergang eines Songs, kreuz in seinem Inspector Moved by half a beat an.</p></details>
+    <details><summary>Ein Song ist als zu schnell markiert.</summary><p>Er liegt über der höchsten BPM des Sets. Halbiere sein BPM, wenn es falsch erkannt wurde, erhöhe das Maximum, oder wähl It's Fine, Include It.</p></details>
+    <details><summary>Auf der Zeitleiste ist ein schraffiertes oder orangefarbenes Band.</summary><p>Dem Pool fehlen dort Songs, die zur Kurve passen. Füg Songs mit der passenden Intensität hinzu, oder ändere die Kurve.</p></details>
+    <details><summary>Songs sind grau, mit einem Laufwerk-Symbol.</summary><p>Schließ das Laufwerk an, auf dem sie liegen.</p></details>
+    <details><summary>Die App oder der Mac ist während einer Session ausgegangen.</summary><p>Öffne die App wieder und wähl Continue Session. Bis dahin spielt „TrackCatalogue session backup.wav“ aus Downloads in jedem Player.</p></details>
+    <details><summary>Listen wird in der Übersicht einer Änderung nicht angeboten.</summary><p>Wähl in den Settings einen Preview output, und achte darauf, dass er angeschlossen ist und nicht der Ausgang, den der Raum hört.</p></details>
+  </div>
+</article>
+
+<article class="lesson" id="words" data-s="scene=set;gen=1">
+  <p class="l-eb"><span class="l-no"></span><span class="prog"><i></i></span></p>
+  <div lang="en">
+    <h3>Words used in the app</h3>
+    <table class="tbl">
+      <tr><td>Catalogue</td><td>A list of your songs. You can have several.</td></tr>
+      <tr><td>Pool</td><td>The songs a set may use.</td></tr>
+      <tr><td>Set</td><td>A running order of songs with transitions, for one session.</td></tr>
+      <tr><td>Intensity</td><td>How intense a song is, from 1 (calm) to 10.</td></tr>
+      <tr><td>Curve</td><td>The set's planned intensity from start to end.</td></tr>
+      <tr><td>Phase</td><td>A named stretch of a set, such as “Heart”.</td></tr>
+      <tr><td>Direction</td><td>Whether a song belongs on the way up to a peak, down from one, on a flat stretch, or anywhere.</td></tr>
+      <tr><td>Understood words</td><td>Words the listeners understand, because they're in a language they know.</td></tr>
+      <tr><td>BPM</td><td>Beats per minute: a song's tempo.</td></tr>
+      <tr><td>Tempo line</td><td>An optional guide for the songs' tempos across the set.</td></tr>
+      <tr><td>Transition</td><td>The blend from one song into the next.</td></tr>
+      <tr><td>Beatmatched</td><td>Two songs' beats locked together while they overlap.</td></tr>
+      <tr><td>Swap point</td><td>The beat where the bass changes from one song to the next.</td></tr>
+      <tr><td>Pinned</td><td>Kept in its place when you generate.</td></tr>
+      <tr><td>Required</td><td>Must be in the set somewhere.</td></tr>
+      <tr><td>Part</td><td>The stretch of a song that sets use, if not the whole song.</td></tr>
+      <tr><td>LUFS</td><td>A measure of loudness.</td></tr>
+    </table>
+  </div>
+  <div lang="de">
+    <h3>Wörter in der App</h3>
+    <table class="tbl">
+      <tr><td>Catalogue</td><td>Katalog: eine Liste deiner Songs. Du kannst mehrere haben.</td></tr>
+      <tr><td>Pool</td><td>Die Songs, die ein Set verwenden darf.</td></tr>
+      <tr><td>Set</td><td>Eine Reihenfolge von Songs mit Übergängen, für eine Session.</td></tr>
+      <tr><td>Intensity</td><td>Intensität: wie intensiv ein Song ist, von 1 (ruhig) bis 10.</td></tr>
+      <tr><td>Curve</td><td>Kurve: die geplante Intensität des Sets vom Anfang bis zum Ende.</td></tr>
+      <tr><td>Phase</td><td>Ein benannter Abschnitt eines Sets, etwa „Heart“.</td></tr>
+      <tr><td>Direction</td><td>Richtung: ob ein Song auf den Weg hinauf zu einem Höhepunkt gehört, hinunter, auf ein flaches Stück oder überallhin.</td></tr>
+      <tr><td>Understood words</td><td>Verständliche Worte: Worte, die die Zuhörenden verstehen, weil sie in einer Sprache sind, die sie kennen.</td></tr>
+      <tr><td>BPM</td><td>Schläge pro Minute: das Tempo eines Songs.</td></tr>
+      <tr><td>Tempo line</td><td>Tempolinie: eine freiwillige Vorgabe für die Tempi der Songs über das Set.</td></tr>
+      <tr><td>Transition</td><td>Übergang: die Überblendung von einem Song in den nächsten.</td></tr>
+      <tr><td>Beatmatched</td><td>Im Beat: Die Beats zweier Songs liegen aufeinander, solange sie sich überlappen.</td></tr>
+      <tr><td>Swap point</td><td>Wechselpunkt: der Schlag, auf dem der Bass von einem Song zum nächsten wechselt.</td></tr>
+      <tr><td>Pinned</td><td>Gepinnt: bleibt beim Generieren an seiner Stelle.</td></tr>
+      <tr><td>Required</td><td>Gesetzt: muss irgendwo ins Set.</td></tr>
+      <tr><td>Part</td><td>Ausschnitt: der Teil eines Songs, den Sets verwenden, wenn nicht den ganzen Song.</td></tr>
+      <tr><td>LUFS</td><td>Ein Maß für Lautheit.</td></tr>
+    </table>
+  </div>
+</article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Faden</span>
+    <span lang="en">Your music is never changed, moved or deleted. The app only reads it.</span>
+    <span lang="de">Deine Musik wird nie verändert, verschoben oder gelöscht. Die App liest sie nur.</span>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+</body>
+</html>
