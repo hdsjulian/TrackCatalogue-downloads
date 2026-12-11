@@ -357,6 +357,26 @@ h1,h2,h3,h4,h5{text-wrap:balance}
 .ov{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:12px;margin:0;font-variant-numeric:tabular-nums}
 .ov dt{color:var(--fg2)}.ov dd{margin:0}
 
+/* ---------- Why Faden ---------- */
+.why{padding-top:clamp(64px,9vw,112px)}
+.why .sec-head p+p{margin-top:12px}
+.why .wrap{position:relative}
+.why[data-lang="de"] [data-l="en"],.why:not([data-lang="de"]) [data-l="de"]{display:none}
+.lang{position:absolute;top:-8px;right:max(20px,env(safe-area-inset-right,0px));display:inline-flex;padding:2px;border-radius:9px;background:var(--control)}
+.lang button{border:0;background:none;padding:6px 9px;border-radius:7px;font:600 12px/1 var(--ui);letter-spacing:.04em;color:var(--fg2);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--window);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.14),0 0 0 .5px var(--sep)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:40px}
+.vs-card{position:relative;overflow:hidden;background:var(--window);border-radius:14px;box-shadow:0 0 0 1px var(--sep);padding:26px 24px 22px;min-width:0;display:flex;flex-direction:column}
+.vs-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--i1),var(--i3),var(--i5),var(--i7),var(--i9),var(--i10))}
+.vs-card h3{font:600 22px/1.2 var(--serif);margin:0 0 6px}
+.vs-intro{color:var(--fg2);font-size:15px;margin:0 0 20px}
+.vs-card ul{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+.vs-card li{font-size:14.5px;color:var(--fg2)}
+.vs-card li b{display:block;color:var(--fg);font-size:15px;margin-bottom:2px}
+.vs-note{margin:auto 0 0;padding-top:20px;font-size:13.5px;color:var(--fg2)}
+.vs-note span{display:block;border-top:1px solid var(--sep);padding-top:14px}
+@media (max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- Each song ---------- */
 .songs{padding-block:clamp(40px,6vw,80px) clamp(64px,9vw,120px)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sep);border-radius:14px;overflow:hidden;margin-top:40px;box-shadow:0 0 0 1px var(--sep)}
@@ -411,6 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="wrap">
     <a class="brand" href="#top"><img src="app-icon.png" alt="">Faden</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#why">Why Faden</a>
       <a href="#how">How it works</a>
       <a href="#songs">Each song</a>
       <a href="#room">In the room</a>
@@ -448,6 +469,96 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     <p class="hero-cap">A one-hour set on the Breathwork Arc. Each song is drawn as a silhouette of its own intensity, in the colour of its level, from night blue to fire.</p>
   </div>
 </section>
+
+<section class="why" id="why" data-lang="en">
+  <div class="wrap">
+    <div class="lang" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div>
+    <div lang="en" data-l="en">
+      <div class="sec-head">
+        <p class="eyebrow">Why Faden</p>
+        <h2>Not a playlist, and not a DJ set</h2>
+        <p>A breathwork journey, a yoga class or a dance journey has a shape. It starts quietly, builds, peaks and lands, over one hour or three. The music has to carry that shape without a break, while your attention is on the people in the room.</p>
+        <p>Faden began as a facilitator's own tool for building breathwork sets. A streaming playlist can't follow a shape, and DJ software is made for a different job. So Faden does this one thing: you describe the session, it builds the music from your own songs, and you change whatever you like.</p>
+      </div>
+      <div class="vs">
+        <article class="vs-card">
+          <h3>Compared with a streaming playlist</h3>
+          <p class="vs-intro">A playlist plays one song after another, in the order you gave it.</p>
+          <ul>
+            <li><b>It follows the shape you draw.</b>Faden picks and orders songs so the intensity rises and falls as you planned. Where too few of your songs fit the shape, it shows you.</li>
+            <li><b>One continuous piece of music.</b>Each song blends into the next, with a transition chosen for that pair. Where both songs have a beat, their tempos meet halfway. Every song plays equally loud.</li>
+            <li><b>It changes with the room.</b>A playlist can skip a song. Faden can make the session longer or shorter, or wrap up a phase, with songs that keep its shape. You see what changes before the room hears it.</li>
+            <li><b>Nothing in between.</b>The set plays from your computer. No internet in the room, no ads, and no song that has left the service since you planned.</li>
+            <li><b>The set is yours.</b>Export it as one audio file with its tracklist, and play it from a phone or any player.</li>
+          </ul>
+          <p class="vs-note"><span>Faden needs your own music files, such as downloads you bought or CDs you copied. Music from streaming services is copy-protected, so Faden can't use it.</span></p>
+        </article>
+        <article class="vs-card">
+          <h3>Compared with DJ software</h3>
+          <p class="vs-intro">DJ software is made for DJs: mixing dance music beat by beat, live or by hand.</p>
+          <ul>
+            <li><b>It builds the set for you.</b>Faden chooses the songs, puts them in order and works out every transition. You don't need to know how to mix. What you change by hand stays when you generate again.</li>
+            <li><b>Planned in minutes, not in bars.</b>You decide when the peak comes and how long the landing takes. The same shape fits one hour or three.</li>
+            <li><b>Music without a steady beat.</b>Drones, chant, frame drums and live percussion often have none. Faden knows which songs have a beat. It blends the others with a crossfade, and beatmatches only where both songs have a beat.</li>
+            <li><b>It knows what a session needs.</b>How intense each song is, as you hear it: the app learns from your ratings. Whether a song lifts or settles, whether people understand its words, and which songs a group heard lately.</li>
+            <li><b>You stay with the room.</b>No decks or waveforms to watch. The live view is large, dark and calm. Talk dips the music so you can speak. If the computer stops, you continue from where the music stopped.</li>
+          </ul>
+          <p class="vs-note"><span>Faden isn't for performing live with decks or controllers. You prepare the session at home and play it calmly in the room.</span></p>
+        </article>
+      </div>
+    </div>
+    <div lang="de" data-l="de">
+      <div class="sec-head">
+        <p class="eyebrow">Warum Faden</p>
+        <h2>Keine Playlist und kein DJ-Set</h2>
+        <p>Eine Breathwork-Reise, eine Yogastunde oder eine Dance-Journey hat eine Form. Sie beginnt leise, baut sich auf, erreicht einen Höhepunkt und landet, über eine Stunde oder drei. Die Musik muss diese Form ohne Pause tragen, während deine Aufmerksamkeit bei den Menschen im Raum ist.</p>
+        <p>Faden ist aus der Praxis entstanden, als Werkzeug für Breathwork-Sets. Eine Streaming-Playlist kann keiner Form folgen, und DJ-Software ist für eine andere Aufgabe gemacht. Darum macht Faden genau das eine: Du beschreibst die Session, Faden baut die Musik aus deinen eigenen Songs, und du änderst, was du willst.</p>
+      </div>
+      <div class="vs">
+        <article class="vs-card">
+          <h3>Im Vergleich zur Streaming-Playlist</h3>
+          <p class="vs-intro">Eine Playlist spielt einen Song nach dem anderen, in der Reihenfolge, die du ihr gibst.</p>
+          <ul>
+            <li><b>Faden folgt der Form, die du zeichnest.</b>Faden wählt Songs aus und ordnet sie so, dass die Intensität steigt und fällt, wie du es geplant hast. Wo zu wenige deiner Songs zur Form passen, zeigt Faden dir das.</li>
+            <li><b>Ein durchgehendes Musikstück.</b>Jeder Song geht in den nächsten über, mit einem Übergang, der zu diesem Paar passt. Wo beide Songs einen Beat haben, treffen sich ihre Tempi in der Mitte. Jeder Song spielt gleich laut.</li>
+            <li><b>Faden geht mit dem Raum mit.</b>Eine Playlist kann einen Song überspringen. Faden kann die Session verlängern oder kürzen oder eine Phase abschließen, mit Songs, die ihre Form halten. Du siehst, was sich ändert, bevor der Raum es hört.</li>
+            <li><b>Nichts dazwischen.</b>Das Set spielt von deinem Computer. Kein Internet im Raum, keine Werbung und kein Song, der seit deiner Planung aus dem Dienst verschwunden ist.</li>
+            <li><b>Das Set gehört dir.</b>Exportiere es als eine Audiodatei mit Trackliste und spiel es vom Handy oder mit jedem Player ab.</li>
+          </ul>
+          <p class="vs-note"><span>Faden braucht deine eigenen Musikdateien, etwa gekaufte Downloads oder kopierte CDs. Musik von Streaming-Diensten ist kopiergeschützt, deshalb kann Faden sie nicht verwenden.</span></p>
+        </article>
+        <article class="vs-card">
+          <h3>Im Vergleich zu DJ-Software</h3>
+          <p class="vs-intro">DJ-Software ist für DJs gemacht: Tanzmusik Beat für Beat mischen, live oder von Hand.</p>
+          <ul>
+            <li><b>Faden baut das Set für dich.</b>Faden wählt die Songs, bringt sie in eine Reihenfolge und plant jeden Übergang. Du musst nicht mixen können. Was du von Hand änderst, bleibt, wenn du neu generierst.</li>
+            <li><b>In Minuten geplant, nicht in Takten.</b>Du bestimmst, wann der Höhepunkt kommt und wie lange die Landung dauert. Dieselbe Form passt auf eine Stunde oder auf drei.</li>
+            <li><b>Musik ohne festen Beat.</b>Drones, Chants, Rahmentrommeln und Live-Percussion haben oft keinen. Faden weiß, welche Songs einen Beat haben. Die anderen blendet es mit einem Crossfade über. Beatmatching gibt es nur, wo beide Songs einen Beat haben.</li>
+            <li><b>Faden weiß, was eine Session braucht.</b>Wie intensiv jeder Song ist, so wie du ihn hörst: Die App lernt aus deinen Bewertungen. Ob ein Song hebt oder beruhigt, ob man seinen Text versteht, und welche Songs eine Gruppe zuletzt gehört hat.</li>
+            <li><b>Du bleibst bei der Gruppe.</b>Keine Decks, keine Wellenformen im Blick. Die Live-Ansicht ist groß, dunkel und ruhig. Ein Knopf senkt die Lautstärke, damit du sprechen kannst. Bleibt der Computer stehen, machst du dort weiter, wo die Musik aufgehört hat.</li>
+          </ul>
+          <p class="vs-note"><span>Faden ist nicht zum Live-Auflegen mit Decks oder Controllern gedacht. Du bereitest die Session zu Hause vor und spielst sie ruhig im Raum ab.</span></p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+/* The Why section in English or German. The choice is shared with the tutorials (same key, same ?lang=). */
+(() => {
+  const sec = document.getElementById('why'), btns = sec.querySelectorAll('.lang button');
+  let l = '';
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('tc-lang') || ''; } catch (e) { l = ''; }
+  if (l !== 'de' && l !== 'en') l = (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en';
+  const set = (v, keep) => {
+    sec.dataset.lang = v;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === v)));
+    if (keep) { try { localStorage.setItem('tc-lang', v); } catch (e) { /* storage may be blocked */ } }
+  };
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.lang, true)));
+  set(l, false);
+})();
+</script>
 
 <section class="how" id="how">
   <div class="wrap">
