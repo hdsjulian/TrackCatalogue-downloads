@@ -1,12 +1,15 @@
-# Track Catalogue
+# Faden
 
-Track Catalogue builds continuous music sets for breathwork from your own songs: it analyses your
+Faden was called Track Catalogue until version 0.9.11. Only the name changed: updating keeps your
+catalogues, sets and settings.
+
+Faden builds continuous music sets for breathwork from your own songs: it analyses your
 music, lets you shape the set's intensity as a curve, and mixes the songs into one set you can play
 or export.
 
 **Download:** [the latest version](../../releases/latest), for Mac and for Windows.
 
-**Updates:** from version 0.6 on, Track Catalogue updates itself: it checks for new versions and
+**Updates:** from version 0.6 on, Faden updates itself: it checks for new versions and
 asks before it installs one. If you have 0.5 or older, download and install the latest version by hand once.
 
 **Manual for Windows:** [read it here](manual/user-manual.md), or as a
@@ -19,19 +22,19 @@ asks before it installs one. If you have 0.5 or older, download and install the 
 
 ## Mac
 
-1. Download `TrackCatalogue-<version>.dmg`, open it, and drag TrackCatalogue onto Applications.
+1. Download `Faden-<version>.dmg`, open it, and drag Faden onto Applications.
    Start it from Applications, not from the DMG: only there can it update itself.
 2. The first time, macOS says it couldn't check the app, because it doesn't come from the App Store.
-   Click "Done". Then open System Settings › Privacy & Security, scroll down to "TrackCatalogue was
+   Click "Done". Then open System Settings › Privacy & Security, scroll down to "Faden was
    blocked…", click "Open Anyway", and once more "Open Anyway". You do this once per version.
 
 Needs macOS 15 (Sequoia) or later. Runs on Apple Silicon and Intel Macs.
 
 ## Windows
 
-1. Download `TrackCatalogue-Setup-<version>.exe` and run it. It installs for you only and doesn't
+1. Download `Faden-Setup-<version>.exe` and run it. It installs for you only and doesn't
    ask for an administrator. If you can't install programs, download
-   `TrackCatalogue-Windows-<version>.zip` instead, unzip it anywhere, and start `TrackCatalogue.exe`.
+   `Faden-Windows-<version>.zip` instead, unzip it anywhere, and start `TrackCatalogue.exe`.
 2. Windows may say it protected your PC, because the app isn't signed. Click "More info", then
    "Run anyway". You do this once.
 
@@ -40,15 +43,18 @@ Diagnostics…: it puts a zip file on your desktop to send back.
 
 ---
 
-# Track Catalogue (Deutsch)
+# Faden (Deutsch)
 
-Track Catalogue baut aus deinen eigenen Songs durchgehende Musik-Sets für Breathwork: Es analysiert
+Faden hieß bis Version 0.9.11 Track Catalogue. Nur der Name ist neu: Beim Aktualisieren bleiben
+deine Kataloge, Sets und Einstellungen erhalten.
+
+Faden baut aus deinen eigenen Songs durchgehende Musik-Sets für Breathwork: Es analysiert
 deine Musik, du formst die Intensität des Sets als Kurve, und es mischt die Songs zu einem Set, das
 du abspielen oder exportieren kannst.
 
 **Download:** [die neueste Version](../../releases/latest), für Mac und Windows.
 
-**Updates:** Ab Version 0.6 aktualisiert sich Track Catalogue selbst: Es sucht nach neuen Versionen
+**Updates:** Ab Version 0.6 aktualisiert sich Faden selbst: Es sucht nach neuen Versionen
 und fragt, bevor es eine installiert. Wenn du 0.5 oder älter hast, lade die neueste Version einmal
 selbst herunter und installier sie.
 
@@ -60,11 +66,11 @@ selbst herunter und installier sie.
 
 ## Mac
 
-1. Lade `TrackCatalogue-<Version>.dmg` herunter, öffne es und zieh TrackCatalogue auf „Programme“.
+1. Lade `Faden-<Version>.dmg` herunter, öffne es und zieh Faden auf „Programme“.
    Starte es aus „Programme“, nicht aus dem DMG: Nur dort kann es sich selbst aktualisieren.
 2. Beim ersten Mal sagt macOS, es konnte die App nicht prüfen, weil sie nicht aus dem App Store
    kommt. Klick auf „Fertig“. Öffne dann Systemeinstellungen › Datenschutz & Sicherheit, scroll nach
-   unten zu „TrackCatalogue wurde blockiert …“ und klick auf „Trotzdem öffnen“, dann noch einmal auf
+   unten zu „Faden wurde blockiert …“ und klick auf „Trotzdem öffnen“, dann noch einmal auf
    „Trotzdem öffnen“. Das musst du einmal pro Version machen.
 
 Braucht macOS 15 (Sequoia) oder neuer. Läuft auf Macs mit Apple Silicon und Intel. Die Mac-App ist
@@ -72,9 +78,9 @@ auf Englisch.
 
 ## Windows
 
-1. Lade `TrackCatalogue-Setup-<Version>.exe` herunter und starte es. Es installiert nur für dich und
+1. Lade `Faden-Setup-<Version>.exe` herunter und starte es. Es installiert nur für dich und
    fragt nicht nach einem Administrator. Wenn du keine Programme installieren darfst, lade stattdessen
-   `TrackCatalogue-Windows-<Version>.zip`, entpack es irgendwo und starte `TrackCatalogue.exe`.
+   `Faden-Windows-<Version>.zip`, entpack es irgendwo und starte `TrackCatalogue.exe`.
 2. Windows sagt vielleicht, es habe deinen PC geschützt, weil die App nicht signiert ist. Klick auf
    „Weitere Informationen“, dann auf „Trotzdem ausführen“. Das musst du einmal machen.
 
