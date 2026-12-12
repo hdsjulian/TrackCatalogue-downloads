@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Faden 0.9.14</title>
+      <pubDate>Sat, 12 Dec 2026 15:54:26 GMT</pubDate>
+      <sparkle:version>26</sparkle:version>
+      <sparkle:shortVersionString>0.9.14</sparkle:shortVersionString>
+      <description><![CDATA[<p>Diese Version ist für Windows; der Mac bleibt bei 0.9.13.</p><ul><li><b>Box einrichten…</b> im Menü Datei richtet eine Faden Box in einem Rutsch ein. Steck eine SD-Karte in den PC, gib der Box einen Namen und dein WLAN zu Hause an, und Faden schreibt das System der Box auf die Karte (einmal heruntergeladen, etwa 570 MB). Windows fragt einmal, ob Faden Änderungen vornehmen darf. Steck die Karte in die Box und schalte sie ein: Faden sagt dir, wenn die Box bereit ist.</li><li><b>An die Box senden…</b> im Menü Datei eines Set-Fensters schickt das Set an eine Box in deinem WLAN oder legt es für die Box auf einen USB-Stick, mit zusätzlicher Musik für jede Phase. Sets, die die Box mit Änderungen live gespielt hat, kommen zurück und werden neben dem Set behalten.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.14/Faden-Setup-0.9.14.exe" length="46898967" type="application/octet-stream" sparkle:edSignature="6dQ6Ie4TtMjxmmg41PRdGBkpjCAQwY0w0ICLwCsgQTD8c66v+db39WKytedXmA4U0vmfSntaarfo6N6mUYwSDw==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Faden 0.9.12</title>
       <pubDate>Fri, 11 Dec 2026 09:17:44 GMT</pubDate>
       <sparkle:version>24</sparkle:version>
