@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Faden 0.9.15</title>
+      <pubDate>Sun, 13 Dec 2026 00:39:38 GMT</pubDate>
+      <sparkle:version>27</sparkle:version>
+      <sparkle:shortVersionString>0.9.15</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Kürzen behält die Form der Phase.</b> Während einer Session schneidet Kürzen nicht mehr das Ende der Phase ab, die nächste Phase beginnt also nicht mehr mit einem Sprung. Die Kurve der Phase passt sich in die kürzere Zeit ein, die Zeit kommt zuerst dort heraus, wo sie eine Stufe hält, und die geplanten Songs, die ihr am besten folgen, bleiben, aus der ganzen Phase. Genauso, wenn eine kommende Phase kürzer wird, auch vom Handy aus.</li><li><b>Was eine Session gespielt hat, ist sicher.</b> Jede Live-Session hat ihren eigenen Eintrag, sodass eine Session nicht mehr überschreiben kann, was eine andere noch nicht sichern konnte. Die Sicherungsaudiodatei in Downloads wird erst ersetzt, wenn eine neue fertig ist, und passt immer zum Set, wie es läuft.</li><li><b>Songs, die sich nicht lesen lassen, werden genannt.</b> Wenn gesichert wird, was eine Session gespielt hat, und sich einige Songs nicht lesen lassen, etwa weil ihr Laufwerk nicht angeschlossen ist, nennt Faden sie. Du sicherst es mit Stille an diesen Stellen oder später: Set und Tracklisten sofort, die FLAC-Datei, sobald sich die Songs wieder lesen lassen.</li><li><b>Was eine frühere Session gespielt hat,</b> sichert Faden beim Start, ohne ihr Set zu öffnen.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.15/Faden-Setup-0.9.15.exe" length="47106258" type="application/octet-stream" sparkle:edSignature="71wPh2NbXowJmwrh3lxOSs3eHRRVJ6vTE2KL0sbP7gRX3jIiNf4sbYA2V7byWpv+GGupSkTP5DSAxFjoZb9aAw==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Faden 0.9.14</title>
       <pubDate>Sat, 12 Dec 2026 15:54:26 GMT</pubDate>
       <sparkle:version>26</sparkle:version>

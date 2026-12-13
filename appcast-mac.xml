@@ -3,6 +3,16 @@
   <channel>
     <title>Track Catalogue for Mac</title>
     <item>
+      <title>Faden 0.9.15</title>
+      <pubDate>Sun, 13 Dec 2026 00:39:38 GMT</pubDate>
+      <sparkle:version>27</sparkle:version>
+      <sparkle:shortVersionString>0.9.15</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<ul><li><b>Shorten keeps the phase's shape.</b> During a session, Shorten no longer cuts off the end of the phase, so the next phase no longer begins with a jump. The phase's curve fits into the shorter time, giving time first where it holds a level, and the planned songs that follow it best stay, from anywhere in the phase. The same for a phase ahead made shorter, also from the phone.</li><li><b>What a session played is safe.</b> Each live session has its own record, so one session can no longer write over what another couldn't keep yet. The backup audio in Downloads is replaced only once a new one is complete, and always matches the set as it plays.</li><li><b>Songs that can't be read are named.</b> When what a session played is kept and some of its songs can't be read, for example because their drive isn't connected, Faden names them. Keep it with silence where they are, or later: the set and its tracklists are kept at once, and the FLAC once the songs can be read again.</li><li><b>Keeping what an earlier session played,</b> when Faden starts, no longer opens its set.</li></ul>]]></description>
+      <description xml:lang="de"><![CDATA[<ul><li><b>Kürzen behält die Form der Phase.</b> Während einer Session schneidet Kürzen nicht mehr das Ende der Phase ab, die nächste Phase beginnt also nicht mehr mit einem Sprung. Die Kurve der Phase passt sich in die kürzere Zeit ein, die Zeit kommt zuerst dort heraus, wo sie eine Stufe hält, und die geplanten Songs, die ihr am besten folgen, bleiben, aus der ganzen Phase. Genauso, wenn eine kommende Phase kürzer wird, auch vom Handy aus.</li><li><b>Was eine Session gespielt hat, ist sicher.</b> Jede Live-Session hat ihren eigenen Eintrag, sodass eine Session nicht mehr überschreiben kann, was eine andere noch nicht sichern konnte. Die Sicherungsaudiodatei in Downloads wird erst ersetzt, wenn eine neue fertig ist, und passt immer zum Set, wie es läuft.</li><li><b>Songs, die sich nicht lesen lassen, werden genannt.</b> Wenn gesichert wird, was eine Session gespielt hat, und sich einige Songs nicht lesen lassen, etwa weil ihr Laufwerk nicht angeschlossen ist, nennt Faden sie. Du sicherst es mit Stille an diesen Stellen oder später: Set und Tracklisten sofort, die FLAC-Datei, sobald sich die Songs wieder lesen lassen.</li><li><b>Was eine frühere Session gespielt hat,</b> sichert Faden beim Start, ohne ihr Set zu öffnen.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.15/Faden-0.9.15.dmg" length="24787328" type="application/octet-stream" sparkle:edSignature="u0qBSlNhu8APcA3JHgR2buGCG3e5Y1Zx0ryqPu0yRKhRxuEW96VarGKbC8FG8z8QKG35JrFs9VREaVneeiGBDQ=="/>
+    </item>
+    <item>
       <title>Faden 0.9.14</title>
       <pubDate>Sat, 12 Dec 2026 16:42:46 GMT</pubDate>
       <sparkle:version>26</sparkle:version>
