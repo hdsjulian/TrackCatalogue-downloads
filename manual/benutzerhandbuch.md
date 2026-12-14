@@ -45,7 +45,7 @@ PC (x64).
   Startmenü, öffnet Set-Dateien (`.tcset`) damit und lässt sich unter **Einstellungen › Apps**
   wieder entfernen. Es installiert nur für dich und braucht keinen Administrator.
 - **Der Ordner**, `TrackCatalogue-Windows-0.4.zip`. Entpacke ihn irgendwohin, zum Beispiel in
-  Dokumente, und starte `TrackCatalogue.exe`. Es wird nichts installiert.
+  Dokumente, und starte `Faden.exe`. Es wird nichts installiert.
 
 Die App ist nicht signiert. Beim ersten Start meldet Windows deshalb vielleicht, es habe **deinen
 PC geschützt**. Klick auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Das

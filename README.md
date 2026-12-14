@@ -27,6 +27,9 @@ asks before it installs one. If you have 0.5 or older, download and install the 
 2. The first time, macOS asks whether you want to open an app downloaded from the internet. Click
    "Open". Faden is signed and checked by Apple from version 0.9.13 on; older versions needed
    "Open Anyway" in System Settings › Privacy & Security.
+3. Had Faden or Track Catalogue before? Then Applications may now have two copies, because the
+   older one's file is called `TrackCatalogue.app`. Move that one to the Bin (File › Get Info in the
+   Finder shows a copy's file name). Your songs, sets and settings stay.
 
 Needs macOS 15 (Sequoia) or later. Runs on Apple Silicon and Intel Macs.
 
@@ -34,7 +37,7 @@ Needs macOS 15 (Sequoia) or later. Runs on Apple Silicon and Intel Macs.
 
 1. Download `Faden-Setup-<version>.exe` and run it. It installs for you only and doesn't
    ask for an administrator. If you can't install programs, download
-   `Faden-Windows-<version>.zip` instead, unzip it anywhere, and start `TrackCatalogue.exe`.
+   `Faden-Windows-<version>.zip` instead, unzip it anywhere, and start `Faden.exe`.
 2. Windows may say it protected your PC, because the app isn't signed. Click "More info", then
    "Run anyway". You do this once.
 
@@ -71,6 +74,10 @@ selbst herunter und installier sie.
 2. Beim ersten Mal fragt macOS, ob du eine App aus dem Internet öffnen willst. Klick auf „Öffnen“.
    Ab Version 0.9.13 ist Faden signiert und von Apple geprüft; ältere Versionen brauchten „Trotzdem
    öffnen“ unter Systemeinstellungen › Datenschutz & Sicherheit.
+3. Hattest du Faden oder Track Catalogue schon vorher? Dann sind jetzt vielleicht zwei Kopien in
+   „Programme“, weil die Datei der älteren `TrackCatalogue.app` heißt. Leg diese in den Papierkorb
+   (Ablage › Informationen im Finder zeigt den Dateinamen einer Kopie). Deine Songs, Sets und
+   Einstellungen bleiben.
 
 Braucht macOS 15 (Sequoia) oder neuer. Läuft auf Macs mit Apple Silicon und Intel. Die Mac-App ist
 auf Englisch.
@@ -79,7 +86,7 @@ auf Englisch.
 
 1. Lade `Faden-Setup-<Version>.exe` herunter und starte es. Es installiert nur für dich und
    fragt nicht nach einem Administrator. Wenn du keine Programme installieren darfst, lade stattdessen
-   `Faden-Windows-<Version>.zip`, entpack es irgendwo und starte `TrackCatalogue.exe`.
+   `Faden-Windows-<Version>.zip`, entpack es irgendwo und starte `Faden.exe`.
 2. Windows sagt vielleicht, es habe deinen PC geschützt, weil die App nicht signiert ist. Klick auf
    „Weitere Informationen“, dann auf „Trotzdem ausführen“. Das musst du einmal machen.
 

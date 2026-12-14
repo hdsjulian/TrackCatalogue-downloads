@@ -42,7 +42,7 @@ get Track Catalogue onto a PC. Both need Windows 10 or 11 on an ordinary (x64) P
   makes set files (`.tcset`) open with it, and can be removed again under **Settings › Apps**.
   It installs for you only and doesn't need an administrator.
 - **The folder**, `TrackCatalogue-Windows-0.4.zip`. Unzip it anywhere, for example into
-  Documents, and start `TrackCatalogue.exe`. Nothing is installed.
+  Documents, and start `Faden.exe`. Nothing is installed.
 
 The app isn't signed, so the first time you start it Windows may say it **protected your PC**.
 Click **More info**, then **Run anyway**. This happens only once.
