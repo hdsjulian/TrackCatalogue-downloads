@@ -2,58 +2,161 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Faden Remote: Privacy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Faden</title>
+<meta name="description" content="Faden collects no data about you: your music, sets and settings stay on your computer.">
 <link rel="icon" href="app-icon.png">
 <style>
-:root{--page:#F3F3F5;--card:#FFFFFF;--fg:#1D1D1F;--fg2:#6C6C74;--sep:rgba(20,20,40,.1);--accent:#0A6CF0;
-  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
-@media (prefers-color-scheme: dark){:root{--page:#141416;--card:#1E1E21;--fg:#F2F2F4;--fg2:#A2A2AA;--sep:rgba(255,255,255,.09);--accent:#2F86FF;color-scheme:dark}}
-body{margin:0;background:var(--page);color:var(--fg);font:16px/1.55 var(--ui)}
-main{max-width:680px;margin:0 auto;padding:40px 16px 64px}
-section{background:var(--card);border:1px solid var(--sep);border-radius:14px;padding:8px 24px 16px;margin:0 0 24px}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:18px;margin:20px 0 6px}
-p,li{color:var(--fg)}
-.sub{color:var(--fg2);margin:0 0 28px}
+/* The privacy policy for Faden on the Mac and Windows, Faden Remote and the Faden Box, in English
+   and German. Colours and type as on the overview (index.html); the language choice is shared with
+   it and the tutorials (the same storage key, tc-lang, and ?lang=). */
+:root{
+  --page:#F3F3F5;--window:#FFFFFF;--fg:#1D1D1F;--fg2:#6C6C74;--sep:rgba(20,20,40,.1);
+  --control:#E9E9EC;--accent:#0A6CF0;
+  --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --serif:ui-serif,"New York","Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --page:#141416;--window:#1E1E21;--fg:#F2F2F4;--fg2:#A2A2AA;--sep:rgba(255,255,255,.09);
+  --control:#303034;--accent:#2F86FF;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --page:#141416;--window:#1E1E21;--fg:#F2F2F4;--fg2:#A2A2AA;--sep:rgba(255,255,255,.09);
+  --control:#303034;--accent:#2F86FF;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:16px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-ul{padding-left:20px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--sep)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.home{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:600}
+.home img{width:28px;height:28px}
+.lang{display:inline-flex;background:var(--control);border-radius:8px;padding:2px}
+.lang button{font:600 13px var(--ui);color:var(--fg2);background:none;border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--window);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+main{padding:40px 0 64px}
+h1{font:600 34px/1.2 var(--serif);margin:0 0 8px}
+h2{font:600 21px/1.3 var(--serif);margin:36px 0 8px}
+.lead{font-size:19px;margin:16px 0 0}
+.date{color:var(--fg2);font-size:14px;margin:0}
+ul{padding-left:22px}
+li{margin:6px 0}
+footer{border-top:1px solid var(--sep);color:var(--fg2);font-size:14px}
+footer .wrap{padding:20px 16px}
+body[data-lang="de"] [data-l="en"],body:not([data-lang="de"]) [data-l="de"]{display:none}
 </style>
 </head>
-<body>
-<main>
-  <h1>Faden Remote: Privacy</h1>
-  <p class="sub">Last changed 12 December 2026 · <a href="index.html">Faden</a></p>
+<body data-lang="en">
+<header>
+  <div class="wrap">
+    <a class="home" href="./"><img src="app-icon.png" alt="">Faden</a>
+    <div class="lang" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div>
+  </div>
+</header>
 
-  <section lang="en">
-    <h2>In short</h2>
-    <p>Faden Remote collects no data. It has no accounts, no ads, no analytics and no tracking, and it sends nothing to Julian or anyone else.</p>
-    <h2>What it does on your network</h2>
-    <ul>
-      <li>It looks for Faden on a Mac, or a Faden Box, on the same Wi-Fi (Bonjour). iOS asks once whether it may use the local network.</li>
-      <li>When you connect, it tells Faden or the box the name you gave your phone, a random number that tells your phone apart from others, and the app's version. They use them only to show which phone is in control and to recognise it when it connects again.</li>
-      <li>Everything goes directly between your phone and that Mac or box. Nothing leaves your network.</li>
-    </ul>
-    <h2>What it keeps on your phone</h2>
-    <p>Your phone's name in the app, that random number, and whether the screen stays on. Deleting the app deletes them.</p>
-    <h2>Questions</h2>
-    <p>Julian Finn, <a href="mailto:julian@phinn.de">julian@phinn.de</a></p>
-  </section>
+<main class="wrap">
+<article lang="en" data-l="en">
+  <h1>Privacy</h1>
+  <p class="date">Faden for Mac and Windows, Faden Remote and the Faden Box · 14 December 2026</p>
+  <p class="lead">Faden collects no data about you. There's no account, no analytics, no advertising and no tracking.</p>
 
-  <section lang="de">
-    <h2>Kurz gesagt</h2>
-    <p>Faden Remote sammelt keine Daten. Es gibt keine Konten, keine Werbung, keine Statistiken und kein Tracking, und die App schickt nichts an Julian oder sonst wen.</p>
-    <h2>Was sie in deinem Netz macht</h2>
-    <ul>
-      <li>Sie sucht Faden auf einem Mac oder eine Faden Box im selben WLAN (Bonjour). iOS fragt einmal, ob sie das lokale Netzwerk nutzen darf.</li>
-      <li>Beim Verbinden sagt sie Faden oder der Box den Namen, den du deinem Handy gegeben hast, eine Zufallszahl, die dein Handy von anderen unterscheidet, und die Version der App. Sie zeigen damit nur, welches Handy steuert, und erkennen es wieder, wenn es sich neu verbindet.</li>
-      <li>Alles geht direkt zwischen deinem Handy und diesem Mac oder dieser Box. Nichts verlässt dein Netz.</li>
-    </ul>
-    <h2>Was sie auf deinem Handy speichert</h2>
-    <p>Den Namen deines Handys in der App, diese Zufallszahl und ob der Bildschirm anbleibt. Wenn du die App löschst, ist das weg.</p>
-    <h2>Fragen</h2>
-    <p>Julian Finn, <a href="mailto:julian@phinn.de">julian@phinn.de</a></p>
-  </section>
+  <h2>Faden on the Mac and on Windows</h2>
+  <ul>
+    <li>Your songs, sets, ratings and settings stay on your computer. Faden reads your music and never changes, moves or deletes it.</li>
+    <li>Faden goes online for these things only:
+      <ul>
+        <li>To find the language of a song's lyrics, it sends the song's artist and title to MusicBrainz (musicbrainz.org). Settings › "Look up song languages online" switches this off.</li>
+        <li>When you first use the understood languages or vocals, it downloads their models from Hugging Face (huggingface.co), once.</li>
+        <li>Faden from this website checks GitHub (github.com) for updates about once an hour. It sends nothing about your computer. Faden from the Mac App Store is updated by the App Store.</li>
+        <li>Set Up a Box… downloads the box's system from GitHub.</li>
+      </ul>
+      These services see your internet address, as every website you visit does. Faden sends them nothing else about you.
+    </li>
+    <li>On your local network, Faden sends sets and songs to a Faden Box when you choose one. If "Allow a phone to control live sessions" is on in Settings, a phone with Faden Remote on the same Wi-Fi can find Faden and control the session.</li>
+    <li>Set Up a Box… writes the Wi-Fi name and password you enter onto the box's SD card. On the Mac, it keeps the password in your Keychain only if you agree.</li>
+    <li>Faden doesn't use your location. On the Mac, the version from this website asks for the location permission in Set Up a Box… only, because macOS gives the name of the Wi-Fi you're on only with that permission. Faden from the Mac App Store doesn't ask.</li>
+    <li>On Windows, Help › Save Diagnostics… saves a file on your computer. Nobody gets it unless you send it yourself.</li>
+  </ul>
+
+  <h2>Faden Remote</h2>
+  <p>Faden Remote, for iPhone and Android, collects no data. It sends nothing to Julian or anyone else.</p>
+  <ul>
+    <li>It looks for Faden on a computer, or a Faden Box, on the same Wi-Fi (Bonjour). On an iPhone, iOS asks once whether it may use the local network.</li>
+    <li>When you connect, it tells Faden or the box the name you gave your phone, a random number that tells your phone apart from others, and the app's version. They use them only to show which phone is in control and to recognise it when it connects again.</li>
+    <li>Everything goes directly between your phone and that computer or box. Nothing leaves your network.</li>
+    <li>On your phone it keeps your phone's name in the app, that random number, and whether the screen stays on. Deleting the app deletes them.</li>
+  </ul>
+
+  <h2>The Faden Box</h2>
+  <p>The box keeps the sets and songs sent to it, and the name and Wi-Fi it was set up with. It sends nothing about you anywhere.</p>
+
+  <h2>Questions</h2>
+  <p>Faden is made by Julian Finn. Write to <a href="mailto:julian@phinn.de">julian@phinn.de</a>.</p>
+</article>
+
+<article lang="de" data-l="de">
+  <h1>Datenschutz</h1>
+  <p class="date">Faden für Mac und Windows, Faden Remote und die Faden Box · 14. Dezember 2026</p>
+  <p class="lead">Faden sammelt keine Daten über dich. Es gibt kein Konto, keine Statistik, keine Werbung und kein Tracking.</p>
+
+  <h2>Faden auf dem Mac und unter Windows</h2>
+  <ul>
+    <li>Deine Songs, Sets, Bewertungen und Einstellungen bleiben auf deinem Computer. Faden liest deine Musik und ändert, verschiebt oder löscht sie nie.</li>
+    <li>Faden geht nur für diese Dinge online:
+      <ul>
+        <li>Um die Sprache eines Songtexts zu finden, schickt Faden Interpret und Titel des Songs an MusicBrainz (musicbrainz.org). In den Einstellungen schaltet „Look up song languages online“ (unter Windows „Sprache der Songs online nachschlagen“) das ab.</li>
+        <li>Wenn du die erkannten Sprachen oder den Gesang zum ersten Mal nutzt, lädt Faden die Modelle dafür einmal von Hugging Face (huggingface.co).</li>
+        <li>Faden von dieser Website fragt etwa einmal pro Stunde bei GitHub (github.com) nach Updates. Dabei schickt es nichts über deinen Computer. Faden aus dem Mac App Store wird vom App Store aktualisiert.</li>
+        <li>Box einrichten… lädt das System der Box von GitHub.</li>
+      </ul>
+      Diese Dienste sehen deine Internetadresse, wie jede Website, die du besuchst. Sonst schickt Faden ihnen nichts über dich.
+    </li>
+    <li>Im lokalen Netzwerk schickt Faden Sets und Songs an eine Faden Box, wenn du eine auswählst. Ist in den Einstellungen „Allow a phone to control live sessions“ an, kann ein Handy mit Faden Remote im selben WLAN Faden finden und die Session steuern.</li>
+    <li>Box einrichten… schreibt den WLAN-Namen und das Passwort, die du eingibst, auf die SD-Karte der Box. Auf dem Mac merkt es sich das Passwort nur dann in deinem Schlüsselbund, wenn du zustimmst.</li>
+    <li>Faden nutzt deinen Standort nicht. Auf dem Mac fragt die Version von dieser Website nur in Box einrichten… nach der Standort-Erlaubnis, weil macOS den Namen deines WLANs nur mit dieser Erlaubnis verrät. Faden aus dem Mac App Store fragt nicht.</li>
+    <li>Unter Windows speichert Hilfe › Diagnose speichern… eine Datei auf deinem Computer. Niemand bekommt sie, außer du schickst sie selbst.</li>
+  </ul>
+
+  <h2>Faden Remote</h2>
+  <p>Faden Remote für iPhone und Android sammelt keine Daten. Die App schickt nichts an Julian oder sonst wen.</p>
+  <ul>
+    <li>Sie sucht Faden auf einem Computer oder eine Faden Box im selben WLAN (Bonjour). Auf dem iPhone fragt iOS einmal, ob sie das lokale Netzwerk nutzen darf.</li>
+    <li>Beim Verbinden sagt sie Faden oder der Box den Namen, den du deinem Handy gegeben hast, eine Zufallszahl, die dein Handy von anderen unterscheidet, und die Version der App. Sie zeigen damit nur, welches Handy steuert, und erkennen es wieder, wenn es sich neu verbindet.</li>
+    <li>Alles geht direkt zwischen deinem Handy und diesem Computer oder dieser Box. Nichts verlässt dein Netz.</li>
+    <li>Auf deinem Handy speichert sie den Namen deines Handys in der App, diese Zufallszahl und ob der Bildschirm anbleibt. Wenn du die App löschst, ist das weg.</li>
+  </ul>
+
+  <h2>Die Faden Box</h2>
+  <p>Die Box behält die Sets und Songs, die an sie geschickt wurden, und den Namen und das WLAN, mit denen sie eingerichtet wurde. Sie schickt nichts über dich irgendwohin.</p>
+
+  <h2>Fragen</h2>
+  <p>Faden ist von Julian Finn. Schreib an <a href="mailto:julian@phinn.de">julian@phinn.de</a>.</p>
+</article>
 </main>
+
+<footer>
+  <div class="wrap"><a href="./">Faden</a></div>
+</footer>
+
+<script>
+/* English or German. The choice is shared with the overview and the tutorials (same key, same ?lang=). */
+(() => {
+  const buttons = document.querySelectorAll('.lang button');
+  function set(v, keep) {
+    document.body.dataset.lang = v;
+    document.documentElement.lang = v;
+    document.title = v === 'de' ? 'Datenschutz · Faden' : 'Privacy · Faden';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === v)));
+    if (keep) { try { localStorage.setItem('tc-lang', v); } catch (e) { /* storage may be blocked */ } }
+  }
+  let l = '';
+  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('tc-lang') || ''; } catch (e) { l = ''; }
+  if (!l) l = (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en';
+  set(l === 'de' ? 'de' : 'en', false);
+  buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.lang, true)));
+})();
+</script>
 </body>
 </html>
