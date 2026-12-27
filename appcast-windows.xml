@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Faden 0.9.16</title>
+      <pubDate>Sun, 27 Dec 2026 01:33:38 GMT</pubDate>
+      <sparkle:version>28</sparkle:version>
+      <sparkle:shortVersionString>0.9.16</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Long songs in several parts.</b> Generate can now use a long song that clearly changes as several of its parts, at different places in the set, or play only its best part. The set's options say from which length and how many parts at most, or switch it off; it's on for new sets. In the pool, <i>Repeats</i> decides it for a single song, and <i>Play Uncut</i> in a song's details plays it whole.</li><li><b>A new set asks how it should be made.</b> Its first Generate shows the settings that decide which songs are picked: the length, long songs, cuts, the maximum BPM, keys, words and the group. After that, Generate runs at once, and <i>Generate with Settings…</i> asks again. <i>Use for new sets</i> keeps your choices for every new set.</li><li><b>The files are called Faden too.</b> Your songs, sets and settings stay as they are. On the Mac, an update keeps the file it has; if you download Faden anew and Applications then has TrackCatalogue as well, move that one to the Bin. On Windows, the program is Faden.exe now, and Windows may ask once more whether the phone remote may use the network.</li><li><b>On the Mac, nothing is cut off below the set any more:</b> a beatmatched transition's title, close-up and controls all fit, and so do the descriptions in <i>Change…</i>.</li><li><b>On the Mac, the strip below the set</b> lands exactly on the song or transition you jump to.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.16/Faden-Setup-0.9.16.exe" length="47251334" type="application/octet-stream" sparkle:edSignature="a5RHKnC/57YM3TRXFF8V4FmsRg9agMhrXbK2/pQTDg4WGHDvEPL8/rgRl0wyqENQHMxQC4JNcKlbotkid2lGCQ==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Faden 0.9.15</title>
       <pubDate>Sun, 13 Dec 2026 00:39:38 GMT</pubDate>
       <sparkle:version>27</sparkle:version>

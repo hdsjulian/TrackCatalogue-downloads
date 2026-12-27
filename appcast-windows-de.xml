@@ -3,6 +3,14 @@
   <channel>
     <title>Track Catalogue for Windows</title>
     <item>
+      <title>Faden 0.9.16</title>
+      <pubDate>Sun, 27 Dec 2026 01:33:38 GMT</pubDate>
+      <sparkle:version>28</sparkle:version>
+      <sparkle:shortVersionString>0.9.16</sparkle:shortVersionString>
+      <description><![CDATA[<ul><li><b>Lange Songs in mehreren Teilen.</b> Generate (Generieren) kann einen langen Song, der sich deutlich verändert, jetzt in mehreren Teilen an verschiedenen Stellen im Set verwenden oder nur seinen besten Teil spielen. In den Optionen des Sets legst du fest, ab welcher Länge und wie viele Teile höchstens, oder schaltest es aus; bei neuen Sets ist es an. Im Pool entscheidet <i>Repeats</i> (Wiederholen) das für einen einzelnen Song, und <i>Play Uncut</i> (Ungeschnitten spielen) in den Angaben zum Song spielt ihn ganz.</li><li><b>Ein neues Set fragt, wie es werden soll.</b> Das erste Generate zeigt die Einstellungen, nach denen die Songs ausgesucht werden: die Länge, lange Songs, Schnitte, die höchste BPM-Zahl, Tonarten, Worte und die Gruppe. Danach läuft Generate sofort, und <i>Generate with Settings…</i> (mit Einstellungen generieren) fragt noch einmal. Auf Wunsch gelten deine Einstellungen für alle neuen Sets.</li><li><b>Auch die Dateien heißen jetzt Faden.</b> Deine Songs, Sets und Einstellungen bleiben, wie sie sind. Auf dem Mac behält ein Update die Datei, die da ist; wenn du Faden neu herunterlädst und in den Programmen danach auch noch TrackCatalogue liegt, leg das in den Papierkorb. Unter Windows heißt das Programm jetzt Faden.exe, und Windows fragt vielleicht noch einmal, ob die Fernbedienung am Handy das Netzwerk nutzen darf.</li><li><b>Auf dem Mac ist unter dem Set nichts mehr abgeschnitten:</b> Titel, Nahansicht und Regler eines Übergangs mit angeglichenen Beats passen hinein, ebenso die Beschreibungen in <i>Change…</i>.</li><li><b>Auf dem Mac landet der Streifen unter dem Set</b> genau auf dem Song oder Übergang, zu dem du springst.</li></ul>]]></description>
+      <enclosure url="https://github.com/hdsjulian/TrackCatalogue-downloads/releases/download/v0.9.16/Faden-Setup-0.9.16.exe" length="47251334" type="application/octet-stream" sparkle:edSignature="a5RHKnC/57YM3TRXFF8V4FmsRg9agMhrXbK2/pQTDg4WGHDvEPL8/rgRl0wyqENQHMxQC4JNcKlbotkid2lGCQ==" sparkle:os="windows" sparkle:installerArguments="/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER"/>
+    </item>
+    <item>
       <title>Faden 0.9.15</title>
       <pubDate>Sun, 13 Dec 2026 00:39:38 GMT</pubDate>
       <sparkle:version>27</sparkle:version>
