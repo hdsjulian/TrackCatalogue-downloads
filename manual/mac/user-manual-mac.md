@@ -1,13 +1,15 @@
 ---
-title: Track Catalogue
+title: Faden
 subtitle: User Manual for Mac
-date: Version 0.4, November 2026
+date: Version 0.9.16, December 2026
 lang: en-GB
 ---
 
-# What Track Catalogue does
+# What Faden does
 
-Track Catalogue builds music sets for holotropic breathwork sessions. It's for preparing a
+Faden was called Track Catalogue until version 0.9.11; only the name changed.
+
+Faden builds music sets for holotropic breathwork sessions. It's for preparing a
 session at home, and for playing it in the room, not for mixing live with decks.
 
 You describe the set you want: how long it is, how its intensity rises and falls, and which
@@ -35,27 +37,26 @@ The app is in English. This manual uses its names, in **bold**.
 
 ## Installing
 
-Download `TrackCatalogue-0.4.dmg` from <https://github.com/hdsjulian/TrackCatalogue-downloads>
-and open it. Drag **TrackCatalogue** onto **Applications**. It needs macOS 15 (Sequoia) or later,
+Download `Faden-0.9.13.dmg` from <https://github.com/hdsjulian/TrackCatalogue-downloads>
+and open it. Drag **Faden** onto **Applications**. It needs macOS 15 (Sequoia) or later,
 and runs on Apple Silicon and Intel Macs.
+
+Had Faden or Track Catalogue before? Then Applications may now have two copies, because the older
+one's file is called `TrackCatalogue.app`. Move that one to the Bin; **File › Get Info** shows a
+copy's file name under **Name & Extension**. Your songs, sets and settings stay.
 
 ## Opening it the first time
 
-macOS doesn't know the app yet, because it doesn't come from the App Store. You do this once per
-version:
+In Applications, double-click Faden. macOS asks whether you want to open an app downloaded from
+the internet: click **Open**. After that it opens normally.
 
-1. In Applications, double-click TrackCatalogue. macOS says it couldn't check the app. Click
-   **Done**.
-2. Open **System Settings › Privacy & Security**, scroll down to "TrackCatalogue was blocked…",
-   and click **Open Anyway**.
-3. Click **Open Anyway** once more and enter your Mac's password.
-
-After that it opens normally.
+Faden is signed and checked by Apple from version 0.9.13 on. With 0.9.12 or older, macOS wanted
+**Open Anyway** in **System Settings › Privacy & Security** first.
 
 ## Light and dark
 
 The app follows your Mac's appearance. To choose for the app alone, use **View › Appearance** or
-**TrackCatalogue › Settings…**: **Same as System**, **Light** or **Dark**. The live view is always
+**Faden › Settings…**: **Same as System**, **Light** or **Dark**. The live view is always
 dark.
 
 ## Where your work is kept
@@ -69,7 +70,7 @@ dark.
 
 # The catalogue
 
-The catalogue window opens when you start the app (**Window › Track Catalogue** brings it back).
+The catalogue window opens when you start the app (**Window › Faden** brings it back).
 It lists your songs with what the analysis found. Beside the list, the **Inspector** shows the
 selected song.
 
@@ -102,11 +103,16 @@ that's wrong, then click **Confirm**; the files themselves aren't changed. **Ski
 as they were read, and **Skip All** does that for every folder still waiting. ⌘Z undoes a
 confirmation.
 
+A song without an album tag shows its folder's name as its album, in grey: "Artist - Album" gives
+"Album", any other folder its whole name. Music, Downloads and the like give none. **Confirm** in
+Songs Without Tags, or changing the album, makes it yours, in normal text.
+
 ## The columns
 
 | Column | What it shows |
 |------|----------------------|
 | Title, Artist | From the file's tags, unless you've edited them. |
+| Album | From the file's tags, unless you've edited it. Without an album tag, the folder's name, in grey. |
 | Time | The song's length. |
 | BPM | Its tempo in beats per minute. "–" means it has no steady beat. |
 | Rhythm | **Regular** (the tempo holds steady), **Variable** (there's a pulse, but it drifts) or **Free** (no reliable pulse, such as drones or chant). |
@@ -129,6 +135,21 @@ to put them in an order of your own.
 ## Listening
 
 Double-click a song to play it, and again to pause. The Inspector has a player too.
+
+### Vocals or music alone
+
+Under the Inspector's player: **Both · Vocals · Music**. **Vocals** plays only the singing and
+speech, **Music** everything else; **Both** is the song as it is. Use it to check whether a song
+has vocals, or whether its words can be understood.
+
+- Switching takes a few seconds the first time for each song ("Separating…"), then the song plays
+  on from the same place.
+- It holds for every song you play, until you switch back. Each time the app starts, it's Both.
+- The first time, the app asks to download a model (80 MB). Everything happens on your Mac;
+  nothing is sent. **Settings** can remove the model.
+- It's only for listening: sets, their preview and the export are unchanged.
+- The separation isn't perfect: you may still hear the singing faintly in the music.
+- Not on Intel Macs.
 
 ## Several catalogues
 
@@ -170,8 +191,10 @@ Select a song to see it in the Inspector. **Inspector** in the toolbar (⌥⌘I)
 ![The Inspector with a song's details](images/mac/song-details.png)
 
 At the top are the song's title and artist, a player (play, back and forward 15 seconds), and the
-song's intensity over time, from night blue (calm) to fire yellow (intense). Click it to play from
-there, or drag across it to set the part that sets use. Below it:
+song's intensity over time, from night blue (calm) to fire yellow (intense). Click it to move the
+play line there, double-click to play from there, drag the line to move through the song, or drag
+across it to set the part that sets use. While a set plays this song, the line shows where the set
+is in it. Below it:
 
 **Classification**
 
@@ -199,6 +222,11 @@ there, or drag across it to set the part that sets use. Below it:
 
 **Info**: the title, artist and album. Edit them to correct the file's tags (in the app only; the
 file isn't changed). **Revert to File Info** goes back to the file's tags.
+
+When you change a song's artist or album and other songs from its folder had the same one, the app
+asks: "Also change the 4 other songs from “Artist - Album”?" **Change All** changes them too, as
+one step for ⌘Z; **Only This Song** leaves them. Tick **Don't ask again** to stop the question;
+Settings turns it on again.
 
 **Reset to Automatic** clears every value of yours for the song.
 
@@ -264,7 +292,7 @@ and Words counts as **Not Understood**: if the app can't tell, listeners mostly 
 again, and asks to download the model if it isn't there. The
 Vocals and Words columns can be shown or hidden like any other (right-click the header).
 
-**TrackCatalogue › Settings…** has three settings for this:
+**Faden › Settings…** has three settings for this:
 
 - **Look up song languages online**: on unless you switch it off. Off, nothing is sent, and Words
   stays Unknown unless you set it.
@@ -294,7 +322,11 @@ Then:
 
 ## Changing several songs at once
 
-Select several songs (⌘-click, ⇧-click or ⌘A) and right-click them for **Rhythm**, **Intensity**
+Select several songs (⌘-click, ⇧-click or ⌘A). The Inspector then shows **Artist** and **Album**
+for all of them: type one and press Return to set it for every selected song. A field that says
+"Several" in grey is left as it is for each song while you leave it empty.
+
+Right-click them for **Rhythm**, **Intensity**
 and **Direction**, **Confirm Intensity**, **Reset to Automatic**, **Markers to Automatic**, **Edit
 Title…**, **Set Artist…**, **Set Album…**, **Revert to File Info**, **Re-analyse**, **Double BPM**,
 **Halve BPM**, **Use Detected BPM**, **Show in Finder** and **Remove from Catalogue**.
@@ -336,8 +368,8 @@ Rename…**. **File › Duplicate** makes a copy. A set you haven't saved yet is
 details](images/mac/set.png)
 
 - **The pool** is on the left.
-- **The toolbar**: **Curve**, the set's options, **Generate Again**, **Generate**, **Export**,
-  **Session**, and **Details**, which shows or hides the panel at the bottom.
+- **The toolbar**: **Curve**, the set's options, **Generate Again**, **Generate**, **Generate with
+  Settings…**, **Export**, **Session**, and **Details**, which shows or hides the panel at the bottom.
 - **The timeline**: the phases, the intensity curve, the songs as silhouettes of their own
   intensity, and the time.
 - **The transport**: play, back and forward 15 seconds, where the set is, the phase, the song
@@ -365,6 +397,25 @@ Click it for:
 - **Loops**: the songs of the **Pre Loop** and the **Post Loop**, added from the pool (see Live
   play).
 - **Other sets**: **Prefer songs not used in other sets**, and **In production**.
+- **Songs**: **Cut songs to follow the curve**: Generate may end a song early, or start it later,
+  where its music changes and the curve has moved a point or more away from it. It may also leave
+  out intros and outros where the set fits the curve better. On in new sets. **Play Uncut** in a
+  song's details plays it whole again. **Shortest time a cut song plays alone**: 30 s, 60 s, 90 s
+  (the default), 2 min or 3 min. A cut song plays on its own for at least this long, between the
+  crossfades into and out of it. Generate cuts a song only where it's long enough for that and two
+  usual crossfades: at least 2:30 for 90 s. Where those crossfades would take more, they're
+  shorter. Whole songs keep their crossfades.
+- **Long songs**: **Use long songs in several parts**: Generate may play a long song whole, only its
+  best part, or several parts at different places in the set, wherever each fits the curve. Of a
+  15-minute song that is calm, then wild, then calm again, the wild part may play at the set's peak
+  and a calm one at its end. Only songs whose intensity clearly changes are split, where their music
+  changes; a long song at one level stays whole. The parts needn't come in the song's order, but two
+  never follow each other directly, and no stretch plays twice. On in new sets, off in sets you made
+  before. **Songs from** says how long a song has to be, from 6 to 20 minutes (10 is the default),
+  and **At most this many parts of a song** is 1, 2, 3 (the default) or no limit. With 1, a long song
+  plays at one place only, whole or its best part. A song's details say which part plays, such as
+  "Part 2 of 3 of a long song"; **Play Uncut** plays the whole song there. A long song you've pinned
+  doesn't come back with other parts.
 - **Keys**: **Key Fit**, how much Generate cares that neighbouring songs' keys fit where they
   overlap: the same key, its relative, or one step on the circle of fifths. **Off** ignores keys;
   **Some** is the default; **Strong** weighs a clash five times as much; **Must Fit** never lets
@@ -386,12 +437,40 @@ Click it for:
 **Generate** (⌘G) chooses songs from the pool to fill a length in the range, following the curve,
 and arranges the transitions.
 
+A set's first Generate asks **How should this set be made?**, with the settings that shape what it
+picks: the length, long songs in several parts, cutting songs to follow the curve, the maximum BPM,
+keys, understood words, the group and songs from other sets. Change what you like, or just press
+Return to generate. **All Options…** keeps your choices and opens the set's options instead. Tick
+**Use for new sets** and every new set starts with these choices, all but the group; **Reset New Sets
+to Standard** in Faden › Settings… › Sets goes back.
+
 - **Generate** keeps the songs you've pinned or placed by hand, and fills the time around them.
 - **Generate Again** tries a different set: it chooses afresh. Your settings for a transition come
   back wherever the same two songs meet again.
+- **Generate with Settings…** asks about the settings again, then generates.
 
 If the pool can't fill the length, the app says so. Sets can be up to 4 hours long. Whenever you
 change something, the set is arranged again at once, and what you hear is always the current set.
+
+### Regenerating part of a set
+
+To redo a stretch of the set without touching the rest:
+
+- Click a song, then Shift-click another: the songs between them are selected as one run, outlined
+  together on the timeline. The details under the timeline show the run's songs, where it starts
+  and ends, and how long it is.
+- **Regenerate These Songs**, in the details or in the right-click menu of a song in the run,
+  chooses them again as Generate would: the curve, the set's options and the phases' rules all
+  apply. The songs before and after the run stay, and so do pinned songs inside it.
+- The new part takes the same time within 30 seconds; the details say by how much, such as
+  "Regenerated 4 songs · +0:12". The songs it replaces come back only where nothing else fits.
+- Press it again for another choice; ⌘Z goes back one press at a time.
+- **Regenerate This Song**, in any song's right-click menu, does the same for one song: it may
+  become one or more songs of about its length.
+- **Regenerate This Phase**, in a phase's right-click menu, does it for the songs whose middle is
+  in the phase.
+
+Not while a set is live: **Change the Set** is the way then.
 
 ## The intensity curve
 
@@ -417,16 +496,55 @@ The strip above the curve names the stretches of the set. New sets start with th
 the classic arc: **Evocative**, **Breakthrough**, **Heart** and **Meditative**.
 
 - Drag the line between two phases to move it.
-- Double-click a phase's name to rename it.
-- Right-click for **Rename…**, **Add Phase Here** and **Remove Phase**. When the set's
-  **Understood Words** is **Per Phase**, the menu also has **Leave Out Understood Words**.
+- Double-click a phase's name for its **Phase Rules**, where you can rename it too.
+- Right-click for **Phase Rules…**, **Rename…**, **Add Phase Here**, **Regenerate This Phase** and
+  **Remove Phase**. When the set's **Understood Words** is **Per Phase**, the menu also has **Leave
+  Out Understood Words**.
 
 The lines between phases are tied to the curve: when you drag one of the curve's points, the
 phases around it move along, so a phase stays with its part of the curve.
 
-Phases are labels for you: they don't change which songs are chosen, unless a phase leaves out
-understood words (see "The set's options"). A phase that does has a small crossed-out text symbol
-after its name. Phases are shown while the set plays, and in the live view.
+Phases are labels for you until you give them rules (below). A phase that leaves out understood
+words has a small crossed-out text symbol after its name; a phase with rules has a small symbol for
+each kind of rule, and its tooltip lists them. Phases are shown while the set plays, and in the live
+view.
+
+### Phase rules
+
+Each phase can say which songs may play in it, and how they play. Every rule starts at **Any** or
+**As the Set**, and a new set has none. Each change is a change of the set, with its own Undo.
+
+Which songs:
+
+- **Vocals**: **Any**, **No Understood Words**, or **No Vocals**: no singing or speech at all, as
+  the catalogue's Vocals column says, your corrections included.
+- **Room to talk**: no vocals in the phase's first 1 to 5 minutes, crossfades included, while you
+  guide the room. A song with a long instrumental opening can start the phase.
+- **Beat**: **Any**, **Steady Beat** or **No Steady Beat**.
+- **Tempo**: from … to … BPM, either end left empty. A song without a steady beat keeps any range.
+- **Only tagged** and **Never tagged**: tags, separated by commas; the tag button beside each adds
+  one of the pool's tags.
+- **Songs**: **Any**, **Fresh** or **Familiar**. With a group, fresh is a song the group hasn't had
+  within the time Settings gives, and familiar one from the group's earlier sets; without a group,
+  fresh is a song no other saved set uses, and familiar one another set uses.
+- **One song per artist**.
+
+How they play:
+
+- **Whole songs**: not cut to follow the curve, no other part of the song coming back, no loop
+  repeated, not starting after the intro.
+- **No loops**: no loop repeated here.
+- **Transitions**, **Crossfades**, **Fade shape** and **Keys**: this phase's own, or **As the
+  Set**. A transition follows the phase of the song coming in.
+
+A song is in every phase it touches, crossfades included; for how songs play, it belongs to the
+phase where its middle is. The sheet says how many pool songs keep the rules.
+
+Generate keeps the rules, and so do Prolong, Shorten and the other live changes; Swap offers only
+songs that keep them. Where too few songs keep them, Generate says which phase ran short; where none
+do, it says so before generating and leaves the set as it is. A song you place by hand against a
+rule stays: it gets a purple warning sign, its label says which rule, and the summary under the
+timeline lists it. Templates keep the rules.
 
 ## Templates
 
@@ -495,9 +613,11 @@ through: it's never chosen. The notes say what else matters: where in the set th
 **Required** means "somewhere in this set". To keep a song exactly where it is, **pin** it instead.
 Generate never puts more than two songs by the same artist in a row.
 
-**Repeats** (right-click) lets Generate use a song more than once, each time another of its parts:
-the intro, the middle, the outro, or a section that stands out. **Other Parts** plays each part at
-most once; **Middle Again Too** lets the middle come back as well. Two parts of a song never follow
+**Repeats** (right-click) says whether Generate may use a song more than once. **As the Set**, the
+default, leaves it to **Use long songs in several parts** in the set's options; **Once** keeps the
+song to one place whatever the set says. The other two bring it back each time with another of its
+parts, however long it is: the intro, the middle, the outro, or a section that stands out. **Other
+Parts** plays each part at most once; **Middle Again Too** lets the middle come back as well. Two parts of a song never follow
 each other directly. A repeat symbol marks such songs. Dropping one on the timeline when it's
 already in the set adds its next part.
 
@@ -514,7 +634,10 @@ already in the set adds its next part.
 - **A red dot** marks a song over the maximum BPM.
 - **A hatched band** under the songs shows where fewer than four pool songs fit the curve ("Only 2
   songs fit here"). Add songs that would fit there, or change the curve.
-- Click below the curve, or drag the playhead, to play from there.
+- Click below the curve to move the play line there; playing or paused, the set stays as it was.
+  Drag the line to move through the set; double-click the time axis to play from there. Zoomed
+  in, the timeline follows the line while the set plays, until you scroll or zoom; **Follow**, or
+  Play, starts it again.
 
 **← and →** step through the songs and transitions. **Zoom** with ⌘− and ⌘+, **Fit** (⌘0), pinching
 on the trackpad, or ⌘ and the scroll wheel; scroll sideways to move along the set.
@@ -561,7 +684,9 @@ Select a song to see in the details:
 - Where it is, its intensity, its tempo, its transitions in and out, other sets that use it, and how
   much louder or quieter it was made to match the others.
 - **The part that plays**, drawn over the whole song. Drag its edges, or the whole part, to change it.
-  This changes the song's part in every set. **Play the Whole Song** plays it from the start.
+  This changes the song's part in every set, and the song plays what you dragged here at once. That
+  holds for the last song too, which the set otherwise ends early so it fits its length: the set gets
+  longer instead. **Play the Whole Song** plays it from the start.
 - **Pinned** keeps the song where it is when you generate. **After the intro** leaves out its intro.
 - **Alternatives for this place**: the pool songs that would fit best. Play one, and click **Swap** to
   put it in this song's place.
@@ -592,9 +717,38 @@ and each can be chosen and adjusted on its own.
 The kinds that match beats need two songs with steady beats at tempos close enough to meet. Where
 they can't, the transition falls back to a crossfade, and its details say why.
 
-- **TrackCatalogue › Settings… › Transitions in new sets**: the kind every new set starts with.
+- **Faden › Settings… › Transitions in new sets**: the kind every new set starts with.
 - **Transitions** in the set's options: the set's standard, for every transition on Automatic.
 - **Kind** in a transition's details: that one transition's own kind.
+
+## Recommended transitions
+
+The app recommends a kind for every transition, from what its two songs are like where they
+meet: the end of the one and the start of the other. Nine criteria count, each with a number:
+
+| | Criterion | Points to |
+|---|---|---|
+| 1 | No beat in either | Crossfade |
+| 2 | Tempos too far apart to meet | Crossfade |
+| 3 | Keys clash | Filter Sweep Out |
+| 4 | A beat starts: only the incoming song has one | Filter Sweep In |
+| 5 | A beat ends: only the outgoing song has one | Filter Sweep Out |
+| 6 | Strong bass in both | Bass Swap |
+| 7 | Vocals in both | EQ Blend |
+| 8 | Intensity rises a lot, by 2 or more | Filter Sweep In |
+| 9 | Intensity drops a lot, by 2 or more | Filter Sweep Out |
+
+The kind most criteria point to is recommended, and they are its reasons: "Recommended: Filter
+Sweep In, because of 4 (a beat starts) and 8 (intensity rises a lot)". Where none holds, both
+songs have a beat and their tempos meet: a beatmatched blend.
+
+- **Recommended** is a standard like the kinds, in Settings, in the set's options and for a
+  phase. Every transition on Automatic then takes its recommended kind. New sets start with it.
+- A transition's details say what's recommended and why, and **Use** gives it that kind, as if you
+  had chosen it. The Kind menu marks the recommended kind.
+- **Review › Transitions…** lists every transition: its kind now, the recommended one and why, with
+  **Use**, and **Use Recommended for All**, which makes Recommended the set's standard. Transitions
+  you set yourself keep their kind.
 
 ## Crossfade length
 
@@ -646,7 +800,8 @@ Select a transition to see it close up: the outgoing song above, the incoming on
 overlap shaded. A **bass** mark shows the swap point; an EQ blend also shows **highs** and **mids**.
 
 - **Drag the overlap's edges** to make it longer or shorter, and **drag the bass mark** to move the
-  swap point. **Click** anywhere to play from there.
+  swap point. **Click** to move the play line there, **double-click** to play
+  from there; drag above or below the songs, or drag the line, to move through the transition.
 - **Kind**: this transition's kind; for a Filter Sweep, **Direction**: Out, In or Both.
 - **Length**: − and + in 5-second steps, and **Automatic**.
 - **Beats** ‹ ›: moves the incoming song a beat earlier or later, if the beats aren't quite aligned.
@@ -660,7 +815,11 @@ and come back whenever the same two songs meet again.
 
 - **Space** plays the set from where it is, and pauses. The buttons beside it skip 15 seconds back or
   forward.
-- **Double-click** a song in the timeline, or click below the curve, to play from there.
+- **Double-click** a song in the timeline, or the time axis, to play from there. A click below
+  the curve only moves the play line. In a selected song's chart the line shows where the set is
+  while it's in that song: click there to move it, double-click to play from there.
+- One thing plays at a time: playing a set pauses a song playing in the catalogue, and the other
+  way round; another set window pauses too. A live set plays on whatever else starts.
 
 What you hear is exactly what the export will be, with every transition and every song levelled to
 the same loudness.
@@ -703,7 +862,7 @@ which fades it out over 10 seconds. Neither counts in the set's length or its ex
 Sometimes the room needs something else than you planned: more time at this level, an earlier end,
 or the next phase sooner. **Change** in the live view does that while the music plays.
 
-![Change: the overview of a change, before you confirm it](images/mac/session-change.png)
+![Change: what you can change while the set plays](images/mac/session-change.png)
 
 ## Prolong, Shorten, Wrap Up Phase
 
@@ -729,7 +888,7 @@ session plays a copy with your changes.
 
 With headphones or a second sound output, you can hear a change before the room does.
 
-1. Choose the output in **TrackCatalogue › Settings… › Preview output** (not the one the room hears).
+1. Choose the output in **Faden › Settings… › Preview output** (not the one the room hears).
 2. In a change's overview, click **Listen on the Preview Output**. It plays the change from 15 seconds
    before it, on that output, while the room hears the set as it is.
 
@@ -756,6 +915,12 @@ When a session with changes ends, the app saves the set as it was played, for ex
 in (**Keep Here**), and remembers it. Choose the folder your sets are in to keep them next to each
 other. A session without changes saves nothing extra.
 
+If some songs can't be read then, for example because their drive isn't connected, the app names
+them: **Keep With Silence** makes the FLAC anyway, silent where they are; **Try Later** keeps the set
+and its tracklists now, and the FLAC for when the app next starts, once the songs can be read again.
+If what was played can't be saved at all, for example because no folder was chosen, the next start
+asks **Keep what was played?**, and **Keep It** saves it without opening the set.
+
 ## If the app or the Mac stops during a session
 
 - While a session runs, the app keeps a **backup** of the set as it plays in your Downloads folder,
@@ -776,7 +941,8 @@ it refers to the songs in the catalogue.
 
 **Export › Export…** (⌘E) makes one audio file of the whole set:
 
-- **Format**: **FLAC** (lossless, 24-bit), **WAV, 24-bit** or **WAV, 16-bit** (CD quality).
+- **Format**: **FLAC** (lossless, 24-bit), **WAV, 24-bit**, **WAV, 16-bit** (CD quality) or
+  **MP3, 320 kbps** (for any player, also ones that take only MP3).
 - **Also save the tracklist, as text and CSV**: each song's start time, artist and title.
 
 **Choose Folder and Export…** asks where; **Stop** stops an export that's running. When it's done,
@@ -790,6 +956,31 @@ the next gets a number.
 
 Every song is brought to the same loudness (−16 LUFS), raised or lowered by at most 12 dB, and a
 limiter keeps the loudest moments from distorting.
+
+# The box
+
+The box is a small computer, a Raspberry Pi Zero 2 W, that plays a set by itself: with speakers
+on its USB sound card, it needs no Mac in the room.
+
+## Setting up a box
+
+**File › Set Up a Box…** puts everything the box needs on an SD card, in one go:
+
+1. Give the box a **name**: the one Faden suggests, or your own.
+2. Check the **Wi-Fi**: the one this Mac is on is filled in once you allow Faden your location,
+   which macOS needs for a Wi-Fi's name. **Fill In from This Mac** fills in its password from the
+   keychain, after your Mac's password; or type it.
+3. Put an SD card in the Mac and choose it. Faden offers only cards, never the Mac's own disk or a
+   large drive. Everything on the card is erased.
+4. Click **Set Up Box**, then **Erase and Set Up**. The first time, Faden downloads the box's
+   system (about 570 MB) and keeps it for the next card. macOS asks for your Mac's password to
+   write the card. Faden writes it, checks it, puts your Wi-Fi and the box's name on it and ejects
+   it.
+5. Put the card in the box, connect the speakers and switch the box on. In about two minutes it
+   chimes upward, and Faden says the box is ready.
+
+If the box chimes downward, it didn't get into your Wi-Fi and opened its own, under the box's
+name. Check the Wi-Fi's name and password, and set up the card again.
 
 # Undo
 
@@ -841,7 +1032,7 @@ with the right intensity to the pool, or change the curve.
 **The app or the Mac stopped during a session.** Open the app again and choose **Continue Session**.
 Until then, "TrackCatalogue session backup.wav" in Downloads plays in any player.
 
-**Listen isn't offered.** Choose a preview output in **TrackCatalogue › Settings…**, and make sure it's
+**Listen isn't offered.** Choose a preview output in **Faden › Settings…**, and make sure it's
 connected and isn't the output the room hears.
 
 # Words used in the app

@@ -1,13 +1,15 @@
 ---
-title: Track Catalogue
+title: Faden
 subtitle: Benutzerhandbuch für Windows
-date: Version 0.4, November 2026
+date: Version 0.9.16, Dezember 2026
 lang: de-DE
 ---
 
-# Was Track Catalogue macht
+# Was Faden macht
 
-Track Catalogue stellt Musik-Sets für Sitzungen in holotropem Atmen zusammen. Es ist zum
+Faden hieß bis Version 0.9.11 Track Catalogue; nur der Name ist neu.
+
+Faden stellt Musik-Sets für Sitzungen in holotropem Atmen zusammen. Es ist zum
 Vorbereiten einer Sitzung zu Hause gedacht, nicht zum Live-Auflegen mit Decks.
 
 Du beschreibst das Set, das du möchtest: wie lang es ist, wie seine Intensität steigt und fällt
@@ -30,7 +32,7 @@ Ein Set entsteht in sechs Schritten:
    ändern und das Set oder einen Teil davon abspielen.
 6. **Exportieren**: eine Audiodatei mit ihrer Trackliste.
 
-Alles funktioniert mit Musikdateien auf deinem Computer oder deinen Laufwerken (MP3, FLAC und WAV).
+Alles funktioniert mit Musikdateien auf deinem Computer oder deinen Laufwerken (MP3, FLAC, WAV, M4A und AIFF).
 Musik von Streamingdiensten lässt sich nicht verwenden, weil sie kopiergeschützt ist.
 
 # Installieren und starten
@@ -38,13 +40,13 @@ Musik von Streamingdiensten lässt sich nicht verwenden, weil sie kopiergeschüt
 ## Installieren
 
 Du bekommst es unter <https://github.com/hdsjulian/TrackCatalogue-downloads>. Es gibt zwei Wege,
-Track Catalogue auf einen PC zu bringen. Beide brauchen Windows 10 oder 11 auf einem gewöhnlichen
+Faden auf einen PC zu bringen. Beide brauchen Windows 10 oder 11 auf einem gewöhnlichen
 PC (x64).
 
-- **Das Installationsprogramm**, `TrackCatalogue-Setup-0.4.exe`. Es legt Track Catalogue ins
+- **Das Installationsprogramm**, `Faden-Setup-0.9.12.exe`. Es legt Faden ins
   Startmenü, öffnet Set-Dateien (`.tcset`) damit und lässt sich unter **Einstellungen › Apps**
   wieder entfernen. Es installiert nur für dich und braucht keinen Administrator.
-- **Der Ordner**, `TrackCatalogue-Windows-0.4.zip`. Entpacke ihn irgendwohin, zum Beispiel in
+- **Der Ordner**, `Faden-Windows-0.9.12.zip`. Entpacke ihn irgendwohin, zum Beispiel in
   Dokumente, und starte `Faden.exe`. Es wird nichts installiert.
 
 Die App ist nicht signiert. Beim ersten Start meldet Windows deshalb vielleicht, es habe **deinen
@@ -53,7 +55,7 @@ passiert nur einmal.
 
 ## Sprache
 
-Track Catalogue spricht Deutsch, wenn die Anzeigesprache von Windows Deutsch ist, sonst
+Faden spricht Deutsch, wenn die Anzeigesprache von Windows Deutsch ist, sonst
 Englisch. Dieses Handbuch verwendet die deutschen Namen.
 
 ## Wo deine Arbeit liegt
@@ -64,7 +66,7 @@ Englisch. Dieses Handbuch verwendet die deutschen Namen.
 - **Sets** sind Dateien (`.tcset`), die du speicherst, wo du willst.
 - **Deine Musik** wird von der App nie verändert, verschoben oder gelöscht.
 
-Track Catalogue läuft immer nur einmal. Öffnest du ein Set im Explorer, während die App läuft,
+Faden läuft immer nur einmal. Öffnest du ein Set im Explorer, während die App läuft,
 öffnet es sich in der App, die schon offen ist.
 
 # Der Katalog
@@ -76,7 +78,7 @@ gefunden hat. Daneben stehen die Details des ausgewählten Songs.
 
 ## Musik hinzufügen
 
-- **Ordner hinzufügen…** fügt alle MP3-, FLAC- und WAV-Dateien eines Ordners und all seiner
+- **Ordner hinzufügen…** fügt alle MP3-, FLAC-, WAV-, M4A- und AIFF-Dateien eines Ordners und all seiner
   Unterordner hinzu.
 - **Songs hinzufügen…** fügt die Dateien hinzu, die du auswählst.
 - Du kannst Dateien und Ordner auch aus dem Explorer auf das Fenster **ziehen**.
@@ -104,11 +106,17 @@ Korrigiere, was nicht stimmt, und drück **Bestätigen**; die Dateien selbst ble
 **Überspringen** lässt die Songs, wie sie gelesen wurden, und **Alle überspringen** tut das für
 jeden Ordner, der noch wartet. Strg+Z nimmt eine Bestätigung zurück.
 
+Ein Song ohne Album-Tag zeigt den Namen seines Ordners als Album, in Grau: `Künstler - Album` ergibt
+„Album“, jeder andere Ordner seinen ganzen Namen. Musik, Downloads und Ähnliches ergeben keins.
+**Bestätigen** in „Songs ohne Tags“ oder eine Änderung des Albums machen es zu deinem, in normaler
+Schrift.
+
 ## Die Spalten
 
 | Spalte | Was sie zeigt |
 |------|----------------------|
 | Titel, Künstler | Aus den Tags der Datei, sofern du sie nicht bearbeitet hast. |
+| Album | Aus den Tags der Datei, sofern du es nicht bearbeitet hast. Ohne Album-Tag der Name des Ordners, in Grau. |
 | Dauer | Die Länge des Songs. |
 | BPM | Sein Tempo in Schlägen pro Minute. „–“ heißt: kein gleichmäßiger Beat. |
 | Rhythmus | **Gleichmäßig** (das Tempo bleibt stabil), **Variabel** (es gibt einen Puls, aber er schwankt) oder **Frei** (kein verlässlicher Puls, etwa bei Drones oder Gesang). |
@@ -120,7 +128,7 @@ jeden Ordner, der noch wartet. Strg+Z nimmt eine Bestätigung zurück.
 | Tags | Deine eigenen Worte, etwa „Trommeln, Gesang, Herz“. |
 | Sets | In wie vielen gespeicherten Sets der Song vorkommt. |
 | Lautheit | Wie laut er ist, in LUFS. Sets gleichen alle Songs auf dieselbe Lautheit an. |
-| Format | MP3, FLAC oder WAV, mit seiner Qualität. |
+| Format | MP3, FLAC, WAV, AIFF, AAC oder ALAC (Apple Lossless, in M4A-Dateien), mit seiner Qualität. |
 | Status | Was die Analyse gerade macht, oder warum sie fehlgeschlagen ist. |
 
 Werte, die die App selbst ermittelt hat, sind grau. Werte, die du festgelegt hast, stehen in
@@ -132,7 +140,21 @@ Reihenfolge zu bringen.
 ## Anhören
 
 Doppelklicke auf einen Song, um ihn zu hören, oder wähl ihn aus und drück **Abspielen**.
-**Stopp** hält ihn an. Die Zeile oben im Fenster zeigt, was gerade spielt und wo.
+**Stopp** hält ihn an. Die Zeile unten im Fenster zeigt, was gerade spielt und wo.
+
+### Nur Gesang oder nur Musik
+
+Unter **Abspielen** in den Song-Details: **Hören:** **Beide**, **Gesang** oder **Musik**.
+**Gesang** spielt nur Gesang und Sprache, **Musik** alles andere; **Beide** ist der Song, wie er
+ist. So hörst du, ob ein Song Gesang hat und ob man die Worte versteht.
+
+- Beim ersten Mal dauert das Umschalten für jeden Song ein paar Sekunden („Wird getrennt…“), dann
+  spielt der Song an derselben Stelle weiter.
+- Es gilt für jeden Song, den du abspielst, bis du zurückschaltest. Bei jedem Start ist es Beide.
+- Beim ersten Mal fragt die App, ob sie ein Modell laden darf (80 MB). Alles geschieht auf deinem
+  PC; nichts wird gesendet. In den **Einstellungen** lässt es sich entfernen.
+- Es ist nur zum Anhören: Sets, ihre Vorschau und der Export bleiben, wie sie sind.
+- Die Trennung ist nicht perfekt: In der Musik hört man den Gesang manchmal noch leise.
 
 ## Mehrere Kataloge
 
@@ -148,6 +170,20 @@ du einen Katalog, wird nur seine Liste der Songs gelöscht, nie die Musik und ni
 darüber weiß.
 
 Ein Set gehört zu dem Katalog, in dem es entstanden ist, und verwendet nur dessen Songs.
+
+Um Songs zwischen Katalogen aufzuteilen, klick ausgewählte Songs mit der rechten Maustaste an:
+**In Katalog kopieren** legt sie auch in einen anderen Katalog, **In Katalog verschieben** legt sie
+dorthin und nimmt sie aus diesem heraus. Sie kommen mit allem, was du festgelegt hast. Verwenden
+Sets dieses Katalogs einige davon, nennt die App die Sets und fragt, ob alle, nur die anderen oder
+keine verschoben werden. Rückgängig verschiebt sie zurück. Danach fragt sie, ob der andere Katalog
+geöffnet werden soll. Mit **Nicht mehr fragen** verschiebst du künftig ohne diese Frage; in den
+Einstellungen schaltest du sie wieder ein.
+
+**Datei › Ordner ohne Songs eines anderen Katalogs hinzufügen…** fügt einen Ordner ohne die Songs
+hinzu, die ein anderer Katalog hat: Wähl den Katalog (oder Irgendein anderer Katalog), dann den
+Ordner. Die App liest jede neue Datei vorher, so erkennt sie einen Song auch, wenn der andere
+Katalog ihn an anderer Stelle hat. „Nach neuen Songs suchen“ fügt die ausgelassenen Dateien nicht
+hinzu; „Ordner hinzufügen…“ tut es, wenn du sie doch willst.
 
 ## Laufwerke
 
@@ -180,8 +216,9 @@ blendet sie ein und aus.
 ![Die Details eines Songs](images/de/song-details.png)
 
 Oben ist die Intensität des Songs über seine Dauer, von Nachtblau (ruhig) bis Feuergelb
-(intensiv). Klick hinein, um von dort abzuspielen; **Abspielen**, **−15 s** und **+15 s** steuern
-die Wiedergabe. Darunter:
+(intensiv). Ein Klick setzt die Abspiellinie dorthin, ein Doppelklick spielt von dort, und
+an der Linie ziehen bewegt dich durch den Song; **Abspielen**, **−15 s** und **+15 s** steuern die
+Wiedergabe. Spielt ein Set gerade diesen Song, zeigt die Linie, wo das Set in ihm ist. Darunter:
 
 **Einordnung**
 
@@ -210,7 +247,9 @@ die Wiedergabe. Darunter:
   einen Ausschnitt, verwendet jedes Set nur diesen, als wäre er der ganze Song. **Ausschnitt**
   bietet die Teile an, die die Analyse gefunden hat (das Intro, den Song ohne Intro und Outro,
   das Outro oder einen Abschnitt, der lebhafter oder ruhiger ist als der Rest), und **Der ganze
-  Song** hebt ihn wieder auf.
+  Song** hebt ihn wieder auf. Im Diagramm ist der Ausschnitt hell und der Rest grau: Zieh über
+  das Diagramm, um einen Ausschnitt zu markieren, zieh seine Ränder oder seine Mitte, um ihn zu
+  ändern. Ein Klick setzt weiter die Abspiellinie.
 - **Alle Marken auf automatisch** setzt alle vier zurück.
 
 **Tags**: deine eigenen Worte zum Song, durch Kommas getrennt.
@@ -219,6 +258,11 @@ die Wiedergabe. Darunter:
 Hier korrigierst du die Tags der Datei (nur in der App; die Datei wird nicht verändert).
 **Zurück zur Datei** holt die Tags der Datei zurück; **Auf automatisch zurücksetzen** löscht
 alle deine Werte für den Song.
+
+Änderst du Künstler oder Album eines Songs und andere Songs aus seinem Ordner hatten dasselbe, fragt
+die App: „Auch die 4 anderen Songs aus „Künstler - Album“ ändern?“ **Alle ändern** ändert sie mit,
+als ein Schritt für Strg+Z; **Nur diesen Song** lässt sie. Mit **Nicht mehr fragen** hört die Frage
+auf; die Einstellungen schalten sie wieder ein.
 
 **Weitere Kopien**: dieselbe Aufnahme in anderen Dateien, zum Beispiel ein MP3 eines Songs, den du
 auch als FLAC hast, oder dieselbe Datei in zwei Ordnern. Der Katalog zeigt so einen Song nur einmal,
@@ -322,8 +366,12 @@ Dann:
 
 ## Mehrere Songs auf einmal ändern
 
-Wähl mehrere Songs aus (Strg+Klick, Umschalt+Klick oder Strg+A) und klick sie mit der rechten
-Maustaste an für:
+Wähl mehrere Songs aus (Strg+Klick, Umschalt+Klick oder Strg+A). Die Details zeigen dann
+**Künstler** und **Album** für alle: Tipp eins ein und drück die Eingabetaste, dann gilt es für jeden
+ausgewählten Song. Ein Feld, in dem grau „Mehrere“ steht, bleibt für jeden Song, wie es ist,
+solange du es leer lässt.
+
+Klick sie mit der rechten Maustaste an für:
 
 - **Rhythmus**, **Intensität** und **Richtung**, jeweils mit ihrer Auswahl.
 - **Intensität bestätigen**, **Auf automatisch zurücksetzen**, **Marken auf automatisch**.
@@ -393,16 +441,45 @@ Leg die **Dauer** als Bereich in Minuten fest, etwa 58 bis 62 (die Voreinstellun
 **Generieren** (Strg+G) wählt Songs aus dem Pool, die eine Dauer in diesem Bereich füllen und der
 Kurve folgen, und plant die Übergänge.
 
+Ein neues Set fragt zuerst **Wie soll dieses Set entstehen?**, mit den Einstellungen, nach denen
+Generieren wählt: die Dauer, lange Songs in mehreren Teilen, Songs schneiden, um der Kurve zu
+folgen, die höchste BPM, Tonarten, verständliche Worte, die Gruppe und Songs aus anderen Sets.
+Änder, was du magst, oder drück einfach die Eingabetaste zum Generieren. **Alle Optionen…** behält
+deine Auswahl und öffnet stattdessen die Optionen des Sets. Mit **Für neue Sets übernehmen** beginnt
+jedes neue Set mit dieser Auswahl, ohne die Gruppe; **Neue Sets auf Standard zurücksetzen** in den
+Einstellungen macht das rückgängig.
+
 - **Generieren** behält die Songs, die du fixiert oder von Hand platziert hast, und füllt die
   Zeit drumherum.
 - **Neu generieren** (Strg+Umschalt+G) versucht ein anderes Set: Es wählt neu aus. Deine
   Einstellungen für einen Übergang kommen zurück, wo immer dieselben zwei Songs wieder
   aufeinandertreffen.
+- **Set › Mit Einstellungen generieren…** fragt noch einmal nach den Einstellungen und generiert dann.
 
 Kann der Pool die Dauer nicht füllen, sagt die App das. Sets können bis zu 4 Stunden lang sein.
 
 Es gibt keinen eigenen Schritt zum „Berechnen“: Sobald du etwas änderst, wird das Set sofort neu
 geplant, und was du hörst, ist immer das aktuelle Set.
+
+### Einen Teil des Sets neu erzeugen
+
+So machst du einen Abschnitt des Sets neu, ohne den Rest anzurühren:
+
+- Klick in der Zeitleiste einen Song an und dann mit gedrückter Umschalttaste einen anderen: Die
+  Songs dazwischen sind als eine Folge ausgewählt und gemeinsam umrandet. Die Zeile unter dem Set
+  sagt, wie viele Songs es sind, wo die Folge beginnt und endet und wie lang sie ist.
+- **Diese Songs neu erzeugen**, am Ende dieser Zeile oder im Rechtsklickmenü eines Songs der Folge,
+  wählt sie neu, wie Generieren es täte: Kurve, Optionen des Sets und Phasenregeln gelten. Die Songs
+  davor und danach bleiben, ebenso fixierte Songs darin.
+- Der neue Teil dauert gleich lang, auf 30 Sekunden genau; die Zeile sagt, um wie viel, etwa
+  „4 Songs neu erzeugt · +0:12“. Die ersetzten Songs kommen nur wieder, wo nichts anderes passt.
+- Noch einmal drücken gibt eine andere Wahl; Strg+Z geht Druck für Druck zurück.
+- **Diesen Song neu erzeugen** im Rechtsklickmenü eines Songs in der Zeitleiste macht dasselbe für
+  einen Song: Daraus können ein oder mehrere Songs etwa seiner Länge werden.
+- **Diese Phase neu erzeugen** im Rechtsklickmenü einer Phase tut es für die Songs, deren Mitte in
+  der Phase liegt.
+
+Nicht während ein Set live läuft: Dann ist **Ändern** im Live-Fenster der Weg.
 
 ## Die Intensitätskurve
 
@@ -429,18 +506,61 @@ Die Leiste über der Kurve benennt die Abschnitte des Sets. Neue Sets beginnen m
 Phasen des klassischen Bogens: **Evokativ**, **Durchbruch**, **Herz** und **Meditativ**.
 
 - Zieh die Linie zwischen zwei Phasen, um sie zu verschieben.
-- Doppelklicke den Namen einer Phase, um sie umzubenennen.
-- Ein Rechtsklick bietet **Phase hier hinzufügen**, **„…“ umbenennen…** und **Phase entfernen**.
-  Steht **Verständliche Worte** des Sets auf **Je Phase**, bietet das Menü auch **Verständliche
-  Worte weglassen**.
+- Doppelklicke den Namen einer Phase für ihre **Phasenregeln**; dort kannst du sie auch
+  umbenennen.
+- Ein Rechtsklick bietet **Phasenregeln…**, **Phase hier hinzufügen**, **„…“ umbenennen…** und
+  **Phase entfernen**. Steht **Verständliche Worte** des Sets auf **Je Phase**, bietet das Menü
+  auch **Verständliche Worte weglassen**.
 
 Die Linien zwischen den Phasen hängen an der Kurve: Wenn du einen Punkt der Kurve ziehst, wandern
 die Phasen daneben mit, sodass eine Phase bei ihrem Teil der Kurve bleibt.
 
-Phasen sind Beschriftungen für dich: Sie ändern nicht, welche Songs gewählt werden, es sei denn,
-eine Phase lässt verständliche Worte weg (siehe „Die Optionen des Sets“). Eine solche Phase hat
-hinter ihrem Namen ein kleines durchgestrichenes „Aa“. Phasen werden beim Abspielen gezeigt und im
+Phasen sind Beschriftungen für dich, bis du ihnen Regeln gibst (unten). Eine Phase, die
+verständliche Worte weglässt, hat hinter ihrem Namen ein kleines durchgestrichenes „Aa“; eine Phase
+mit Regeln nennt sie hinter ihrem Namen, in Lila. Phasen werden beim Abspielen gezeigt und im
 Live-Fenster.
+
+### Phasenregeln
+
+Jede Phase kann sagen, welche Songs in ihr spielen dürfen und wie sie spielen. Jede Regel steht
+zuerst auf **Egal** oder **Wie im Set**, und ein neues Set hat keine. **OK** behält die Änderungen,
+als einen Schritt zum Rückgängigmachen.
+
+Welche Songs:
+
+- **Gesang**: **Egal**, **Keine verständlichen Worte** oder **Kein Gesang**: weder Gesang noch
+  Sprache, wie die Spalte Gesang im Katalog es sagt, deine Korrekturen eingeschlossen.
+- **Raum zum Sprechen**: kein Gesang in den ersten 1 bis 5 Minuten der Phase, Überblendungen
+  eingeschlossen, während du den Raum anleitest. Ein Song mit langem instrumentalem Anfang kann die
+  Phase beginnen.
+- **Beat**: **Egal**, **Gleichmäßiger Beat** oder **Kein gleichmäßiger Beat**.
+- **Tempo**: von … bis … BPM, ein Ende darf leer bleiben. Ein Song ohne gleichmäßigen Beat passt
+  zu jedem Bereich.
+- **Nur mit Tags** und **Nie mit Tags**: Tags, durch Kommas getrennt. Der Hinweis unten nennt die
+  Tags im Pool.
+- **Songs**: **Egal**, **Frisch** oder **Vertraut**. Mit einer Gruppe ist ein Song frisch, den die
+  Gruppe in der Zeit aus den Einstellungen nicht hatte, und vertraut einer aus ihren früheren Sets;
+  ohne Gruppe ist ein Song frisch, den kein anderes gespeichertes Set verwendet, und vertraut einer,
+  den ein anderes Set verwendet.
+- **Ein Song pro Künstler**.
+
+Wie sie spielen:
+
+- **Ganze Songs**: nicht nach der Kurve geschnitten, kein anderer Teil des Songs noch einmal, kein
+  Loop wiederholt, kein Start nach dem Intro.
+- **Keine Loops**: hier wird kein Loop wiederholt.
+- **Übergänge**, **Überblendungen**, **Blendenform** und **Tonarten**: die eigenen der Phase oder
+  **Wie im Set**. Ein Übergang folgt der Phase des kommenden Songs.
+
+Ein Song gehört zu jeder Phase, die er berührt, Überblendungen eingeschlossen; dafür, wie Songs
+spielen, gehört er zur Phase, in der seine Mitte liegt. Der Hinweis unten sagt, wie viele Songs im
+Pool die Regeln einhalten.
+
+Generieren hält die Regeln ein, ebenso Verlängern, Kürzen und die anderen Live-Änderungen. Halten
+zu wenige Songs sie ein, sagt Generieren, welche Phase zu kurz kam; hält sie keiner ein, sagt es das
+vor dem Generieren und lässt das Set, wie es ist. Ein Song, den du von Hand gegen eine Regel
+platzierst, bleibt: Er bekommt ein lila Warnzeichen, sein Titel nennt die Regel, und die Zeile unter
+dem Set führt ihn auf. Vorlagen behalten die Regeln.
 
 ## Vorlagen
 
@@ -484,6 +604,30 @@ Songs.
   - **Weglassen**: Es lässt sie im ganzen Set weg, auch in Übergängen.
   - **Je Phase**: Es lässt sie in den Phasen weg, die du wählst: Klick eine Phase in der Leiste
     über der Kurve mit rechts an und wähl **Verständliche Worte weglassen**.
+- **Songs schneiden, um der Kurve zu folgen**: Generieren darf einen Song früher enden oder später
+  beginnen lassen, wo seine Musik wechselt und die Kurve sich um einen Punkt oder mehr von ihm
+  entfernt hat. Es darf auch Intros und Outros weglassen, wo das Set dann besser zur Kurve passt.
+  In neuen Sets an. **Ungeschnitten spielen** in den Details eines Songs spielt ihn wieder ganz.
+- **Kürzeste Zeit, die ein geschnittener Song allein spielt**: 30 s, 60 s, 90 s (voreingestellt),
+  2 Min. oder 3 Min. Ein geschnittener Song spielt mindestens so lange allein, zwischen den
+  Überblendungen hinein und hinaus. Generieren schneidet einen Song nur dort, wo er lang genug
+  dafür ist und für zwei übliche Überblendungen: bei 90 s mindestens 2:30. Wo diese Überblendungen
+  mehr bräuchten, werden sie kürzer. Ganze Songs behalten ihre Überblendungen.
+- **Lange Songs in mehreren Teilen verwenden**: Generieren darf einen langen Song ganz spielen, nur
+  seinen besten Teil oder mehrere Teile an verschiedenen Stellen im Set, wo jeder zur Kurve passt.
+  Von einem 15-Minuten-Song, der ruhig, dann wild und wieder ruhig ist, kann der wilde Teil am
+  Höhepunkt des Sets spielen und ein ruhiger am Ende. Geteilt werden nur Songs, deren Intensität
+  sich deutlich ändert, und zwar dort, wo ihre Musik wechselt; ein langer Song auf einer Stufe
+  bleibt ganz. Die Teile müssen nicht in der Reihenfolge des Songs kommen, aber zwei folgen nie
+  direkt aufeinander, und keine Stelle spielt zweimal. In neuen Sets an, in deinen bisherigen aus.
+- **Lange Songs: ab**: wie lang ein Song dafür sein muss, von 6 bis 20 Minuten; voreingestellt
+  sind 10.
+- **Teile eines langen Songs, höchstens**: 1, 2, 3 (voreingestellt) oder unbegrenzt. Mit 1 spielt ein
+  langer Song nur an einer Stelle, ganz oder mit seinem besten Teil.
+
+  Die Details eines Songs sagen, welcher Teil spielt, etwa „Teil 2 von 3 eines langen Songs“;
+  **Ungeschnitten spielen** spielt dort den ganzen Song. Ein langer Song, den du fixiert hast, kommt
+  nicht mit anderen Teilen wieder.
 
   Fixierte Songs bleiben, wo sie sind. Songs, deren Worte noch unbekannt sind, können verwendet
   werden: Nach deiner Wahl sagt die Statuszeile, wie viele solche Songs der Pool hat. Verlängern,
@@ -569,8 +713,11 @@ des Songs.
 **Gesetzt** heißt „irgendwo in diesem Set“. Soll ein Song genau dort bleiben, wo er ist,
 **fixier** ihn stattdessen (siehe unten).
 
-**Wiederholen** (Rechtsklick) erlaubt Generieren, einen Song mehrmals zu verwenden, jedes Mal
-einen anderen Teil: das Intro, die Mitte, das Outro oder einen Abschnitt, der heraussticht.
+**Wiederholen** (Rechtsklick) legt fest, ob Generieren einen Song mehrmals verwenden darf. **Wie im
+Set** ist voreingestellt und überlässt es **Lange Songs in mehreren Teilen verwenden** in den
+Optionen des Sets; **Einmal** lässt den Song nur an einer Stelle spielen, egal was das Set sagt. Die
+beiden anderen bringen ihn wieder, wie lang er auch ist, jedes Mal mit einem anderen Teil: dem Intro,
+der Mitte, dem Outro oder einem Abschnitt, der heraussticht.
 **Andere Teile** spielt jeden Teil höchstens einmal; **Auch die Mitte wieder** lässt auch die
 Mitte wiederkommen. Zwei Teile eines Songs folgen nie direkt aufeinander. Die Notizen zeigen „↻“
 mit der Wahl. Ziehst du so einen Song auf die Zeitleiste, wenn er schon im Set ist, kommt sein
@@ -589,7 +736,12 @@ Beim Wählen setzt Generieren außerdem nie mehr als zwei Songs desselben Künst
 - **Ein schraffiertes Band** unter den Songs zeigt, wo weniger als vier Songs aus dem Pool zur
   Kurve passen („Hier passen nur 2 Songs“, „Hier passt kein Song“). Füg Songs hinzu, die dort
   passen würden, oder ändere die Kurve.
-- **Die Zeitachse**: Klick hinein, um von dort abzuspielen.
+- **Die Abspiellinie**: immer da, auch bei 0:00, mit ihrem Griff auf der Zeitachse. Ein Klick auf
+  die Zeitachse setzt sie dorthin; das Set spielt weiter oder bleibt pausiert, wie es war. Zieh an
+  der Linie oder entlang der Achse, um dich durchs Set zu bewegen. Ein Doppelklick auf die Achse
+  spielt von dort.
+- **Hineingezoomt** folgt die Zeitleiste der Linie, während das Set spielt. Scrollst oder zoomst
+  du, folgt sie nicht mehr; **Folgen** oben rechts in der Kurve, oder Abspielen, schaltet es wieder ein.
 
 **← und →** gehen durch die Songs und Übergänge. **Doppelklicke** einen Song, um von dort
 abzuspielen.
@@ -638,8 +790,18 @@ Auswahl in der Zeitleiste bringt es zurück.
 Wähl einen Song aus, in der Zeitleiste oder in der Reihenfolge, und du siehst:
 
 - **Den Ausschnitt, der spielt**, über den ganzen Song gezeichnet, mit seinen Blenden. Zieh
-  seine Ränder oder den ganzen Ausschnitt, um ihn zu ändern. Das ändert den Ausschnitt des Songs
-  in jedem Set, wie seine Marken.
+  seine Ränder, oder den Griff an seiner Oberkante, um den ganzen Ausschnitt zu verschieben. Das
+  ändert den Ausschnitt des Songs in jedem Set, wie seine Marken, und hier spielt der Song sofort,
+  was du gezogen hast. Das gilt auch für den letzten Song, den das Set sonst früher enden lässt,
+  damit es in seine Länge passt: Das Set wird dann länger.
+- **Ein Stück weglassen, nur in diesem Set.** Zieh über den Ausschnitt, um ein Stück zu
+  markieren, etwa einen ruhigen Mittelteil, und drück **Weglassen** (oder Entf). Der Song wird
+  hier kürzer, und die Songs danach rücken nach vorn; andere Sets und der Katalog behalten ihn
+  ganz. Die App verbindet die beiden Seiten so, wie es zu dieser Stelle des Songs am besten passt:
+  an den Abschnitten, in ganzen Phrasen, in ganzen Takten oder wie markiert. Unter dem Diagramm
+  kannst du eine andere Art wählen, **Übergang anhören**, die Überblendung mit **−** und **+**
+  kürzer oder länger machen oder das Stück **Wieder einfügen**. Bei mehreren Stücken klick eins
+  im Diagramm an, um es zu wählen. Ohne Markierung entfernt Entf den Song, wie bisher.
 - **Würde hier passen**: die Songs aus dem Pool, die am besten an diese Stelle passen würden.
   Wähl einen aus und drück **Einwechseln**, um ihn an die Stelle dieses Songs zu setzen.
 - **Fixiert**: Der Song bleibt beim Generieren, wo er ist.
@@ -683,10 +845,41 @@ sagen, warum.
 ## Die Art wählen
 
 - **Datei › Einstellungen** (Strg+,), oder **Übergänge in neuen Sets** im Katalogfenster: die
-  Art, mit der jedes neue Set beginnt. Zu Beginn ist das Crossfade.
+  Art, mit der jedes neue Set beginnt. Zu Beginn ist das „Empfohlen“ (siehe unten).
 - **Übergänge** im Set-Fenster: der Standard des Sets, für jeden Übergang, der noch auf
   Automatisch steht.
 - **Übergang** in den Details eines Übergangs: die eigene Art dieses einen Übergangs.
+
+## Empfohlene Übergänge
+
+Die App empfiehlt für jeden Übergang eine Art, je nachdem, wie seine beiden Songs dort sind, wo sie
+sich treffen: am Ende des einen und am Anfang des anderen. Neun Kriterien zählen, jedes mit einer
+Nummer:
+
+| | Kriterium | Zeigt auf |
+|---|---|---|
+| 1 | In keinem ein Beat | Crossfade |
+| 2 | Tempi zu weit auseinander, um sich zu treffen | Crossfade |
+| 3 | Tonarten beißen sich | Filter-Sweep Ausgehend |
+| 4 | Ein Beat beginnt: nur der kommende Song hat einen | Filter-Sweep Eingehend |
+| 5 | Ein Beat endet: nur der gehende Song hat einen | Filter-Sweep Ausgehend |
+| 6 | Kräftiger Bass in beiden | Bass-Swap |
+| 7 | Gesang in beiden | EQ-Blend |
+| 8 | Intensität steigt stark, um 2 oder mehr | Filter-Sweep Eingehend |
+| 9 | Intensität fällt stark, um 2 oder mehr | Filter-Sweep Ausgehend |
+
+Empfohlen wird die Art, auf die die meisten Kriterien zeigen, und sie sind ihre Gründe: „Empfohlen:
+Filter-Sweep Eingehend, wegen 4 (ein Beat beginnt) und 8 (Intensität steigt stark)“. Trifft keines
+zu, haben beide Songs einen Beat und ihre Tempi treffen sich: ein Beatmatch-Blend.
+
+- **Empfohlen** ist ein Standard wie die Arten, in den Einstellungen, für das Set und für eine Phase.
+  Jeder Übergang auf Automatisch nimmt dann seine empfohlene Art. Neue Sets beginnen damit.
+- Die Details eines Übergangs sagen, was empfohlen ist und warum. **Empfehlung verwenden** gibt ihm
+  diese Art, als hättest du sie gewählt.
+- **Optionen ▾ › Übergänge…** listet alle Übergänge auf: ihre Art jetzt, die empfohlene und die
+  Nummern der Kriterien. **Verwenden** gibt dem gewählten seine empfohlene Art; **Empfehlung für alle
+  verwenden** macht „Empfohlen“ zum Standard des Sets. Übergänge, die du selbst eingestellt hast,
+  behalten ihre Art.
 
 ## Die Länge der Überblendungen
 
@@ -752,7 +945,8 @@ Wechselpunkt; ein EQ-Blend zeigt außerdem **Höhen** und **Mitten**.
 
 - **Zieh die Ränder der Überlappung**, um sie länger oder kürzer zu machen: in ganzen Beats,
   wenn die Beats angeglichen sind, sonst in Sekunden.
-- **Klick** irgendwohin, um von dort abzuspielen.
+- **Klick**, um die Abspiellinie dorthin zu setzen, **Doppelklick**, um von dort abzuspielen, oder
+  zieh, um dich durch den Übergang zu bewegen.
 
 Darunter:
 
@@ -776,8 +970,12 @@ aufeinandertreffen.
 - **Abspielen** (oder die Leertaste) spielt das Set ab der aktuellen Stelle; noch einmal drücken
   pausiert.
 - **−30 s** und **+30 s** springen zurück und vor.
-- **Doppelklicke** einen Song in der Zeitleiste, oder klick auf die Zeitachse, um von dort
-  abzuspielen.
+- **Doppelklicke** einen Song in der Zeitleiste oder die Zeitachse, um von dort abzuspielen. Ein
+  Klick auf die Zeitachse setzt nur die Abspiellinie. Im Diagramm eines ausgewählten Songs zeigt
+  die Linie, wo das Set ist, solange es in diesem Song ist: Klick dort, um sie zu setzen,
+  Doppelklick, um von dort abzuspielen.
+- Es spielt immer nur eins: Spielst du ein Set ab, pausiert ein Song, der im Katalog spielt, und
+  umgekehrt. Während einer Live-Sitzung bleibt der Katalog still, sodass nur das Set spielt.
 - Die Zeile neben den Knöpfen sagt, wo das Set gerade ist, welcher Song spielt und wann der
   nächste beginnt.
 
@@ -884,12 +1082,18 @@ es gespielt wurde, neben dem vorbereiteten, zum Beispiel „Dienstagsgruppe – 
 mit einer FLAC-Datei und der Trackliste. Bei einem nie gespeicherten Set landen sie in deinem
 Musik-Ordner. Eine Session ohne Änderungen speichert nichts extra.
 
+Lassen sich dabei einige Songs nicht lesen, etwa weil ihr Laufwerk nicht angeschlossen ist, nennt
+die App sie. **Ja** sichert die FLAC-Datei trotzdem, still an diesen Stellen; **Nein** sichert jetzt
+das Set und seine Tracklisten und die FLAC-Datei beim nächsten Start, wenn sich die Songs wieder
+lesen lassen. Lässt sich gar nicht speichern, was gespielt wurde, bietet der nächste Start an, es zu
+sichern.
+
 ## Wenn die App oder der Computer während einer Session ausgeht
 
 - Während einer Session hält die App eine **Sicherung** des Sets, wie es läuft, in deinem
   Downloads-Ordner: „TrackCatalogue session backup.wav“. Das Live-Fenster zeigt, wie weit sie
   fertig ist. Im Notfall spielst du sie in irgendeinem Player ab der Zeit, wo die Session war.
-- Beim nächsten Start bietet Track Catalogue **Session fortsetzen** an. Es öffnet das Set mit
+- Beim nächsten Start bietet Faden **Session fortsetzen** an. Es öffnet das Set mit
   deinen Änderungen und spielt dort weiter, wo die Musik aufgehört hat, mit einem Einblenden.
 
 ## Einstellungen für Sessions
@@ -924,6 +1128,7 @@ gewählt ist, und fragt, wo sie gespeichert werden soll:
 | WAV, 24 Bit | Die beste Qualität; die größten Dateien. |
 | FLAC (verlustfrei, 24 Bit) | Die beste Qualität in etwa halber WAV-Größe. |
 | AAC, 192 kbit/s | Handys, Laptops und zum Teilen; kleine Dateien. |
+| MP3, 320 kbit/s | Jeder Player, auch alte, und Websites, die nur MP3 nehmen. |
 
 Daneben wird eine **Trackliste** gespeichert, als Text und als Tabelle (CSV): Startzeit,
 Künstler und Titel jedes Songs. Die Startzeit eines Songs ist die Mitte des Übergangs in ihn
@@ -943,6 +1148,73 @@ Jeder Song wird auf dieselbe Lautheit gebracht (−16 LUFS), um höchstens 12 dB
 leiser, und ein Limiter verhindert, dass die lautesten Stellen verzerren. Wird eine leise
 Aufnahme stark angehoben, steigt auch ihr Hintergrundrauschen; die Details eines Songs sagen, um
 wie viel er lauter oder leiser gemacht wurde.
+
+# Die Box
+
+Eine Faden Box ist ein kleiner Raspberry-Pi-Computer, der Sets an den Lautsprechern abspielt,
+gesteuert vom Handy, ohne Laptop im Raum.
+
+## Eine Box einrichten
+
+**Datei › Box einrichten…** im Katalogfenster schreibt alles, was eine Box braucht, auf eine
+SD-Karte.
+
+1. Steck die SD-Karte in den PC oder in ein Kartenlesegerät.
+2. Beantworte in **Datei › Box einrichten…** drei Fragen:
+   - **Der Name der Box.** Faden schlägt einen aus deinem Namen vor. Die Box zeigt ihn im Netzwerk
+     und als Namen ihres eigenen WLANs, deshalb darf er nicht sehr lang sein.
+   - **Dein WLAN zu Hause.** Das WLAN, in dem dieser PC ist, wird eingetragen, wenn Windows es Apps
+     zeigt (Einstellungen › Datenschutz und Sicherheit › Position). **Von diesem PC übernehmen**
+     nimmt das Passwort, das Windows dafür gespeichert hat; vielleicht fragt Windows vorher, ob
+     Faden Änderungen vornehmen darf, dann klick auf **Ja**. Oder gib beides ein. Bleibt das
+     Passwort leer, bekommt die Karte das, das Windows für dieses WLAN gespeichert hat; gibt es keins,
+     sagt Faden das, bevor es etwas auf der Karte ändert. Die Box braucht ein WLAN mit 2,4 GHz; die
+     meisten WLANs zu Hause haben eins.
+   - **Die SD-Karte.** Angeboten werden nur Karten und USB-Sticks mit 8 bis 512 GB, nie die
+     Festplatte des PCs. Jede zeigt ihre Laufwerksbuchstaben und deren Namen, damit du sie
+     auseinanderhalten kannst.
+3. Klick auf **Box einrichten** und bestätige: Alles auf der Karte wird gelöscht. Windows fragt, ob
+   Faden Änderungen an diesem Gerät vornehmen darf: Klick auf **Ja**. Beim ersten Mal lädt Faden das
+   Kartenabbild (etwa 570 MB) und behält es für das nächste Mal. Schreiben und Prüfen dauern ein
+   paar Minuten.
+4. Wenn Windows währenddessen anbietet, die Karte zu formatieren, klick auf **Abbrechen**: Den Teil
+   der Box kann Windows nicht lesen.
+5. Wenn Faden sagt, dass die Karte fertig ist, nimm sie heraus, steck sie in die Box, schließ die
+   Lautsprecher an und schalte die Box ein. Nach etwa zwei Minuten klingt sie: aufsteigend, wenn sie
+   in deinem WLAN ist, absteigend, wenn das nicht ging und sie stattdessen ihr eigenes WLAN geöffnet
+   hat. Das Fenster zeigt an, wenn die Box in deinem WLAN ist.
+
+Wenn die Box nach fünf Minuten nicht gefunden wurde, prüf, ob sie eingeschaltet ist, ob dein WLAN
+2,4 GHz hat, ob das Passwort stimmte und ob das Netzteil stark genug ist (2,5 A). Eine Karte kann
+jederzeit neu eingerichtet werden; dabei wird gelöscht, was die Box darauf hatte.
+
+## Ein Set an eine Box senden
+
+**Datei › An die Box senden…** in einem Set-Fenster schickt das Set an eine Box, über das Netzwerk
+oder auf einem USB-Stick.
+
+- **Zusätzliche Musik pro Phase:** Songs aus dem Pool des Sets, die zu jeder Phase passen, für Mehr
+  Zeit, Verlängern und eine längere Phase auf der Box, die keinen eigenen Katalog hat. Das Fenster
+  zeigt, wie viel zu jeder Phase passt, wie viele Songs gehen und wie groß sie etwa sind.
+- **Boxen in diesem Netzwerk:** Eine Box erscheint hier, wenn dieser PC in ihrem WLAN ist oder beide
+  im selben. Wähl sie und klick auf **Senden**. Jeder Song geht einmal, als FLAC; Songs, die schon
+  auf der Box sind, werden nicht noch einmal geschickt. Eine Box, die gerade eine Live-Session
+  spielt, nimmt das Set danach.
+- **USB-Stick…** schreibt das Set in einen Ordner namens „Track Catalogue Box“ auf dem Stick, den du
+  wählst. Steck den Stick in die Box, wenn keine Session läuft; das Handy zeigt, was angekommen ist.
+- **Das WLAN der Box** geht mit dem Set, wenn du es ausfüllst: ein WLAN, in das die Box gehen soll,
+  wenn es in Reichweite ist, etwa das deines Studios, und ein neues Passwort für ihr eigenes WLAN
+  (mindestens 8 Zeichen). Bleibt es leer, behält die Box, was sie hat.
+- **Reset-Stick erstellen…** schreibt einen Stick, der eine Box alle Handys vergessen lässt: für ein
+  verlorenes Handy oder eine verliehene Box. Das nächste Handy, das sich verbindet, gehört dann zu
+  ihr.
+
+Ein Set, das die Box mit Änderungen live gespielt hat, kommt beim nächsten Senden zurück, von der
+Box oder vom Stick, und wird neben der Datei des Sets behalten wie das einer Session: als eigenes
+Set mit einer FLAC und seiner Titelliste.
+
+Jeder Song, den das Set spielt, muss im Katalog sein: Ein verschwundener Song wird genannt, und das
+Set wird erst gesendet, wenn er wieder da oder aus dem Set ist.
 
 # Rückgängig machen
 
@@ -1045,7 +1317,7 @@ diesem Katalog und öffne das Set dann noch einmal.
 **Es ist nichts zu hören.** Prüf die Tonausgabe und die Lautstärke von Windows. Die App spielt
 über die Standardausgabe von Windows.
 
-**Die App oder der Computer ist während einer Session ausgegangen.** Starte Track Catalogue neu und
+**Die App oder der Computer ist während einer Session ausgegangen.** Starte Faden neu und
 wähl **Session fortsetzen**. Bis dahin spielt „TrackCatalogue session backup.wav“ aus Downloads in
 jedem Player.
 
